@@ -1,6 +1,6 @@
 {
-  "name": "Tag – Stempeluhr",
-  "short_name": "Tag",
+  "name": "Stempeluhr",
+  "short_name": "Stempeluhr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
