@@ -414,6 +414,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .wh .r b{display:block;font-size:22px;font-weight:600}
+.kbig{font-size:64px;font-weight:200;text-align:center;letter-spacing:-.02em;line-height:1;margin:6px 0 8px;transition:color .2s}
 .steps{display:flex;gap:6px;justify-content:center;margin-top:18px}
 .steps i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);transition:width .3s}
 .steps i.on{width:22px;background:var(--a1)}
@@ -531,8 +532,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 <p class="status" id="status"></p>
 <div id="banner"></div>
 <div class="tiles"><div><b class="num" id="cEnd">–</b><span>Fertig um</span></div><div><b class="num" id="cDiff">–</b><span>Differenz</span></div><div><b class="num" id="cPause">00:00</b><span>Pause</span></div></div>
-<div class="tiles two"><button data-go="woche"><b class="num" id="tWeek">–</b><span id="tWeekS">Woche</span></button><button data-go="monat"><b class="num" id="tKonto">–</b><span>Gleitzeit-Konto</span></button></div>
-<button class="ppick" id="ppick" hidden></button>
+<div class="tiles two"><button data-go="woche"><b class="num" id="tWeek">–</b><span id="tWeekS">Woche</span></button><button data-act="saldo"><b class="num" id="tKonto">–</b><span>Gleitzeit-Konto</span></button></div>
 <div class="go" id="go"><button class="main" id="mainBtn">Start</button><button class="side" id="sideBtn" aria-label="Zeit nachtragen"><svg><use href="#i-timer"/></svg></button></div>
 </section>
 
@@ -583,7 +583,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.0';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.2';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -641,6 +641,7 @@ function F(ms,sign){const neg=ms<0,s=neg?'-':sign?'+':'';ms=Math.abs(Math.round(
  if(S.look.fmt==='dec')return s+(ms/H).toFixed(2).replace('.',',')+' h';
  if(S.look.fmt==='hm')return s+h+':'+pad(m)+' h';
  return s+(h?h+' Std. ':'')+m+' Min.'}
+const sgnHM=ms=>{const v=Math.round(ms/M);if(!v)return'0:00';const a=Math.abs(v);return(v<0?'−':'+')+Math.floor(a/60)+':'+pad(a%60)};
 const clk=t=>new Date(t).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});
 const eur=v=>v.toLocaleString('de-AT',{style:'currency',currency:'EUR'});
 const kw=d=>{d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return[Math.ceil(((d-y)/D+1)/7),d.getUTCFullYear()]};
@@ -658,7 +659,7 @@ function applyLook(){const h=document.documentElement;h.dataset.acc=S.look.acc;h
 function setDigits(el,str,sec,anim){const old=el.dataset.v||'';el.dataset.v=str+'|'+sec;
  const o=old.split('|'),dg=(s,p)=>[...s].map((c,i)=>c===':'?'<span class="colon">:</span>':`<span class="dg${anim&&p&&p[i]!==c?' roll':''}">${c}</span>`).join('');
  el.innerHTML=dg(str,o[0])+(sec?`<small>${dg(sec,o[1])}</small>`:'')}
-function setRing(pc){const v=Math.min(100,Math.max(0,pc));$('#dprog').style.strokeDashoffset=100-v;const k=$('#dknob');k.style.transform=`rotate(${v*3.6}deg)`;k.style.opacity=v>0.5?1:0}
+function setRing(pc){const v=Math.min(100,Math.max(0,pc)),pr=$('#dprog');pr.style.strokeDashoffset=100-v;pr.style.opacity=v>0.3?1:0;const k=$('#dknob');k.style.transform=`rotate(${v*3.6}deg)`;k.style.opacity=v>0.5?1:0}
 function pulse(){const b=$('#burst');b.classList.remove('ping');void b.offsetWidth;b.classList.add('ping')}
 function celebrate(){if(!S.look.anim)return;const b=$('#burst');for(let i=0;i<26;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,r=110+Math.random()*90;s.className='cf';s.style.cssText=`--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${Math.random()*.15}s;width:${4+Math.random()*6}px;height:${4+Math.random()*6}px`;b.appendChild(s);setTimeout(()=>s.remove(),1500)}}
 function rStart(live){
@@ -671,7 +672,7 @@ function rStart(live){
  $('#status').innerHTML=stx;
  const st=es[0]?.s,ref=r?now():(es.at(-1)?.e??now()),fin=st?(w>=so?ref-(w-so):now()+(so-w)):null;
  $('#cEnd').textContent=fin?clk(fin):'–';
- $('#cDiff').textContent=es.length?hm(w-so):'–';$('#cDiff').className='num '+(es.length&&w>=so?'plus':'');
+ $('#cDiff').textContent=es.length?sgnHM(w-so):'–';$('#cDiff').className='num '+(es.length&&w>=so?'plus':'');
  $('#cPause').textContent=hm(d.p+d.auto);
  if(r&&so&&pc>=100&&S.celebrated!==k){S.celebrated=k;save();celebrate();toast('Soll erreicht 💪')}
  if(live)return;
@@ -682,9 +683,7 @@ function rStart(live){
  $('#banner').innerHTML=bn;
  const m=weekStart(0);let tw=0,ts=0;for(let i=0;i<7;i++){const dd=new Date(m);dd.setDate(m.getDate()+i);const kk=dk(dd);tw+=work(kk);ts+=soll(kk)}
  $('#tWeek').textContent=hm(tw);$('#tWeekS').textContent='von '+hm(ts)+' · Woche';
- const sl=saldo();$('#tKonto').textContent=hm(sl).replace(/^(?!-)/,'+');$('#tKonto').className='num '+(sl>=0?'plus':'minus');
- const cur=r?r.proj:S.curProj,p=proj(cur),pp=$('#ppick');pp.hidden=!S.projects.length;
- pp.innerHTML=`<i style="background:${p?p.color:'#888'}"></i>${esc(p?p.name:'Ohne Projekt')}<svg width="12" height="12" style="transform:rotate(90deg);opacity:.6"><use href="#i-chev"/></svg>`;
+ const sl=saldo();$('#tKonto').textContent=sgnHM(sl);$('#tKonto').className='num '+(sl>=0?'plus':'minus');
  $('#go').classList.toggle('run',!!r&&!paused);$('#go').classList.toggle('pz',!!paused);
  $('#mainBtn').textContent=r?(paused?'Pause · Stopp':'Stopp'):'Start';
  $('#sideBtn').innerHTML=`<svg><use href="#${r?(paused?'i-play':'i-pause'):'i-timer'}"/></svg>`;
@@ -694,22 +693,19 @@ function countUp(){const k=dk(now()),{w,so}=day(k),pc=so?w/so*100:w?100:0,t0=per
  if(!S.look.anim||matchMedia('(prefers-reduced-motion:reduce)').matches)return;counting=true;$('#big').dataset.v='';
  const f=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);$('#big').innerHTML=hm(w*e).replace(':','<span class="colon">:</span>');$('#pct').textContent=Math.round(pc*e)+' %';setRing(pc*e);
   if(p<1)requestAnimationFrame(f);else{counting=false;rStart()}};requestAnimationFrame(f)}
-function projPick(){const r=run(),cur=r?r.proj:S.curProj;
- open(head('Projekt')+`<div class="grp">${[{id:0,name:'Ohne Projekt',color:'#888'},...S.projects].map(p=>`<button class="row" data-pj="${p.id}">${dot(p.color)}<span class="grow">${esc(p.name)}</span>${(cur||0)===p.id?'<span style="color:var(--a1);font-weight:700">✓</span>':''}</button>`).join('')}</div><p class="hint">Wechselst du während der Arbeit, beginnt automatisch ein neuer Eintrag.</p>`,e=>{const b=e.target.closest('[data-pj]');if(!b)return;const id=+b.dataset.pj||null,r=run();S.curProj=id;
- if(r&&r.proj!==id){const paused=r.p.some(p=>!p.e);if(paused||now()-r.s<M)r.proj=id;else{r.e=now();S.entries.push({id:now()+1,s:now(),e:null,p:[],proj:id,note:''});toast('Gewechselt zu '+(proj(id)?.name||'Ohne Projekt'))}}
- save();close()})}
+
 function stamp(){pulse();const r=run();if(r){const t=Math.max(r.s,rnd(now(),-1));r.p.forEach(p=>p.e??=t);r.e=t;toast('Ausgestempelt · '+F(work(dk(r.s)))+' heute')}
- else{S.entries.push({id:now(),s:rnd(now(),1),e:null,p:[],proj:S.curProj||null,note:''});toast('Eingestempelt um '+clk(rnd(now(),1)))}save();rStart()}
+ else{S.entries.push({id:now(),s:rnd(now(),1),e:null,p:[],proj:null,note:''});toast('Eingestempelt um '+clk(rnd(now(),1)))}save();rStart()}
 
 /* ---------- Woche ---------- */
 function rWoche(){
  const m=weekStart(wOff),[n,y]=kw(m),today=dk(now());let tw=0,ts=0;
- $('#days').innerHTML=WD.map((name,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),{w,so,auto}=day(k),we=!S.soll[i]&&!w;tw+=w;ts+=so;
+ $('#days').innerHTML=WD.map((name,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),{w,so,auto}=day(k),we=!S.soll[i]&&!w;tw+=w;ts+=so;if(i>4&&!w&&!S.abs[k])return'';
   const df=w-so,ab=S.abs[k];
   return`<button class="day${k===today?' is':''}${we?' we':''}" data-day="${k}"><span class="c">${we?'':ring(so?w/so:w?1:0,k===today&&run()?'var(--a1)':'var(--dr)',20,5)}</span><span><b>${name}</b><span class="d num">${d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>${ab?`<br><span class="tag">${esc(TYPES[ab]||ab)} · ${hm(absCredit(k))}</span>`:''}${auto?`<br><span class="tag" style="background:rgba(123,77,255,.25);color:#d2c4ff">+${Math.round(auto/M)} Min. Auto-Pause</span>`:''}</span>${we?'':`<span class="r num">${F(w)}<small class="${df>=0?'plus':'minus'}">${F(df,true)}</small></span>`}</button>`}).join('');
  $('#wRing').innerHTML=ring(ts?tw/ts:0,'var(--wr)')+`<span class="num">${ts?Math.round(tw/ts*100):0}%</span>`;
  $('#wTitle').innerHTML=`Woche ${n}<small>${y}</small>`;
- $('#wSum').innerHTML=`<b>${hm(tw)}</b><small class="${tw>=ts?'plus':'minus'}">${hm(tw-ts).replace(/^(?!-)/,'+')} h</small>`;
+ $('#wSum').innerHTML=`<b>${hm(tw)}</b><small class="${tw>=ts?'plus':'minus'}">${sgnHM(tw-ts)} h</small>`;
 }
 /* ---------- Monat ---------- */
 function rMonat(){
@@ -726,7 +722,7 @@ function rMonat(){
   c+=`<button style="--i:${i}" class="cell ${cls}${k===today?' is':''}" data-day="${k}"><span>${i}</span><em>${ab?esc((TYPES[ab]||ab).slice(0,6)):w?hm(w):''}</em></button>`}
  $('#cal').innerHTML=c;
  const sal=saldo();
- $('#mTiles').innerHTML=`<div><b class="num">${hm(tw)}</b><span>Gearbeitet</span></div><div><b class="num ${tw>=ts?'plus':'minus'}">${hm(tw-ts).replace(/^(?!-)/,'+')}</b><span>Differenz</span></div><div><b class="num ${sal>=0?'plus':'minus'}">${hm(sal).replace(/^(?!-)/,'+')}</b><span>Gleitzeit</span></div>`+(S.lohn.on?`<div style="grid-column:1/-1"><b class="num">${eur(eu)}</b><span>Verdienst</span></div>`:'');
+ $('#mTiles').innerHTML=`<div><b class="num">${hm(tw)}</b><span>Gearbeitet</span></div><div><b class="num ${tw>=ts?'plus':'minus'}">${sgnHM(tw-ts)}</b><span>Differenz</span></div><button data-act="saldo"><b class="num ${sal>=0?'plus':'minus'}">${sgnHM(sal)}</b><span>Gleitzeit</span></button>`+(S.lohn.on?`<div style="grid-column:1/-1"><b class="num">${eur(eu)}</b><span>Verdienst</span></div>`:'');
 }
 /* ---------- Planer ---------- */
 function dueLbl(d){if(!d)return'';const t=dk(now()),tm=dk(now()+D);if(d<t)return['late','Überfällig · '+fromDk(d).toLocaleDateString('de-AT')];if(d===t)return['soon','Heute'];if(d===tm)return['soon','Morgen'];return['',fromDk(d).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})]}
@@ -754,9 +750,9 @@ const PRE=[[462,'38,5 Std. · Mo–Fr 7:42'],[480,'40 Std. · Mo–Fr 8:00'],['i
 const SET={
  profil:['Profil',()=>`<div class="grp">${row('i-clock','','Name',txtI('profile.name','Name'))}${row('i-folder','','Firma',txtI('profile.firma','Firma'))}${row('i-sun','','Begrüßung anzeigen',tog('look.greet'))}</div><p class="hint">Name und Firma stehen auch auf deinem Stundenzettel.</p>`],
  arbeit:['Arbeitszeit',()=>`<div class="sec" style="margin-top:0">Schnellwahl</div><div class="grp">${PRE.map(([v,l])=>`<button class="row" data-pre="${v}"><span class="grow">${l}</span></button>`).join('')}</div>
-  <div class="sec">Pro Wochentag</div><div class="grp">${WD.map((d,i)=>`<label class="row"><span class="grow">${d}</span><input class="tm" type="time" data-sd="${i}" value="${pad(Math.floor(S.soll[i]/60))}:${pad(S.soll[i]%60)}"></label>`).join('')}</div><p class="hint">00:00 = freier Tag.</p>
+  <div class="sec">Pro Wochentag</div><div class="grp">${WD.slice(0,5).map((d,i)=>`<label class="row"><span class="grow">${d}</span><input class="tm" type="time" data-sd="${i}" value="${pad(Math.floor(S.soll[i]/60))}:${pad(S.soll[i]%60)}"></label>`).join('')}</div><p class="hint">00:00 = freier Tag.</p>
   <div class="sec">Standard-Arbeitstag</div><div class="grp"><label class="row"><span class="grow">Beginn</span><input class="tm" type="time" data-tp="s" value="${S.tpl.s}"></label><label class="row"><span class="grow">Ende</span><input class="tm" type="time" data-tp="e" value="${S.tpl.e}"></label><label class="row"><span class="grow">Pause (Min.)</span><input class="tm nm" type="number" min="0" data-tp="p" value="${S.tpl.p}"></label></div><p class="hint">Vergessen zu stempeln? Tag öffnen → „Standardtag eintragen“.</p>
-  <div class="sec">Mehr</div><div class="grp">${row('i-scale','','Gleitzeit-Übertrag (Std.)',numI('startSaldoH',-500,500,.25),'Plus/Minus aus der Zeit vor der App')}${row('i-round','','Stempelzeiten runden',selI('round',[[0,'Aus'],[5,'5 Min.'],[10,'10 Min.'],[15,'15 Min.']]))}${row('i-warn','','Höchstarbeitszeit',selI('maxDay',[[480,'8 Std.'],[540,'9 Std.'],[600,'10 Std.'],[720,'12 Std.']]),'Warnt dich, wenn du drüber bist')}</div>`],
+  <div class="sec">Mehr</div><div class="grp">${row('i-round','','Stempelzeiten runden',selI('round',[[0,'Aus'],[5,'5 Min.'],[10,'10 Min.'],[15,'15 Min.']]))}${row('i-warn','','Höchstarbeitszeit',selI('maxDay',[[480,'8 Std.'],[540,'9 Std.'],[600,'10 Std.'],[720,'12 Std.']]),'Warnt dich, wenn du drüber bist')}</div>`],
  pausen:['Pausen',()=>`<div class="grp">${row('i-cup','','Automatische Pause',tog('autoPause.on'),'Zieht die gesetzliche Pause ab, wenn du keine stempelst')}${S.autoPause.on?row('i-clock','','Ab',selI('autoPause.nach',[4,5,6,7,8].map(x=>[x*60,x+' Std. Arbeit'])))+row('i-cup','','Dauer',selI('autoPause.min',[15,20,30,45,60].map(m=>[m,m+' Min.']))):''}</div><p class="hint">In Österreich: ab 6 Stunden Arbeit 30 Minuten Pause.</p>`],
  urlaub:['Urlaub',()=>{const u=urlaub();return`<div class="grp">${row('i-palm','','Urlaubstage pro Jahr',numI('urlaubTage',0,60,1))}<div class="row"><span class="grow">Genommen ${new Date().getFullYear()}</span><span class="val">${u.used} Tage</span></div><div class="row"><span class="grow">Übrig</span><span class="val">${u.rest} Tage</span></div></div><p class="hint">Urlaub trägst du bei einem Tag unter „Abwesenheit“ ein.</p>`}],
  verdienst:['Verdienst',()=>`<div class="grp">${row('i-euro','','Verdienst anzeigen',tog('lohn.on'))}${S.lohn.on?row('i-euro','','Stundenlohn (€)',numI('lohn.rate',0,500,.01))+row('i-euro','','Überstunden-Zuschlag (%)',numI('lohn.zuschlag',0,200,5)):''}</div><p class="hint">Wird auf der Startseite und im Monat angezeigt.</p>`],
@@ -766,6 +762,20 @@ const SET={
   <div class="sec">Anzeige</div><div class="grp">${row('i-clock','','Zeitformat',selI('look.fmt',[['text','7 Std. 42 Min.'],['hm','7:42 h'],['dec','7,70 h']]))}${row('i-timer','','Sekunden anzeigen',tog('look.sec'))}${row('i-play','','Animationen',tog('look.anim'))}</div>`],
  abw:['Abwesenheiten',()=>`<div class="grp">${navR('i-list','Alle Abwesenheiten',Object.keys(S.abs).length||'','data-sheet="abs"')}${navR('i-sun','Feiertage importieren','','data-sheet="hol"')}${navR('i-leaf','Abwesenheitstypen','','data-sheet="types"')}</div>`],
  daten:['Backup & Export',()=>`<button class="obb" data-bk style="margin:0 0 6px">Backup jetzt sichern</button><p class="hint" style="text-align:center;margin:0 0 16px">${S.lastBackup?'Letztes Backup: '+new Date(S.lastBackup).toLocaleDateString('de-AT'):'Noch kein Backup gemacht'}</p><div class="grp" style="margin-bottom:12px">${row('i-bell','','Erinnerung',selI('bkEvery',[[7,'Jede Woche'],[14,'Alle 2 Wochen'],[30,'Jeden Monat'],[0,'Aus']]))}</div><div class="grp">${navR('i-box','Backup erstellen','','data-sheet="export"')}${navR('i-restore','Backup einspielen','','data-sheet="import"')}${navR('i-table','Export als Tabelle (CSV)','','data-sheet="csv"')}</div><p class="hint">Mach ab und zu ein Backup. Bei einem neuen Handy fügst du es beim ersten Start ein.</p><div class="grp">${navR('i-trash','Zeiten löschen','','data-sheet="wipe"')}</div>`]};
+// Gleitzeit: man trägt den aktuellen Stand ein, der Startwert wird daraus berechnet
+function saldoSheet(){const cur=saldo(),base=cur-S.startSaldoH*H,a=Math.abs(Math.round(cur/M));
+ const d={neg:cur<0,h:Math.floor(a/60),m:a%60},val=()=>(d.neg?-1:1)*(d.h*H+d.m*M);
+ const upd=()=>{const k=$('#kBig'),v=val();k.textContent=sgnHM(v);k.className='kbig num '+(v<0?'minus':v>0?'plus':'')};
+ const body=()=>fhead('Gleitzeit')+`<div class="kbig num" id="kBig"></div><p class="hint" style="text-align:center;margin:0 0 18px">Dein Gleitzeit-Konto</p>
+  <div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><button data-sg="1" aria-pressed="${!d.neg}">＋ Plus</button><button data-sg="-1" aria-pressed="${d.neg}">− Minus</button></div>
+  <div class="grp"><div class="row bigrow"><input class="bin" data-kh inputmode="numeric" value="${d.h}" aria-label="Stunden"><span class="von" style="font-size:30px">:</span><input class="bin" data-km inputmode="numeric" value="${pad(d.m)}" aria-label="Minuten"><span class="von">Std.</span></div></div>
+  <p class="hint">Trag einfach den Stand ein, den dir deine Firma anzeigt. Ab jetzt rechnet die App von dort aus weiter.</p><button class="obl" data-zero>Auf 0 setzen</button>`;
+ open(body(),e=>{const t=e.target;
+  const s=t.closest('[data-sg]');if(s){d.neg=s.dataset.sg==='-1';box.querySelectorAll('[data-sg]').forEach(b=>b.setAttribute('aria-pressed',b===s));upd();return}
+  if(t.closest('[data-zero]')){d.neg=false;d.h=0;d.m=0;box.innerHTML=body();upd();return}
+  if(t.closest('[data-save]')){S.startSaldoH=(val()-base)/H;save();close();toast('Gleitzeit-Konto: '+sgnHM(val())+' Std.')}},
+ null,e=>{const t=e.target;if(t.dataset.kh!=null)d.h=Math.max(0,Math.floor(parseN(t.value)||0));if(t.dataset.km!=null)d.m=Math.min(59,Math.max(0,Math.floor(parseN(t.value)||0)));upd()});
+ upd()}
 function openSet(key){const[title,body]=SET[key];
  const draw=()=>{const y=box.scrollTop;box.innerHTML=head(title)+body();box.scrollTop=y};
  open(head(title)+body(),e=>{const t=e.target;
@@ -785,8 +795,8 @@ function rSetup(){
  <button class="grp prof" data-set="profil" style="width:100%;text-align:left"><div class="av">${esc((S.profile.name||'?').trim().charAt(0).toUpperCase()||'?')}</div><div style="flex:1"><b>${esc(nm)}</b><span>${esc(S.profile.firma||'Tippen, um Name & Firma einzutragen')}</span></div><svg class="chev" style="width:11px;height:18px;color:rgba(235,235,245,.35)"><use href="#i-chev"/></svg></button>
  <div class="sec">Zeiterfassung</div><div class="grp">
   ${navR('i-clock','Arbeitszeit',(wk/H).toLocaleString('de-AT')+' h / Woche','data-set="arbeit"')}
+  ${navR('i-scale','Gleitzeit-Konto',sgnHM(saldo())+' h','data-act="saldo"')}
   ${navR('i-cup','Pausen',S.autoPause.on?'Auto · '+S.autoPause.min+' Min.':'Aus','data-set="pausen"')}
-  ${navR('i-folder','Projekte',S.projects.length,'data-sheet="projs"')}
   ${navR('i-cal','Abwesenheiten',Object.keys(S.abs).length||'','data-set="abw"')}
   ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-set="urlaub"')}
  </div>
@@ -825,7 +835,7 @@ const open=(html,onClick,onChange,onInput)=>{clearTimeout(cT);sheet.classList.re
 const projOpts=sel=>`<option value="0">Ohne Projekt</option>`+S.projects.map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
 function openDay(k){
  const html=()=>{const d=day(k);return head(fromDk(k).toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'}))+
-  (d.es.length?d.es.map(e=>`<div class="erow" data-e="${e.id}"><div class="g3"><label>Beginn<input class="tm" type="time" data-f="s" value="${clk(e.s)}"></label><label>Ende<input class="tm" type="time" data-f="e" value="${e.e?clk(e.e):''}" ${e.e?'':'disabled'}></label><label>Pause (Min.)<input class="tm" type="number" min="0" data-f="p" value="${Math.round(pMs(e)/M)}" ${e.e?'':'disabled'}></label><button class="x" data-rm="${e.id}" aria-label="Eintrag löschen"><svg><use href="#i-x"/></svg></button></div><div class="g2"><label>Projekt<select class="sl" data-f="proj">${projOpts(e.proj)}</select></label><label>Notiz<input class="tx" type="text" data-f="note" value="${esc(e.note)}" placeholder="Was hast du gemacht?"></label></div></div>`).join('')+
+  (d.es.length?d.es.map(e=>`<div class="erow" data-e="${e.id}"><div class="g3"><label>Beginn<input class="tm" type="time" data-f="s" value="${clk(e.s)}"></label><label>Ende<input class="tm" type="time" data-f="e" value="${e.e?clk(e.e):''}" ${e.e?'':'disabled'}></label><label>Pause (Min.)<input class="tm" type="number" min="0" data-f="p" value="${Math.round(pMs(e)/M)}" ${e.e?'':'disabled'}></label><button class="x" data-rm="${e.id}" aria-label="Eintrag löschen"><svg><use href="#i-x"/></svg></button></div><div><label>Notiz<input class="tx" type="text" data-f="note" value="${esc(e.note)}" placeholder="Was hast du gemacht?"></label></div></div>`).join('')+
   `<p class="hint">Arbeitszeit: <b>${F(d.w)}</b> · Soll ${F(d.so)}${d.auto?` · inkl. ${Math.round(d.auto/M)} Min. Auto-Pause`:''}</p>`:'<div class="empty">Keine Einträge an diesem Tag.</div>')+
   `<div class="grp" style="margin-top:12px"><button class="row" id="addE">${ico('i-plus','#0a84ff')}<span class="grow">${onDay(k).length?'Weiteren Eintrag hinzufügen':'Standardtag eintragen'}<small>${onDay(k).length?'':S.tpl.s+' – '+S.tpl.e+' · '+S.tpl.p+' Min. Pause'}</small></span></button>
   <label class="row">${ico('i-leaf','#34c759')}<span class="grow">Abwesenheit</span><select class="sl" id="absSel"><option value="">Keine</option>${Object.entries(TYPES).map(([v,l])=>`<option value="${v}" ${S.abs[k]===v?'selected':''}>${l}</option>`).join('')}</select></label>${S.abs[k]?`<label class="row">${ico('i-clock','')}<span class="grow">Zählt als<small>Standard ist dein Soll (${hm(soll(k))})</small></span><input class="tm" type="time" id="absMin" value="${hm(absCredit(k))}"></label>`:''}</div>
@@ -843,7 +853,7 @@ function openDay(k){
 }
 function openSheet(kind){
  const absList=()=>{const ks=Object.keys(S.abs).sort().reverse();return ks.length?`<div class="grp">${ks.map(k=>`<div class="row"><span class="grow">${fromDk(k).toLocaleDateString('de-AT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})}<small>${esc(TYPES[S.abs[k]]||S.abs[k])}</small></span><button class="x" data-ra="${k}" aria-label="Entfernen"><svg><use href="#i-x"/></svg></button></div>`).join('')}</div>`:'<div class="empty">Noch keine Abwesenheiten.</div>'};
- const csv=()=>{const rows=[['Datum','Beginn','Ende','Pause (Min.)','Arbeitszeit (h)','Projekt','Notiz']];[...S.entries].filter(e=>e.e).sort((a,b)=>a.s-b.s).forEach(e=>rows.push([fromDk(dk(e.s)).toLocaleDateString('de-AT'),clk(e.s),clk(e.e),Math.round(pMs(e)/M),((e.e-e.s-pMs(e))/H).toFixed(2).replace('.',','),proj(e.proj)?.name||'',e.note||'']));return rows.map(r=>r.map(c=>/[;"\n]/.test(c)?'"'+String(c).replace(/"/g,'""')+'"':c).join(';')).join('\n')};
+ const csv=()=>{const rows=[['Datum','Beginn','Ende','Pause (Min.)','Arbeitszeit (h)','Notiz']];[...S.entries].filter(e=>e.e).sort((a,b)=>a.s-b.s).forEach(e=>rows.push([fromDk(dk(e.s)).toLocaleDateString('de-AT'),clk(e.s),clk(e.e),Math.round(pMs(e)/M),((e.e-e.s-pMs(e))/H).toFixed(2).replace('.',','),e.note||'']));return rows.map(r=>r.map(c=>/[;"\n]/.test(c)?'"'+String(c).replace(/"/g,'""')+'"':c).join(';')).join('\n')};
  const copyBtn=(id,msg)=>`<div class="grp" style="margin-top:12px"><button class="row" data-copy="${id}" style="color:var(--a1)">Kopieren</button><button class="row" data-share="${id}" style="color:var(--a1)">Teilen / als Datei sichern</button></div><p class="hint" id="cpMsg">${msg}</p>`;
  const V={
   abs:()=>head('Abwesenheiten')+`<div class="grp" style="margin-bottom:14px"><label class="row"><span class="grow">Von</span><input class="tm" type="date" id="aFrom" value="${dk(now())}"></label><label class="row"><span class="grow">Bis</span><input class="tm" type="date" id="aTo" value="${dk(now())}"></label><label class="row"><span class="grow">Typ</span><select class="sl" id="aType">${Object.entries(TYPES).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><button class="row" id="aAdd" style="color:var(--blue)">${ico('i-plus','#0a84ff')}Hinzufügen</button></div>`+absList(),
@@ -886,8 +896,8 @@ function report(b){const Y=b.getFullYear(),Mo=b.getMonth(),n=new Date(Y,Mo+1,0).
   const tm=x.es.length?clk(x.es[0].s)+'–'+(x.es.at(-1).e?clk(x.es.at(-1).e):'…'):(ab?esc(TYPES[ab]||ab):'');
   rows+=`<tr class="${!x.so&&!x.w?'we':''}"><td>${d.toLocaleDateString('de-AT',{weekday:'short'})} ${pad(i)}.</td><td>${tm}</td><td class="r">${x.es.length?Math.round((x.p+x.auto)/M):''}</td><td class="r">${x.w?hm(x.w):''}</td><td class="r">${fut||(!x.w&&!x.so)?'':hm(x.w-x.so)}</td></tr>`}
  return`<p class="hint" style="margin:0 0 10px">${[S.profile.name,S.profile.firma,b.toLocaleDateString('de-AT',{month:'long',year:'numeric'})].filter(Boolean).map(esc).join(' · ')}</p><table class="rep"><thead><tr><th>Tag</th><th>Zeit</th><th class="r">Pause</th><th class="r">Ist</th><th class="r">+/−</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">Summe (Soll ${hm(ts)})</td><td class="r">${hm(tw)}</td><td class="r">${hm(tw-ts)}</td></tr></tfoot></table>`}
-function csvMonth(b){const Y=b.getFullYear(),Mo=b.getMonth(),n=new Date(Y,Mo+1,0).getDate(),r=[['Datum','Beginn','Ende','Pause (Min.)','Ist (h)','Soll (h)','Differenz (h)','Abwesenheit','Projekte','Notizen']];const f=x=>(x/H).toFixed(2).replace('.',',');const q=c=>/[;"\n]/.test(c)?'"'+String(c).replace(/"/g,'""')+'"':c;
- for(let i=1;i<=n;i++){const k=dk(new Date(Y,Mo,i)),x=day(k);r.push([new Date(Y,Mo,i).toLocaleDateString('de-AT'),x.es[0]?clk(x.es[0].s):'',x.es.at(-1)?.e?clk(x.es.at(-1).e):'',x.es.length?Math.round((x.p+x.auto)/M):'',f(x.w),f(x.so),f(x.w-x.so),TYPES[S.abs[k]]||'',[...new Set(x.es.map(e=>proj(e.proj)?.name).filter(Boolean))].join(', '),x.es.map(e=>e.note).filter(Boolean).join(' | ')])}
+function csvMonth(b){const Y=b.getFullYear(),Mo=b.getMonth(),n=new Date(Y,Mo+1,0).getDate(),r=[['Datum','Beginn','Ende','Pause (Min.)','Ist (h)','Soll (h)','Differenz (h)','Abwesenheit','Notizen']];const f=x=>(x/H).toFixed(2).replace('.',',');const q=c=>/[;"\n]/.test(c)?'"'+String(c).replace(/"/g,'""')+'"':c;
+ for(let i=1;i<=n;i++){const k=dk(new Date(Y,Mo,i)),x=day(k);r.push([new Date(Y,Mo,i).toLocaleDateString('de-AT'),x.es[0]?clk(x.es[0].s):'',x.es.at(-1)?.e?clk(x.es.at(-1).e):'',x.es.length?Math.round((x.p+x.auto)/M):'',f(x.w),f(x.so),f(x.w-x.so),TYPES[S.abs[k]]||'',x.es.map(e=>e.note).filter(Boolean).join(' | ')])}
  return r.map(a=>a.map(q).join(';')).join('\n')}
 function shareFile(name,txt,type){const msg=t=>{const m=$('#cpMsg');if(m)m.textContent=t};
  try{const f=new File([txt],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
@@ -895,7 +905,7 @@ function shareFile(name,txt,type){const msg=t=>{const m=$('#cpMsg');if(m)m.textC
 function printReport(){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+mOff);$('#print').innerHTML='<h2>Stundenzettel</h2>'+report(b);try{window.print()}catch(e){const m=$('#cpMsg');if(m)m.textContent='Drucken geht nur in der installierten App.'}}
 function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share){navigator.share({title:'Stempeluhr',text:'Meine Stempeluhr-App – probier sie aus:',url}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(url).then(()=>toast('Link kopiert'),()=>toast(url))}catch(e){toast(url)}}
 let obStep=0;const ob=$('#ob');
-const NEWS=[['i-clock','Neuer Name & Startseite','Jetzt „Stempeluhr“ – mit großem Ring und neuen Animationen.'],['i-plan','Schule','Noten in Punkten oder Prozent, Tests mit Erinnerung, IT-Labor mit 3 Gruppen.'],['i-cal','Abwesenheiten mit Zeit','Einstellen, wie viele Stunden Krank, Schule oder Urlaub zählen.'],['i-box','Backup','Beim ersten Start einspielen und regelmäßig daran erinnert werden.'],['i-gear','Aufgeräumt','Einstellungen in Kategorien, schlanker Monat, flüssiger am iPhone.']];
+const NEWS=[['i-scale','Gleitzeit ganz einfach','Tipp auf dein Gleitzeit-Konto, wähl Plus oder Minus und trag deinen Stand ein – fertig.'],['i-list','Woche ohne Wochenende','Samstag und Sonntag erscheinen nur, wenn du dort gearbeitet hast.'],['i-gear','Schlanker','Der Bereich Projekte ist entfernt.']];
 function openNews(){ob.innerHTML=`<div class="card"><div class="logo"><svg><use href="#i-sun"/></svg></div><h2>Neu in Version ${VERSION}</h2><div class="news">${NEWS.map(([i,t,d])=>`<div class="nw"><span class="ib"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div><button class="obb" data-wn>Weiter</button></div>`;ob.classList.add('on')}
 function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>`;
  const P=[['462','38,5 Std. pro Woche','Mo–Fr 7:42 – typisch für Lehrlinge'],['480','40 Std. pro Woche','Mo–Fr 8:00'],['iv','38,5 Std., Freitag kurz','Mo–Do 8:15, Fr 5:30'],['240','20 Std. Teilzeit','Mo–Fr 4:00']];
@@ -1066,11 +1076,12 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  const s=e.target.closest('[data-sheet]');if(s&&!sheet.contains(s))openSheet(s.dataset.sheet);
  if(e.target.closest('[data-act=stop]'))stamp();
  if(e.target.closest('[data-act=backup]'))doBackup();
+ if(e.target.closest('[data-act=saldo]'))saldoSheet();
  if(e.target.closest('[data-act=snooze]')){S.bkSnooze=now()+7*D;save();rStart();toast('Ich erinnere dich in 7 Tagen')}});
 function doBackup(){shareFile('Stempeluhr-Backup-'+dk(now())+'.json',JSON.stringify(S),'application/json');S.lastBackup=now();save();if(view==='start')rStart();toast('Backup erstellt – speicher es in „Dateien“')}
 $('#mainBtn').onclick=()=>{bump($('#go'));stamp()};
 $('#sideBtn').onclick=()=>{bump($('#sideBtn'));if(run())pulse();const r=run();if(!r)return openDay(dk(now()));const p=r.p.find(p=>!p.e);if(p){p.e=now();toast('Pause beendet')}else{r.p.push({s:now(),e:null});toast('Pause gestartet')}save();rStart()};
-$('#ppick').onclick=projPick;
+
 $('#wPrev').onclick=()=>{wOff--;rWoche()};$('#wNext').onclick=()=>{wOff++;rWoche()};$('#wNow').onclick=()=>{wOff=0;rWoche()};
 $('#mPrev').onclick=()=>{mOff--;rMonat()};$('#mNext').onclick=()=>{mOff++;rMonat()};
 $('#lists').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.hd!=null)S.hideDone=!S.hideDone;else lf=b.dataset.lf;save();rPlaner()};
