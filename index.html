@@ -315,6 +315,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .sbtn{background:linear-gradient(180deg,var(--a2),var(--a3));box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .link{color:var(--a1)}
 .big{color:#f1f2f6;text-shadow:0 0 40px rgba(255,255,255,.08)}
+.aibtn{position:fixed;z-index:10;top:calc(env(safe-area-inset-top) + 8px);left:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#ffd60a;background:radial-gradient(circle at 30% 25%,rgba(255,214,10,.22),rgba(30,30,36,.55) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 4px 18px rgba(255,214,10,.18);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:transform .2s}.aibtn:active{transform:scale(.9)}.aibtn svg{filter:drop-shadow(0 0 6px rgba(255,214,10,.6))}
 .top{position:fixed;top:0;left:0;right:0;z-index:9;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;text-align:center;font-weight:600;font-size:17px;background:rgba(8,8,12,.5);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);opacity:0;transform:translateY(-100%);transition:opacity .25s,transform .3s}
 .top.on{opacity:1;transform:none}
 .status{text-align:center;font-size:16px;color:var(--sub);margin:-8px 0 16px;min-height:22px}
@@ -489,17 +490,25 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 @keyframes wnring{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-15deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
 @keyframes wntwinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
 
-.tour{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:35;display:none;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:22px;background:linear-gradient(160deg,rgba(64,64,72,.96),rgba(28,28,34,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.6);max-width:540px;margin:0 auto}
-.tour.on{display:flex;animation:tourIn .45s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes tourIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.tour{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:35;display:none;flex-direction:column;gap:12px;padding:14px 14px 12px;border-radius:26px;background:linear-gradient(160deg,rgba(58,58,66,.92),rgba(22,22,28,.96));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px rgba(0,0,0,.65);max-width:540px;margin:0 auto}
+.tour.on{display:flex;animation:tourIn .5s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes tourIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
 html.touring .tabs{opacity:0;pointer-events:none}
-html.touring .sheet .box{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-html.touring main{padding-bottom:190px}
-.tour{flex-wrap:wrap;row-gap:10px}.tour .grow{flex:1 1 calc(100% - 60px)}
-.tour .tlink{flex:none;min-height:38px;padding:0 10px;font-size:14px;color:var(--sub);margin-left:auto}
-.tour .tic{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.14)}.tour .tic svg{width:22px;height:22px}
-.tour small{display:block;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}.tour b{display:block;font-size:15px}.tour span{display:block;font-size:13px;color:rgba(235,235,245,.75);line-height:1.3}
-.tour .tbtn{flex:none;min-height:38px;padding:0 16px;border-radius:19px;background:linear-gradient(180deg,#fff,#d1d1d6);color:#000;font-weight:600;font-size:14px}
+html.touring .sheet .box{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+html.touring main{padding-bottom:230px}
+.tprog{display:flex;gap:5px}.tprog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.tprog i.done{background:rgba(255,255,255,.75)}
+.tprog i.now::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff,#ffd60a);transform-origin:left;animation:tfill .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes tfill{from{transform:scaleX(0)}}
+.tbody{display:flex;gap:12px;align-items:flex-start;animation:tstep .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes tstep{from{opacity:0;transform:translate3d(18px,0,0)}}
+.tour .grow{flex:1;min-width:0}
+.tour .tic{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#ffd60a,#ff9f0a);color:#000;box-shadow:0 6px 18px rgba(255,190,10,.35);animation:ticpop .6s cubic-bezier(.2,1.5,.4,1) both .05s}.tour .tic svg{width:24px;height:24px}
+@keyframes ticpop{from{transform:scale(.4) rotate(-25deg);opacity:0}}
+.tour small{display:block;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}.tour b{display:block;font-size:17px;letter-spacing:-.01em}.tour span{display:block;font-size:14px;color:rgba(235,235,245,.78);line-height:1.35;margin-top:2px}
+.tfoot{display:flex;align-items:center;justify-content:space-between}
+.tour .tlink{flex:none;min-height:40px;padding:0 6px;font-size:14px;color:var(--sub);background:none!important;box-shadow:none!important}
+.tour .tbtn{flex:none;min-height:42px;padding:0 20px;border-radius:21px;background:linear-gradient(180deg,#fff,#d1d1d6);color:#000;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
 .row.flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,40%{background:rgba(255,255,255,.18)}}
 .wnshow{display:table;margin-top:8px;min-height:30px;padding:0 12px;border-radius:15px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important}
@@ -530,22 +539,20 @@ html.touring main{padding-bottom:190px}
 .ask .sbtn{width:42px;padding:0;border-radius:50%}
 .intro{position:fixed;inset:0;z-index:60;background:#000;display:none;place-items:center;overflow:hidden}
 .intro.on{display:grid}
-.intro.out{animation:ifade .5s .05s ease-in forwards}.intro.out .ibox{animation:izoom .55s cubic-bezier(.6,0,.9,.4) forwards}
+.intro.out{animation:ifade .45s ease-in forwards}.intro.out .ibox{animation:iout .45s ease-in forwards}
 @keyframes ifade{to{opacity:0}}
-@keyframes izoom{to{transform:scale(3.2);opacity:0;filter:blur(6px)}}
-.intro::before{content:"";position:absolute;width:120vmax;height:120vmax;left:50%;top:50%;transform:translate(-50%,-50%) scale(.15);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 60%);opacity:0;animation:iglow 1.1s .7s ease-out forwards}
-@keyframes iglow{15%{opacity:1}to{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-.ibox{display:flex;flex-direction:column;align-items:center;gap:18px;position:relative}
-.iring{width:min(40vw,150px);height:min(40vw,150px);overflow:visible;animation:ipop .9s cubic-bezier(.2,1.2,.3,1) both}
-@keyframes ipop{from{transform:scale(.5) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
-.it{fill:none;stroke:rgba(255,255,255,.08);stroke-width:12}
-.ip{fill:none;stroke:url(#ig);stroke-width:12;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:idraw .75s .05s cubic-bezier(.7,0,.2,1) forwards;filter:drop-shadow(0 0 10px rgba(255,255,255,.6))}
+@keyframes iout{to{transform:scale(1.12);opacity:0}}
+.iglow{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 62%);opacity:0;transform:scale(.4);animation:iglow 1.4s .35s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes iglow{40%{opacity:1}to{opacity:.35;transform:scale(1)}}
+.ibox{display:flex;flex-direction:column;align-items:center;gap:20px;position:relative}
+.iring{width:min(38vw,140px);height:min(38vw,140px);overflow:visible;opacity:0;transform:scale(.8);animation:ipop .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes ipop{to{opacity:1;transform:none}}
+.it{fill:none;stroke:rgba(255,255,255,.1);stroke-width:12}
+.ip{fill:none;stroke:url(#ig);stroke-width:12;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:idraw .8s .1s cubic-bezier(.65,0,.35,1) forwards}
+.ih{fill:none;stroke:#f5f5f7;stroke-width:12;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:idraw .45s .75s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes idraw{to{stroke-dashoffset:0}}
-.ih{stroke:#f5f5f7;stroke-width:11;stroke-linejoin:round;stroke-linecap:round;fill:#f5f5f7;transform-origin:100px 100px;opacity:0;animation:ihand .7s .45s cubic-bezier(.3,1.5,.4,1) forwards}
-@keyframes ihand{from{opacity:0;transform:rotate(-270deg) scale(.4)}to{opacity:1;transform:none}}
-.iname{font-size:clamp(34px,10vw,46px);font-weight:700;letter-spacing:-.03em;color:transparent;background:linear-gradient(100deg,#f5f5f7 0%,#f5f5f7 42%,#fff 48%,#6e6e73 56%,#6e6e73 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;opacity:0;animation:iname .45s .7s ease-out forwards,ishine .8s .8s ease-in-out forwards}
-@keyframes iname{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@keyframes ishine{to{background-position:0 0}}
+.iname{font-size:clamp(34px,10vw,44px);font-weight:700;letter-spacing:-.03em;color:#f5f5f7;opacity:0;transform:translateY(12px);animation:iname .6s .85s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes iname{to{opacity:1;transform:none}}
 .ihi,.iskip{display:none}
 .tiles[hidden],.tiles>[hidden]{display:none}
 img.av{object-fit:cover;padding:0}
@@ -741,7 +748,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 <g class="r1"><path d="M-120 300C60 170 230 470 520 290L520 500C250 690 100 380-120 520Z" fill="url(#g1)"/><path d="M-120 410C70 300 230 600 520 395" fill="none" stroke="url(#ln)" stroke-width="1.2" opacity=".7"/></g>
 <g class="r2"><path d="M-120 650C110 560 270 820 520 650L520 780C270 940 120 720-120 820Z" fill="url(#g2)" opacity=".85"/><path d="M-120 735C110 650 270 900 520 715" fill="none" stroke="url(#ln)" stroke-width=".8" opacity=".5"/></g>
 </svg></div>
-<div class="top" id="top"></div>
+<div class="top" id="top"></div><button class="aibtn" id="aibtn" aria-label="KI-Hilfe"><svg width="20" height="20"><use href="#i-spark"/></svg></button>
 <main>
 <section class="view" id="v-start">
 <p class="hello" id="hello"></p>
@@ -800,7 +807,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 <div class="toast" id="toast" role="status"></div>
 <div class="tour" id="tour" role="status"></div>
 <div class="ob" id="ob" role="dialog" aria-modal="true"></div>
-<div class="intro" id="intro" aria-hidden="true"><div class="ibox"><svg class="iring" viewBox="0 0 200 200"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8e8e93"/></linearGradient></defs><circle cx="100" cy="100" r="80" class="it"/><circle cx="100" cy="100" r="80" class="ip" pathLength="100" transform="rotate(-90 100 100)"/><g class="ih"><polyline points="72,100 93,121 131,80" fill="none"/></g></svg>
+<div class="intro" id="intro" aria-hidden="true"><div class="iglow"></div><div class="ibox"><svg class="iring" viewBox="0 0 200 200"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8e8e93"/></linearGradient></defs><circle cx="100" cy="100" r="80" class="it"/><circle cx="100" cy="100" r="80" class="ip" pathLength="100" transform="rotate(-90 100 100)"/><polyline class="ih" points="72,100 93,121 131,80" pathLength="100"/></svg>
 <div class="iname">Stempeluhr</div><div class="ihi">Hallo.</div></div><div class="iskip">Tippen zum Überspringen</div></div>
 <div id="print"></div>
 
@@ -1200,7 +1207,7 @@ const FAQ=[
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
 const ACT={todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
- schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],cloud:['Konto & Sync',()=>cloudSheet()],notify:['Mitteilungen',()=>notifySheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
+ schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],cloud:['Konto & Sync',()=>cloudSheet()],notify:['Mitteilungen',()=>notifySheet()],faq:['Hilfe öffnen',()=>openFaq()],types:['Abwesenheitstypen',()=>openSheet('types')],
  'set:pausen':['Pausen einstellen',()=>openSet('pausen')],'set:arbeit':['Arbeitszeit öffnen',()=>openSet('arbeit')],'set:daten':['Backup öffnen',()=>openSet('daten')],'set:look':['Darstellung öffnen',()=>openSet('look')],news:['Was ist neu',()=>{close();setTimeout(openNews,300)}]};
 const STOP=new Set('ich du er sie es wir ihr man mein meine meinen mich mir dein wie was wann warum wer welche kann koennen muss soll will habe hab hat haben ist bin sind war wird werden der die das den dem des ein eine einen einem und oder aber mit von zu zum zur im in am an auf fuer bei aus nicht kein keine noch schon mal bitte gibt geht gehts machen mache mach macht tun eigentlich so da dann wenn ob aendern aendere einstellen eintragen trage funktioniert finde sehe zeigen hilfe frage brauche'.split(' '));
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ');
@@ -1386,7 +1393,7 @@ function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
- {v:'7.0',d:'3. Dezember 2026',big:true,items:[['i-restore','Konto & Sync','Melde dich mit Google an. Deine Daten sind dann gesichert und auf all deinen Geräten gleich.','cloud'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist. Einschalten unter Einstellungen.','notify'],['i-spark','Smarte Hilfe mit KI','Wenn du angemeldet bist, beantwortet eine KI deine Fragen und kennt dabei deine Zeiten, Noten und To-dos.','']]},
+ {v:'7.0',d:'3. Dezember 2026',big:true,items:[['i-restore','Konto & Sync','Melde dich mit Google an. Deine Daten sind dann gesichert und auf all deinen Geräten gleich.','cloud'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist. Einschalten unter Einstellungen.','notify'],['i-spark','Smarte Hilfe mit KI','Wenn du angemeldet bist, beantwortet eine KI deine Fragen und kennt dabei deine Zeiten, Noten und To-dos.','faq']]},
  {v:'6.6',d:'2. Dezember 2026',items:[['i-restore','Konto & Sync','Melde dich mit deiner E-Mail an – ohne Passwort, mit Code. Deine Daten sind dann gesichert und auf allen Geräten gleich.','cloud']]},
  {v:'6.5',d:'2. Dezember 2026',items:[['i-scale','Gleitzeit-Rechner','Tipp einen Tag an und die App sagt dir, wann du gehen kannst, um dein Plus abzubauen. Tipp dazu auf deine Gleitzeit-Kachel.','rechner']]},
  {v:'6.4.4',d:'2. Dezember 2026',items:[['i-gear','Neue Symbole','Alle Icons neu gezeichnet – klarer und runder. Probier auch die farbige Variante.','set:look','Symbole'],['i-list','Ruhigere Animationen','Alles gleitet jetzt mit einer weichen Kurve – ohne Nachfedern und Ruckeln. Die Kreise füllen sich nacheinander.','woche'],['i-plan','Eigene Fächer','In der Schule gibt es keine Vorlagen mehr – du legst deine Fächer selbst an.','schule'],['i-logo','Intro bei jedem Start','Die Startanimation kommt jetzt bei jedem Öffnen – abschaltbar.','set:look','Intro beim Öffnen'],['i-sun','Automatische Tour','Nach einem Update zeigt dir die App jede Neuerung direkt an der richtigen Stelle.','']]},
@@ -1412,12 +1419,12 @@ function tour(){const steps=CHANGELOG[0].items.filter(x=>x[3]&&ACT[x[3]]);if(!st
  const end=()=>{clear();bar.classList.remove('on');root.classList.remove('touring');shut();render();go('start')};
  const spot=k=>{if(!k)return;const r=[...document.querySelectorAll('#box .row')].find(x=>x.textContent.includes(k));if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}};
  const step=()=>{clear();busy=true;const[ic,t,d,a,k]=steps[i];shut();
-  bar.innerHTML=`<span class="tic"><svg><use href="#${ic}"/></svg></span><div class="grow"><small>Neu · ${i+1} von ${steps.length}</small><b>${t}</b><span>${d}</span></div><button class="tlink" data-tx>Beenden</button><button class="tbtn" data-tn>${i<steps.length-1?'Weiter':'Fertig'}</button>`;
+  bar.innerHTML=`<div class="tprog">${steps.map((_,n)=>`<i class="${n<i?'done':n===i?'now':''}"></i>`).join('')}</div><div class="tbody"><span class="tic"><svg><use href="#${ic}"/></svg></span><div class="grow"><small>Neu in ${CHANGELOG[0].v} · ${i+1}/${steps.length}</small><b>${t}</b><span>${d}</span></div></div><div class="tfoot"><button class="tlink" data-tx>Beenden</button><button class="tbtn" data-tn>${i<steps.length-1?'Weiter <svg width="14" height="14"><use href="#i-right"/></svg>':'Fertig 🎉'}</button></div>`;
   bar.classList.remove('on');void bar.offsetWidth;bar.classList.add('on');
   if(a.startsWith('set:')||a==='types'){if(view!=='setup')go('setup');later(()=>{ACT[a][1]();later(()=>spot(k),420)},300)}
   else{const tgt={woche:'woche',monat:'monat',heute:'woche',schule:'planer',todos:'planer',notizen:'planer'}[a];if(a==='schule')ptab='schule';if(a==='todos')ptab='todo';if(a==='notizen')ptab='notiz';if(tgt)go(tgt);else ACT[a][1]()}
   later(()=>busy=false,650)};
- bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;i<steps.length?step():end()};
+ bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;if(i<steps.length)step();else{end();setTimeout(celebrate,400)}};
  root.classList.add('touring');step()}
 function openNews(){const c=CHANGELOG[0];
  ob.innerHTML=(c.big?`<div class="card wnc wnbig" style="--c:${Math.min(c.items.length,4)}"><div class="wnhero"><div class="wnglow"></div><div class="wnorb"></div><div class="wnnum">${c.v}</div>${'<i class="wnsp"></i>'.repeat(6)}<div class="wntag">Das größte Update</div></div><h2>Neu in Stempeluhr</h2><div class="wnv">${esc(c.d)}</div>`:`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>`)+`
@@ -1436,7 +1443,7 @@ function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===ob
 function intro(then){const el=$('#intro');if(!el||!S.look.anim)return then();
  el.classList.remove('out');el.classList.add('on');let done=false;
  const end=()=>{if(done)return;done=true;el.classList.add('out');then();setTimeout(()=>el.classList.remove('on','out'),600)};
- el.onclick=end;setTimeout(end,1900)}
+ el.onclick=end;setTimeout(end,1750)}
 function openOb(){obStep=0;rOb();ob.classList.add('on')}
 const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
 ob.onchange=e=>{if(e.target.id==='obFile')readFile(e.target,x=>{$('#obI').value=x;if(restore(x))obDone('Backup eingespielt – willkommen zurück'+(S.profile.name?', '+S.profile.name:''));else $('#obMsg').textContent='Diese Datei ist kein gültiges Backup.'})};
@@ -1642,6 +1649,7 @@ addEventListener('online',sync);
     AU=null;auSave()}})},900)})();setInterval(()=>{if(!document.hidden)sync()},60000);setTimeout(sync,1200);
 $('#repBtn').onclick=()=>openSheet('report');$('#mTitle').onclick=()=>{mOff=0;rMonat()};
 swipe($('#days'),()=>{wOff--;rWoche()},()=>{wOff++;rWoche()});swipe($('#calWrap'),()=>{mOff--;rMonat()},()=>{mOff++;rMonat()});
+$('#aibtn').addEventListener('click',openFaq);
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
