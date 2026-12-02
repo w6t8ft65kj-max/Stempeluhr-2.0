@@ -733,6 +733,7 @@ function rStart(live){
  if(live)return;
  let bn='';if(r&&S.remind.on&&now()-r.s>S.remind.h*H)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-bell"/></svg><span class="grow">Seit ${F(now()-r.s)} eingestempelt. Vergessen auszustempeln?</span><button data-act="stop">Stopp</button></div>`;
  else if(w>S.maxDay*M)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-warn"/></svg><span class="grow">Über ${F(S.maxDay*M)} heute – Höchstarbeitszeit überschritten.</span></div>`;
+ if(!bn&&!S.notice1&&S.lastBackup<Date.parse('2026-12-02T13:30:00Z'))bn=`<div class="banner" style="flex-wrap:wrap;gap:10px 12px;padding:12px 14px"><span class="grow" style="flex:1 1 calc(100% - 40px);font-size:14px"><b>🔔 Heute Abend kommt ein Update!</b><br>Bitte jetzt ein Backup machen.</span><button data-act="notice" aria-label="Hinweis schließen" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px;align-self:flex-start">✕</button><button data-act="backup" style="flex:1">Backup sichern</button></div>`;
  if(!bn&&S.bkEvery){const last=S.lastBackup||S.since,days=Math.floor((now()-last)/D);if((S.entries.length||S.school.grades.length)&&days>=S.bkEvery&&now()>S.bkSnooze)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-box"/></svg><span class="grow">${S.lastBackup?'Letztes Backup vor '+days+' Tagen':'Noch kein Backup'} – jetzt sichern?</span><button data-act="backup">Sichern</button><button data-act="snooze" aria-label="Später erinnern" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`}
  if(!bn){const x=nextExam();if(x&&inDays(x.date)<=2){const s=subj(x.subj);bn=`<button class="banner" data-go="planer" data-school style="width:100%;text-align:left"><svg width="22" height="22" style="flex:none"><use href="#i-plan"/></svg><span class="grow"><b>${esc(x.type)} ${relDay(inDays(x.date))}</b> · ${esc(s?s.name:'')}${x.title?' – '+esc(x.title):''}</span></button>`}}
  $('#banner').innerHTML=bn;
@@ -1226,6 +1227,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  if(e.target.closest('[data-act=stop]'))stamp();
  if(e.target.closest('[data-act=backup]'))doBackup();
  if(e.target.closest('[data-act=saldo]'))saldoSheet();
+ if(e.target.closest('[data-act=notice]')){S.notice1=true;save();rStart();return}
  if(e.target.closest('[data-act=snooze]')){S.bkSnooze=now()+7*D;save();rStart();toast('Ich erinnere dich in 7 Tagen')}});
 function doBackup(){shareFile('Stempeluhr-Backup-'+dk(now())+'.json',JSON.stringify(S),'application/json');S.lastBackup=now();save();if(view==='start')rStart();toast('Backup erstellt – speicher es in „Dateien“')}
 $('#mainBtn').onclick=()=>{bump($('#go'));stamp()};
