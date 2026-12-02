@@ -66,7 +66,7 @@ h1{font-size:34px;line-height:1.05;margin:8px 4px 18px;letter-spacing:-.02em;fon
 .hello{text-align:center;color:var(--sub);font-size:17px;margin:clamp(4px,2vh,24px) 0 0;min-height:24px}
 .big{font-size:clamp(80px,24vw,130px);font-weight:200;text-align:center;letter-spacing:-.02em;line-height:1;margin:2px 0 clamp(16px,3.5vh,40px);color:#d6d7de}
 .big small{font-size:.32em;color:var(--sub);font-weight:300;margin-left:4px;display:inline-block}
-.banner.ann>[data-act=ann]{background:none!important;box-shadow:none!important;border:0!important;min-height:0}.banner.ann{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}.annic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#ffd60a,#ff9f0a);color:#000}.annx{flex:none;background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px;min-height:36px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px}.banner.ann>[data-act=ann]{background:none!important;box-shadow:none!important;border:0!important;min-height:0}.banner.ann{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}.annic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#ffd60a,#ff9f0a);color:#000}.annx{flex:none;background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px;min-height:36px}
 .banner{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(255,90,82,.18);border:1px solid rgba(255,90,82,.35);margin-bottom:14px;font-size:15px}
 .banner .grow{flex:1}
 .banner button{min-height:40px;padding:0 14px;border-radius:20px;background:var(--red);color:#fff;font-weight:600;font-size:14px}
@@ -460,6 +460,35 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .wnmore{margin:18px 0 0;text-align:left}.wnmore summary{list-style:none;text-align:center;color:var(--sub);font-size:14px;cursor:pointer;min-height:36px;display:grid;place-items:center}
 .wnmore summary::-webkit-details-marker{display:none}
 .wnc .obb{margin-top:22px}
+/* Großes Update: Bühne mit leuchtender Versionsnummer, Karten fliegen nacheinander herein */
+.wnbig{overflow:hidden;position:relative;padding-top:8px!important}
+.wnhero{position:relative;height:210px;display:grid;place-items:center;margin:0 -22px 8px}
+.wnorb{position:absolute;width:230px;height:230px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(255,214,10,.45) 60%,rgba(255,255,255,0) 80%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 66%,transparent 67%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 66%,transparent 67%);animation:wnspin 6s linear infinite,wnfade .9s ease-out both .15s}
+.wnglow{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,214,10,.08) 45%,transparent 70%);animation:wnbreath 3.2s ease-in-out infinite,wnfade 1s ease-out both}
+.wnnum{position:relative;font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(100deg,#8e8e93 0%,#fff 35%,#ffd60a 50%,#fff 65%,#8e8e93 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wnzoom .9s cubic-bezier(.2,1.25,.4,1) both .1s,wnshine 3.5s ease-in-out infinite 1s}
+.wntag{position:absolute;bottom:22px;left:0;right:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);animation:rise .6s var(--ez) both .55s}
+.wnsp{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;animation:wnfloat 3s ease-in-out infinite}
+.wnsp:nth-child(4){left:22%;top:62%;animation-delay:.4s}.wnsp:nth-child(5){left:76%;top:30%;animation-delay:1.1s;background:#ffd60a}
+.wnsp:nth-child(6){left:66%;top:70%;animation-delay:1.8s}.wnsp:nth-child(7){left:30%;top:24%;animation-delay:2.4s;background:#ffd60a}
+.wnsp:nth-child(8){left:84%;top:56%;animation-delay:.9s}.wnsp:nth-child(9){left:14%;top:40%;animation-delay:2s}
+.wnbig h2{animation:rise .6s var(--ez) both .45s}
+.wnbig .wni{opacity:0;animation:wncard .65s var(--ez) forwards;animation-delay:calc(.8s + var(--n)*.16s)!important}
+.wnbig .wnic{animation:wnicon .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.95s + var(--n)*.16s)}
+.wnbig .wni:nth-child(1) .wnic svg{animation:wnspin 1.2s var(--ez) both;animation-delay:calc(1.1s)}
+.wnbig .wni:nth-child(2) .wnic svg{transform-origin:50% 10%;animation:wnring 1.2s ease-in-out both 1.35s}
+.wnbig .wni:nth-child(3) .wnic svg{animation:wntwinkle 2.4s ease-in-out infinite 1.5s}
+.wnbig .obb,.wnbig .obl{animation:rise .6s var(--ez) both;animation-delay:calc(1.1s + var(--c,3)*.16s)}
+@keyframes wnspin{to{transform:rotate(360deg)}}
+@keyframes wnfade{from{opacity:0;transform:scale(.6)}}
+@keyframes wnbreath{50%{transform:scale(1.12);opacity:.7}}
+@keyframes wnzoom{from{opacity:0;transform:scale(.4)}}
+@keyframes wnshine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes wnfloat{0%{opacity:0;transform:translateY(10px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes wncard{from{opacity:0;transform:translate3d(0,22px,0) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wnicon{from{transform:scale(.3) rotate(-30deg)}}
+@keyframes wnring{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-15deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+@keyframes wntwinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
+
 .tour{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:35;display:none;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:22px;background:linear-gradient(160deg,rgba(64,64,72,.96),rgba(28,28,34,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.6);max-width:540px;margin:0 auto}
 .tour.on{display:flex;animation:tourIn .45s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes tourIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
@@ -779,7 +808,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.5';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='7.0';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -793,7 +822,7 @@ const BG={schwarz:'Schwarz Glas',nacht:'Nacht',ozean:'Ozean',sunset:'Sonnenunter
 
 const DEF=()=>({v:3,profile:{name:'',firma:''},soll:[462,462,462,462,462,0,0],startSaldoH:0,urlaubTage:25,
  autoPause:{on:true,nach:360,min:45},round:0,maxDay:600,remind:{on:true,h:10},
- lohn:{on:false,rate:0,zuschlag:50},tpl:{s:'07:30',e:'16:15',p:45},absMin:{},absTypeMin:{},since:Date.now(),lastBackup:0,bkEvery:30,bkSnooze:0,school:{subjects:[],lessons:[],grades:[],exams:[],key:[88,75,63,50],mode:'pts',lastMax:''},lists:['Arbeit','Schule','Privat'],hideDone:false,look:{acc:'schwarz',bg:'schwarz',mono:true,fmt:'text',sec:true,anim:true,greet:true,greetTxt:'',ring:'pct',party:true,intro:true,size:'n',icons:'mono',labels:true,corners:'round',font:'sys',ringW:'n',custom:'#9bc63f',tiles:{end:true,diff:true,pause:true,week:true,konto:true}},
+ lohn:{on:false,rate:0,zuschlag:50},tpl:{s:'07:30',e:'16:15',p:45},notify:{long:true,longH:10,pause:true,end:true,test:true},absMin:{},absTypeMin:{},since:Date.now(),lastBackup:0,bkEvery:30,bkSnooze:0,school:{subjects:[],lessons:[],grades:[],exams:[],key:[88,75,63,50],mode:'pts',lastMax:''},lists:['Arbeit','Schule','Privat'],hideDone:false,look:{acc:'schwarz',bg:'schwarz',mono:true,fmt:'text',sec:true,anim:true,greet:true,greetTxt:'',ring:'pct',party:true,intro:true,size:'n',icons:'mono',labels:true,corners:'round',font:'sys',ringW:'n',custom:'#9bc63f',tiles:{end:true,diff:true,pause:true,week:true,konto:true}},
  projects:[{id:1,name:'Firma',color:'#f5f5f7'},{id:2,name:'Berufsschule',color:'#8e8e93'}],curProj:1,
  entries:[],abs:{},todos:[],notes:[]});
 function seed(){
@@ -816,7 +845,40 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=merge(DEF(),JSON.parse(raw));el
 (()=>{const sc=S.school;if(!sc)return;sc.subjects.forEach(s=>{if(/^it[- ]?labor$/i.test(s.name.trim()))s.groups=['Hofer','Mühlebach','Volker'];else if((s.groups||[]).length){s.groups=[];sc.grades.forEach(g=>{if(g.subj===s.id)g.grp=null})}});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
 if(!S.mig63){S.mig63=true;if(S.autoPause.min===30)S.autoPause.min=45}
 if(!S.look.mono){S.look.mono=true;S.look.acc='schwarz';S.look.bg='schwarz'}
-const save=()=>{_ix=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queueSync()};
+// ── Cloud: Login per E-Mail-Code + Sync über Supabase. Jeder sieht nur seine eigene Zeile (Row Level Security). ──
+const SB='https://hjqlldlrcehavdcrsxdu.supabase.co',SBK='sb_publishable_Yn2RoG4-AYTV52ZaUYIPzQ_A5_ntvVm',AK='stempel-auth',LOCAL=['seen','ann'];
+let AU=null,syT=0,syBusy=false,syErr='';try{AU=JSON.parse(localStorage.getItem(AK))}catch(e){}
+function auSave(){try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}}
+function setSess(j){AU={...(AU||{}),at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3,id:j.user.id,email:j.user.email};auSave()}
+async function sbF(path,opt={},auth=true){const hd={apikey:SBK,'Content-Type':'application/json',...(opt.headers||{})};
+ if(auth){await sbTok();if(!AU)throw new Error('login');hd.Authorization='Bearer '+AU.at}
+ const r=await fetch(SB+path,{...opt,headers:hd,cache:'no-store'});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||'Fehler '+r.status);e.status=r.status;throw e}return j}
+async function sbTok(){if(!AU||AU.exp-60e3>Date.now())return;
+ try{setSess(await sbF('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.rt})},false))}
+ catch(e){if(e.status>=400&&e.status<500){AU=null;auSave()}throw e}}
+const cloud={
+ send:email=>sbF('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:JSON.stringify({email,create_user:true})},false),
+ verify:async(email,token)=>setSess(await sbF('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email,token})},false)),
+ byLink:async(at,rt)=>{const u=await sbF('/auth/v1/user',{headers:{Authorization:'Bearer '+at}},false);setSess({access_token:at,refresh_token:rt,expires_in:3600,user:u})},
+ byRT:async rt=>setSess(await sbF('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:rt})},false)),
+ out:async()=>{try{await sbF('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;auSave()},
+ get:async()=>(await sbF('/rest/v1/app_state?select=data&user_id=eq.'+AU.id))[0]||null,
+ put:()=>sbF('/rest/v1/app_state',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.id,data:S,updated_at:new Date().toISOString()})})};
+function applyRemote(d){const keep={};LOCAL.forEach(k=>keep[k]=S[k]);S=merge(DEF(),clean(d));Object.assign(S,keep);_ix=null;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyLook();if(!sheet.classList.contains('on'))render()}
+// shortcut: der neuere Stand gewinnt ganz (kein Zusammenführen einzelner Einträge) – reicht, solange man nicht auf zwei Geräten gleichzeitig offline arbeitet
+async function sync(){if(!AU||AU.pick||syBusy)return;if(!navigator.onLine){syErr='Offline – wird nachgeholt';return updSync()}syBusy=true;
+ try{const r=await cloud.get(),rm=r?+r.data.mod||0:0,lm=+S.mod||0;
+  if(r&&rm>lm)applyRemote(r.data);else if(!r||lm>rm)await cloud.put();
+  if(AU){AU.last=Date.now();auSave()}syErr=''}catch(e){syErr=e.message==='login'?'Bitte neu anmelden':navigator.onLine?'Sync fehlgeschlagen':'Offline – wird nachgeholt'}
+ finally{syBusy=false;updSync()}}
+function queueSync(){if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
+const ago=t=>{const m=Math.round((Date.now()-t)/M);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
+const syncLbl=()=>!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
+function updSync(){const el=$('#syncLbl');if(el)el.textContent=syncLbl();const c=$('#cSt');if(c)c.textContent=syncLbl()}
+
 const toast=(t,undo)=>{const e=$('#toast');e.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button id="undo">Rückgängig</button>':'');e.classList.toggle('u',!!undo);e.classList.add('on');
  if(undo)$('#undo').onclick=()=>{S=JSON.parse(undo);save();applyLook();e.classList.remove('on','u');if(sheet.classList.contains('on'))close();else render();toast('Wiederhergestellt')};
  clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on','u'),undo?4500:1800)};
@@ -883,7 +945,7 @@ function rStart(live){
  else if(w>S.maxDay*M)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-warn"/></svg><span class="grow">Über ${F(S.maxDay*M)} heute – Höchstarbeitszeit überschritten.</span></div>`;
  if(!bn&&S.bkEvery){const last=S.lastBackup||S.since,days=Math.floor((now()-last)/D);if((S.entries.length||S.school.grades.length)&&days>=S.bkEvery&&now()>S.bkSnooze)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-box"/></svg><span class="grow">${S.lastBackup?'Letztes Backup vor '+days+' Tagen':'Noch kein Backup'} – jetzt sichern?</span><button data-act="backup">Sichern</button><button data-act="snooze" aria-label="Später erinnern" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`}
  if(!bn){const x=nextExam();if(x&&inDays(x.date)<=2){const s=subj(x.subj);bn=`<button class="banner" data-go="planer" data-school style="width:100%;text-align:left"><svg width="22" height="22" style="flex:none"><use href="#i-plan"/></svg><span class="grow"><b>${esc(x.type)} ${relDay(inDays(x.date))}</b> · ${esc(s?s.name:'')}${x.title?' – '+esc(x.title):''}</span></button>`}}
- const ann=S.ann==='big1'?'':`<div class="banner ann"><button class="grow" data-act="ann" style="display:flex;gap:12px;align-items:center;text-align:left;background:none;padding:0;color:inherit"><span class="annic"><svg width="20" height="20"><use href="#i-spark"/></svg></span><span><b>Das größte Update kommt bald</b><br><span class="hint" style="margin:0">Login, Sync, Mitteilungen und eine KI. Mehr erfahren</span></span></button><button data-act="annx" aria-label="Ausblenden" class="annx">✕</button></div>`;
+ const ann=true?'':`<div class="banner ann"><button class="grow" data-act="ann" style="display:flex;gap:12px;align-items:center;text-align:left;background:none;padding:0;color:inherit"><span class="annic"><svg width="20" height="20"><use href="#i-spark"/></svg></span><span><b>Das größte Update kommt bald</b><br><span class="hint" style="margin:0">Login, Sync, Mitteilungen und eine KI. Mehr erfahren</span></span></button><button data-act="annx" aria-label="Ausblenden" class="annx">✕</button></div>`;
  $('#banner').innerHTML=ann+bn;
  const m=weekStart(0);let tw=0,ts=0;for(let i=0;i<7;i++){const dd=new Date(m);dd.setDate(m.getDate()+i);const kk=dk(dd);tw+=work(kk);ts+=soll(kk)}
  $('#tWeek').textContent=hm(tw);$('#tWeekS').textContent='von '+hm(ts)+' · Woche';
@@ -968,7 +1030,7 @@ const SET={
   <div class="sec">Kacheln auf der Startseite</div><div class="grp">${row('i-list','','Fertig um',tog('look.tiles.end'))}${row('i-list','','Differenz',tog('look.tiles.diff'))}${row('i-list','','Pause',tog('look.tiles.pause'))}${row('i-list','','Woche',tog('look.tiles.week'))}${row('i-list','','Gleitzeit-Konto',tog('look.tiles.konto'))}</div>
   <div class="sec">Anzeige</div><div class="grp">${row('i-clock','','Zeitformat',selI('look.fmt',[['text','7 Std. 42 Min.'],['hm','7:42 h'],['dec','7,70 h']]))}${row('i-paint','','Textgröße',selI('look.size',[['n','Kompakt'],['l','Groß']]))}${row('i-timer','','Sekunden anzeigen',tog('look.sec'))}${row('i-play','','Animationen',tog('look.anim'))}</div>`],
  abw:['Abwesenheiten',()=>`<div class="grp">${navR('i-list','Alle Abwesenheiten',Object.keys(S.abs).length||'','data-sheet="abs"')}${navR('i-sun','Feiertage importieren','','data-sheet="hol"')}${navR('i-leaf','Abwesenheitstypen','','data-sheet="types"')}</div>`],
- daten:['Backup & Export',()=>`<button class="obb" data-bk style="margin:0 0 6px">Backup jetzt sichern</button><p class="hint" style="text-align:center;margin:0 0 16px">${S.lastBackup?'Letztes Backup: '+new Date(S.lastBackup).toLocaleDateString('de-AT'):'Noch kein Backup gemacht'}</p><div class="grp" style="margin-bottom:12px">${row('i-bell','','Erinnerung',selI('bkEvery',[[7,'Jede Woche'],[14,'Alle 2 Wochen'],[30,'Jeden Monat'],[0,'Aus']]))}</div><div class="grp">${navR('i-box','Backup erstellen','','data-sheet="export"')}${navR('i-restore','Backup einspielen','','data-sheet="import"')}${navR('i-table','Export als Tabelle (CSV)','','data-sheet="csv"')}</div><p class="hint">Mach ab und zu ein Backup. Bei einem neuen Handy fügst du es beim ersten Start ein.</p><div class="grp">${navR('i-trash','Zeiten löschen','','data-sheet="wipe"')}</div>`]};
+ daten:['Backup & Export',()=>`<button class="obb" data-bk style="margin:0 0 6px">Backup jetzt sichern</button><p class="hint" style="text-align:center;margin:0 0 16px">${S.lastBackup?'Letztes Backup: '+new Date(S.lastBackup).toLocaleDateString('de-AT'):'Noch kein Backup gemacht'}</p><div class="grp" style="margin-bottom:12px">${row('i-bell','','Erinnerung',selI('bkEvery',[[7,'Jede Woche'],[14,'Alle 2 Wochen'],[30,'Jeden Monat'],[0,'Aus']]))}</div><div class="grp">${navR('i-box','Backup in iCloud sichern','','data-act="backup"')}${navR('i-box','Backup erstellen','','data-sheet="export"')}${navR('i-restore','Backup einspielen','','data-sheet="import"')}${navR('i-table','Export als Tabelle (CSV)','','data-sheet="csv"')}</div><p class="hint">Mach ab und zu ein Backup. Bei einem neuen Handy fügst du es beim ersten Start ein.</p><div class="grp">${navR('i-trash','Zeiten löschen','','data-sheet="wipe"')}</div>`]};
 // Gleitzeit: man trägt den aktuellen Stand ein, der Startwert wird daraus berechnet
 function saldoSheet(){const cur=saldo(),base=cur-S.startSaldoH*H,a=Math.abs(Math.round(cur/M));
  const d={neg:cur<0,h:Math.floor(a/60),m:a%60},val=()=>(d.neg?-1:1)*(d.h*H+d.m*M);
@@ -991,6 +1053,58 @@ function calcPlan(k,goal,startT,pauseMin){const today=dk(now()),cur=saldo(),need
   if(r){const left=need-d.w,pp=A.on&&d.p<A.min*M&&need>A.nach*M?A.min*M-d.p:0;return{need,end:left>0?now()+left+pp:null,done:left<=0,pause:pp}}
   if(d.es.length)return{need,finished:true}}
  const p=need>0?pauseMin*M:0,st=k===today?Math.max(now(),setT(k,startT)):setT(k,startT);return{need,end:need>0?st+need+p:null,start:st,pause:p}}
+// ── Mitteilungen (Web Push). Abo liegt in push_subs, die Server-Funktion „notify“ entscheidet, wann etwas kommt. ──
+const VAPID='BLsUAOB4Uem-8DNmDOQHdz9VEWm5lxlL3NvClX10B3jOo3PzcUMvQMwcXoP3SYcgCZXDUjZFGu6iMvXkqnaV70Q';
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+async function pushSub(){if(!pushOK())return null;const reg=await navigator.serviceWorker.getRegistration();return reg?reg.pushManager.getSubscription():null}
+async function pushOn(){if(!pushOK())throw new Error(navigator.standalone===false?'Erst über „Zum Home-Bildschirm“ installieren.':'Dein Gerät unterstützt keine Mitteilungen.');
+ if(await Notification.requestPermission()!=='granted')throw new Error('Mitteilungen sind in den iPhone-Einstellungen nicht erlaubt.');
+ const reg=await navigator.serviceWorker.ready;const s=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+ const j=s.toJSON();await sbF('/rest/v1/push_subs',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({endpoint:j.endpoint,user_id:AU.id,p256dh:j.keys.p256dh,auth:j.keys.auth})})}
+async function pushOff(){const s=await pushSub();if(!s)return;try{await sbF('/rest/v1/push_subs?endpoint=eq.'+encodeURIComponent(s.endpoint),{method:'DELETE'})}catch(e){}await s.unsubscribe()}
+function notifySheet(){const n=S.notify;
+ const tg=(k,t,x)=>`<label class="row"><span class="grow">${t}${x?`<br><span class="hint" style="margin:0">${x}</span>`:''}</span><span class="sw"><input type="checkbox" data-nk="${k}" ${n[k]?'checked':''} aria-label="${t}"><i></i></span></label>`;
+ const body=on=>head('Mitteilungen')+`<div class="grp"><label class="row"><span class="grow"><b>Mitteilungen</b></span><span class="sw"><input type="checkbox" data-non ${on?'checked':''} aria-label="Mitteilungen"><i></i></span></label></div>
+  <p class="hint" id="nMsg">${AU?'Kommen auch, wenn die App zu ist.':'Melde dich zuerst unter Konto & Sync an.'}</p>
+  <div class="sec">Was soll kommen?</div><div class="grp">${tg('long','Ausstempeln vergessen?','Wenn du länger als '+n.longH+' Std. eingestempelt bist')}${tg('pause','Pause fehlt','Nach 6 Std. Arbeit ohne 30 Min. Pause')}${tg('end','Gleich Feierabend','15 Min. bevor dein Soll erreicht ist')}${tg('test','Test morgen','Am Vortag um 18 Uhr')}</div>
+  <button class="obl" data-ntest style="margin-top:12px">Test-Mitteilung schicken</button>`;
+ pushSub().then(s=>{open(body(!!s),async e=>{const t=e.target;
+  if(t.closest('[data-ntest]')){try{const r=await sbF('/functions/v1/notify',{method:'POST',body:JSON.stringify({test:true})});toast(r&&r.sent?'Gesendet – kommt gleich':'Kein Gerät angemeldet')}catch(err){toast(err.message)}}},null,async e=>{const t=e.target;
+  if(t.dataset.nk){n[t.dataset.nk]=t.checked;save()}
+  if(t.hasAttribute('data-non')){const m=$('#nMsg');t.disabled=true;try{if(t.checked){if(!AU)throw new Error('Melde dich zuerst unter Konto & Sync an.');await pushOn();m.textContent='An – du bekommst jetzt Mitteilungen.'}else{await pushOff();m.textContent='Aus.'}}catch(err){t.checked=!t.checked;m.textContent=err.message}t.disabled=false}})}).catch(()=>toast('Mitteilungen gehen hier nicht'))}
+function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:false,msg:''};
+ const body=()=>head('Konto & Sync')+(st.step==='in'?`<div class="kbig" style="font-size:44px;margin:10px 0 6px">☁︎</div><p style="text-align:center;margin:0 0 2px"><b>${esc(AU.email)}</b></p><p class="hint" style="text-align:center;margin:0 0 18px" id="cSt">${syncLbl()}</p>
+   <button class="obb" data-csync style="margin:0 0 10px">Jetzt synchronisieren</button><button class="obl" data-cout>Abmelden</button>
+   <p class="hint">Deine Daten werden automatisch gesichert, sobald du etwas änderst. Auf einem anderen Gerät meldest du dich einfach mit derselben E-Mail an.</p>`
+  :st.step==='mail'?`<p class="hint" style="margin:0 0 14px">Melde dich mit deinem Google-Konto an. Dann sind deine Daten sicher gespeichert und auf all deinen Geräten gleich.</p>
+   <button class="obb gbtn" data-google style="margin:0 0 12px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Mit Google anmelden</button>
+   <p class="hint" style="margin:0 0 10px">Am iPhone öffnet sich die Anmeldung manchmal in Safari. Dann tippst du dort auf „Code kopieren“ und hier auf:</p>
+   <button class="obl" data-chave style="margin-top:10px">Ich habe schon einen Code</button>`
+  :`<p class="hint" style="margin:0 0 14px">Füg hier den Code ein, den du in Safari mit „Code kopieren“ kopiert hast.</p>
+   <form id="cF2"><div class="grp"><input class="tx num" id="cCode" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="Code" style="width:100%;max-width:none;text-align:center;font-size:28px;letter-spacing:.3em;padding:14px" aria-label="Code aus der E-Mail"></div>
+   <p class="hint" id="fMsg">${esc(st.msg)}</p><button class="obb" type="submit" ${st.busy?'disabled':''}>${st.busy?'Wird geprüft …':'Anmelden'}</button></form><button class="obl" data-cback style="margin-top:10px">Zurück</button>`);
+ const draw=()=>{box.innerHTML=body();const f=$('#cMail')||$('#cCode');if(f&&!st.busy)setTimeout(()=>f.focus(),300)};
+ const after=async()=>{// erster Abgleich nach dem Login: nie stillschweigend Daten überschreiben
+  const r=await cloud.get(),mine=S.entries.length||S.school.grades.length||S.todos.length>3;
+  if(r&&mine&&!(+S.mod&&+S.mod===+r.data.mod)){AU.pick=true;auSave();updSync();box.innerHTML=head('Welche Daten behalten?')+`<p class="hint" style="margin:0 0 14px">In deinem Konto und auf diesem Gerät gibt es schon Daten. Welche willst du behalten? Die anderen werden ersetzt.</p>
+   <div class="grp"><div class="row"><span class="grow">Im Konto</span><span class="hint" style="margin:0">${(r.data.entries||[]).length} ${(r.data.entries||[]).length===1?'Eintrag':'Einträge'}</span></div><div class="row"><span class="grow">Auf diesem Gerät</span><span class="hint" style="margin:0">${S.entries.length} ${S.entries.length===1?'Eintrag':'Einträge'}</span></div></div>
+   <button class="obb" data-pick="cloud" style="margin:14px 0 10px">Daten aus dem Konto</button><button class="obl" data-pick="here">Daten von diesem Gerät</button>`;return}
+  if(r)applyRemote(r.data);else await cloud.put();AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')};
+ open(body(),async e=>{const t=e.target;
+  // Google: Supabase leitet nach dem Login mit den Tokens im #-Teil zurück, das übernimmt der Link-Handler beim Start
+  if(t.closest('[data-google]')){location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
+  if(t.closest('[data-chave]')){st.step='code';st.msg='';return draw()}
+  if(t.closest('[data-cback]')){st.step='mail';st.msg='';return draw()}
+  if(t.closest('[data-csync]')){await sync();toast(syErr||'Synchronisiert');return}
+  if(t.closest('[data-cout]')){await cloud.out();close();render();toast('Abgemeldet – deine Daten bleiben auf diesem Gerät');return}
+  const pk=t.closest('[data-pick]');if(pk){try{if(pk.dataset.pick==='cloud'){const r=await cloud.get();if(r)applyRemote(r.data)}else{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}await cloud.put()}delete AU.pick;AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')}catch(err){toast(err.message)}}});
+ if(AU&&AU.pick)after().catch(err=>toast(err.message));
+ box.onsubmit=async e=>{e.preventDefault();if(st.busy)return;
+  if(e.target.id==='cF1'){const m=$('#cMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('#fMsg').textContent='Bitte eine gültige E-Mail eingeben.';return}
+   st.email=m;st.busy=true;st.msg='';draw();try{await cloud.send(m);st.step='code'}catch(err){st.msg=/rate|seconds/i.test(err.message)?'Bitte kurz warten und nochmal probieren.':navigator.onLine?'Senden hat nicht geklappt: '+err.message:'Du bist offline.'}st.busy=false;draw()}
+  if(e.target.id==='cF2'){const raw=$('#cCode').value.trim(),long=raw.length>=6&&!/^\d+$/.test(raw),c=long?raw:raw.replace(/\D/g,'');if(!long&&c.length<6){$('#fMsg').textContent='Bitte den Code aus der Mail eingeben.';return}
+   st.busy=true;st.msg='';draw();try{long?await cloud.byRT(c):await cloud.verify(st.email,c);await after()}catch(err){st.busy=false;st.msg=/expired|invalid/i.test(err.message)?'Der Code stimmt nicht oder ist abgelaufen.':'Anmelden hat nicht geklappt: '+err.message;draw()}}}}
 function calcSheet(){const today=dk(now()),days=[];for(let i=0;days.length<6&&i<21;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);const k=dk(x);if(soll(k)>0&&!S.abs[k]&&!(k===today&&onDay(k).length&&!run()))days.push(k)}
  const fri=days.find(k=>wdi(fromDk(k))===4&&k!==today);
  const d={k:fri||days[0],keep:0,s:S.tpl.s,p:S.tpl.p,adv:false},cur=saldo();
@@ -1046,6 +1160,7 @@ function rSetup(){
  const wk=S.soll.reduce((a,b)=>a+b,0)*M,nm=S.profile.name||'Dein Name';
  $('#setup').innerHTML=`
  <button class="grp prof" data-set="profil" style="width:100%;text-align:left">${avatar()}<div style="flex:1"><b>${esc(nm)}</b><span>${esc(S.profile.firma||'Tippen, um Name & Firma einzutragen')}</span></div><svg class="chev" style="width:11px;height:18px;color:rgba(235,235,245,.35)"><use href="#i-chev"/></svg></button>
+ <div class="grp" style="margin-top:12px">${navR('i-restore','Konto & Sync',`<span id="syncLbl">${syncLbl()}</span>`,'data-act="cloud"')}${navR('i-bell','Mitteilungen','','data-act="notify"')}</div>
  <div class="sec">Zeiterfassung</div><div class="grp">
   ${navR('i-clock','Arbeitszeit',(wk/H).toLocaleString('de-AT')+' h / Woche','data-set="arbeit"')}
   ${navR('i-scale','Gleitzeit-Konto',sgnHM(saldo())+' h','data-act="saldo"')}
@@ -1085,7 +1200,7 @@ const FAQ=[
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
 const ACT={todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
- schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
+ schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],cloud:['Konto & Sync',()=>cloudSheet()],notify:['Mitteilungen',()=>notifySheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
  'set:pausen':['Pausen einstellen',()=>openSet('pausen')],'set:arbeit':['Arbeitszeit öffnen',()=>openSet('arbeit')],'set:daten':['Backup öffnen',()=>openSet('daten')],'set:look':['Darstellung öffnen',()=>openSet('look')],news:['Was ist neu',()=>{close();setTimeout(openNews,300)}]};
 const STOP=new Set('ich du er sie es wir ihr man mein meine meinen mich mir dein wie was wann warum wer welche kann koennen muss soll will habe hab hat haben ist bin sind war wird werden der die das den dem des ein eine einen einem und oder aber mit von zu zum zur im in am an auf fuer bei aus nicht kein keine noch schon mal bitte gibt geht gehts machen mache mach macht tun eigentlich so da dann wenn ob aendern aendere einstellen eintragen trage funktioniert finde sehe zeigen hilfe frage brauche'.split(' '));
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ');
@@ -1130,21 +1245,38 @@ function dataAnswer(q){const n=' '+norm(q)+' ',has=(...w)=>w.some(x=>n.includes(
  if(has('heute')&&has('gearbeitet','viel','stunden'))return`<b>Heute: ${F(d.w)}</b><span>Soll ${F(d.so)} · ${sgnHM(d.w-d.so)} Std.</span>`;
  if(has('monat')&&has('viel','gearbeitet','stunden')){const a=new Date();a.setDate(1);const t=range(a,new Date(),work);return`<b>Diesen Monat: ${F(t)}</b>@monat`}
  return null}
+// ── KI: unbekannte Fragen gehen (nur angemeldet) an die Server-Funktion „ai“, mit einer kurzen Zusammenfassung der eigenen Daten ──
+function aiCtx(){const k=dk(now()),r=run(),ws=weekStart(0),we=new Date(ws);we.setDate(we.getDate()+6);
+ const sn=id=>(subj(id)||{}).name||'Fach',last=[];for(let i=1;i<=14;i++){const d=new Date();d.setDate(d.getDate()-i);const kk=dk(d),w=work(kk);if(w>0||S.abs[kk])last.push(kk+': '+(S.abs[kk]?S.abs[kk]:F(w)))}
+ return[`Jetzt: ${new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${clk(now())} Uhr`,
+  `Name: ${S.profile.name||'-'}${S.profile.firma?', Firma '+S.profile.firma:''}`,
+  `Status: ${r?'eingestempelt seit '+clk(r.s):'nicht eingestempelt'}; heute ${F(work(k))} von ${F(soll(k))} Soll`,
+  `Gleitzeit-Konto: ${sgnHM(saldo())} Std.`,`Diese Woche: ${F(range(ws,we,work))} von ${F(range(ws,we,soll))} Soll`,
+  `Urlaub: ${urlaub().rest} von ${S.urlaubTage} Tagen übrig`,`Letzte 14 Tage: ${last.join('; ')||'-'}`,
+  `Fächer: ${S.school.subjects.map(s=>{const a=subjAvg(s);return s.name+' (Schnitt '+(a?fmtG(a.g):'–')+(a&&a.pct!=null?', '+Math.round(a.pct)+' %':'')+')'}).join('; ')||'-'}`,
+  `Kommende Tests: ${S.school.exams.filter(x=>x.date>=k&&!x.graded).sort((a,b)=>a.date<b.date?-1:1).slice(0,8).map(x=>x.date+' '+sn(x.subj)+' '+x.type+(x.title?' – '+x.title:'')).join('; ')||'-'}`,
+  `Letzte Noten: ${S.school.grades.slice(-15).map(g=>g.date+' '+sn(g.subj)+' '+g.type+' Note '+fmtG(gOf(g))+(g.pct!=null?' ('+Math.round(g.pct)+' %)':'')).join('; ')||'-'}`,
+  `Offene To-dos: ${S.todos.filter(t=>!t.d).slice(0,25).map(t=>t.t+(t.due?' (bis '+t.due+')':'')).join('; ')||'-'}`,
+  `Notizen: ${S.notes.slice(0,8).map(n=>(n.title||'Ohne Titel')+': '+n.body.slice(0,200).replace(/\s+/g,' ')).join(' | ')||'-'}`].join('\n')}
+async function askAI(q,hist){const r=await sbF('/functions/v1/ai',{method:'POST',body:JSON.stringify({q,ctx:aiCtx(),history:hist.slice(-6)})});return r.a}
 function openFaq(){
  const say=(cls,html)=>{const c=$('#chat'),m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;c.appendChild(m);c.scrollTop=c.scrollHeight;return m};
  const actBtn=a=>ACT[a]?`<button class="msgact" data-act2="${a}">${ACT[a][0]} →</button>`:'';
  const answer=i=>{const f=FAQ[i];return`<b>${f.q}</b><span>${f.a}</span>${actBtn(f.act)}`};
- const asked=new Set(),follow=()=>{const o=[run()?'Wann hab ich Feierabend?':'Einstempeln',...sug.slice(1)].filter(s=>!asked.has(s)&&!(s==='Einstempeln'&&run())).sort(()=>Math.random()-.5);return o.length?`<div class="sugg" style="margin-top:8px">${o.slice(0,2).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>`:''};
+ const hist=[],asked=new Set(),follow=()=>{const o=[run()?'Wann hab ich Feierabend?':'Einstempeln',...sug.slice(1)].filter(s=>!asked.has(s)&&!(s==='Einstempeln'&&run())).sort(()=>Math.random()-.5);return o.length?`<div class="sugg" style="margin-top:8px">${o.slice(0,2).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>`:''};
  const ask=q=>{q=q.trim();if(!q)return;asked.add(q);say('me',esc(q));const t=say('bot typing','<i></i><i></i><i></i>');
   setTimeout(()=>{t.classList.remove('typing');const da=dataAnswer(q);
    if(da){const[html,a]=da.split('@');t.innerHTML=html+(a?actBtn(a):'')+follow()}
    else{const r=rank(q);
+    if(AU&&!(r.length&&r[0][0]>=3)){t.classList.add('typing');t.innerHTML='<i></i><i></i><i></i>';
+     askAI(q,hist).then(a=>{hist.push({role:'user',content:q},{role:'assistant',content:a});t.classList.remove('typing');t.innerHTML='<span class="ai">'+esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+follow();$('#chat').scrollTop=1e6})
+      .catch(()=>{t.classList.remove('typing');t.innerHTML=r.length&&r[0][0]>=1.8?answer(r[0][1])+follow():`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`});return}
     if(r.length&&r[0][0]>=1.8)t.innerHTML=answer(r[0][1])+follow()+(r[1]&&r[1][0]>=1.8?`<small>Oder meintest du:</small><button class="chip" data-fq="${r[1][1]}">${FAQ[r[1][1]].q}</button>`:'');
     else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
    $('#chat').scrollTop=1e6},500+Math.random()*300)};
  const sug=[run()?'Wann hab ich Feierabend?':'Einstempeln','Wie steht meine Gleitzeit?','Was muss ich noch machen?','Wann ist mein nächster Test?','Wie viel hab ich diese Woche gearbeitet?','Wie viel Urlaub hab ich noch?','Ich hab vergessen zu stempeln'];
  open(`<div class="grab"></div><div class="sh"><h3>Hilfe</h3><button class="link" data-close>Fertig</button></div>
- <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich was oder sag mir, was ich tun soll – z. B. „einstempeln“, „Pause“ oder „To-do: Router konfigurieren“.</span><div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
+ <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich was oder sag mir, was ich tun soll – z. B. „einstempeln“, „Pause“ oder „To-do: Router konfigurieren“.${AU?' Ich bin jetzt eine KI und kenne deine Zeiten, Noten und To-dos.':''}</span><div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
  <form class="ask" id="ask"><input id="askIn" type="text" placeholder="Frag etwas …" autocomplete="off" enterkeyhint="send" aria-label="Frage"><button class="sbtn" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button></form>`,
  e=>{const t=e.target;const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
   const a=t.closest('[data-act2]');if(a&&ACT[a.dataset.act2])ACT[a.dataset.act2][1]()});
@@ -1254,6 +1386,8 @@ function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'7.0',d:'3. Dezember 2026',big:true,items:[['i-restore','Konto & Sync','Melde dich mit Google an. Deine Daten sind dann gesichert und auf all deinen Geräten gleich.','cloud'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist. Einschalten unter Einstellungen.','notify'],['i-spark','Smarte Hilfe mit KI','Wenn du angemeldet bist, beantwortet eine KI deine Fragen und kennt dabei deine Zeiten, Noten und To-dos.','']]},
+ {v:'6.6',d:'2. Dezember 2026',items:[['i-restore','Konto & Sync','Melde dich mit deiner E-Mail an – ohne Passwort, mit Code. Deine Daten sind dann gesichert und auf allen Geräten gleich.','cloud']]},
  {v:'6.5',d:'2. Dezember 2026',items:[['i-scale','Gleitzeit-Rechner','Tipp einen Tag an und die App sagt dir, wann du gehen kannst, um dein Plus abzubauen. Tipp dazu auf deine Gleitzeit-Kachel.','rechner']]},
  {v:'6.4.4',d:'2. Dezember 2026',items:[['i-gear','Neue Symbole','Alle Icons neu gezeichnet – klarer und runder. Probier auch die farbige Variante.','set:look','Symbole'],['i-list','Ruhigere Animationen','Alles gleitet jetzt mit einer weichen Kurve – ohne Nachfedern und Ruckeln. Die Kreise füllen sich nacheinander.','woche'],['i-plan','Eigene Fächer','In der Schule gibt es keine Vorlagen mehr – du legst deine Fächer selbst an.','schule'],['i-logo','Intro bei jedem Start','Die Startanimation kommt jetzt bei jedem Öffnen – abschaltbar.','set:look','Intro beim Öffnen'],['i-sun','Automatische Tour','Nach einem Update zeigt dir die App jede Neuerung direkt an der richtigen Stelle.','']]},
  {v:'6.4.1',d:'2. Dezember 2026',items:[['i-play','Animationen repariert','Animationen laufen jetzt auf allen iPhones – auch mit „Bewegung reduzieren“. Ausschalten kannst du sie unter Personalisierung.'],['i-clock','Flüssiger','Die Ansicht ruckelt deutlich weniger.']]},
@@ -1286,7 +1420,7 @@ function tour(){const steps=CHANGELOG[0].items.filter(x=>x[3]&&ACT[x[3]]);if(!st
  bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;i<steps.length?step():end()};
  root.classList.add('touring');step()}
 function openNews(){const c=CHANGELOG[0];
- ob.innerHTML=`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>
+ ob.innerHTML=(c.big?`<div class="card wnc wnbig" style="--c:${Math.min(c.items.length,4)}"><div class="wnhero"><div class="wnglow"></div><div class="wnorb"></div><div class="wnnum">${c.v}</div>${'<i class="wnsp"></i>'.repeat(6)}<div class="wntag">Das größte Update</div></div><h2>Neu in Stempeluhr</h2><div class="wnv">${esc(c.d)}</div>`:`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>`)+`
  <div class="wnl">${c.items.slice(0,4).map(([i,t,d,a],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
  ${c.items.length>4?`<details class="wnmore"><summary>und ${c.items.length-4} weitere Neuerungen</summary><div class="wnl" style="margin-top:14px">${c.items.slice(4).map(([i,t,d])=>`<div class="wni"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></details>`:''}
  ${c.items.some(x=>x[3]&&ACT[x[3]])?`<button class="obb" data-wntour>Neuerungen ansehen</button><button class="obl" data-wn>Überspringen</button>`:`<button class="obb" data-wn>Los geht's</button>`}</div>`;ob.classList.add('on');document.documentElement.classList.add('lock');ob.scrollTop=0}
@@ -1467,10 +1601,12 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  if(e.target.closest('[data-act=stop]'))stamp();
  if(e.target.closest('[data-act=backup]'))doBackup();
  if(e.target.closest('[data-act=saldo]'))saldoSheet();
+ if(e.target.closest('[data-act=cloud]'))cloudSheet();
+ if(e.target.closest('[data-act=notify]'))notifySheet();
  if(e.target.closest('[data-act=annx]')){S.ann='big1';save();rStart();return}
  if(e.target.closest('[data-act=ann]')){open(head('Bald: das größte Update')+`<p class="hint" style="margin:0 0 14px">Stempeluhr bekommt einen eigenen Server. Das kommt:</p><div class="grp">${[['i-restore','Login und Sync','Anmelden per E-Mail-Link, ganz ohne Passwort. Deine Daten sind auf allen Geräten gleich und gehen nie verloren.'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist.'],['i-spark','Eine kleine KI','Die Hilfe wird schlauer und kennt deine Zeiten, Noten und To-dos.']].map(([i,t,x])=>`<div class="row" style="align-items:flex-start">${ico(i)}<span class="grow"><b>${t}</b><br><span class="hint" style="margin:0">${x}</span></span></div>`).join('')}</div><p class="hint">Deine Daten bleiben wie sie sind. Tipp: Mach vorher ein Backup unter Einstellungen → Daten.</p><button class="obb" data-close>Freu mich drauf</button>`);return}
  if(e.target.closest('[data-act=snooze]')){S.bkSnooze=now()+7*D;save();rStart();toast('Ich erinnere dich in 7 Tagen')}});
-function doBackup(){shareFile('Stempeluhr-Backup-'+dk(now())+'.json',JSON.stringify(S),'application/json');S.lastBackup=now();save();if(view==='start')rStart();toast('Backup erstellt – speicher es in „Dateien“')}
+function doBackup(){shareFile('Stempeluhr-Backup-'+dk(now())+'.json',JSON.stringify(S),'application/json');S.lastBackup=now();save();if(view==='start')rStart();toast('Tipp: „In Dateien sichern“ → iCloud Drive → Ordner Stempeluhr')}
 $('#mainBtn').onclick=()=>{bump($('#go'));stamp()};
 $('#sideBtn').onclick=()=>{bump($('#sideBtn'));if(run())pulse();const r=run();if(!r)return openDay(dk(now()));const p=r.p.find(p=>!p.e);if(p){p.e=now();toast('Pause beendet')}else{r.p.push({s:now(),e:null});toast('Pause gestartet')}save();rStart()};
 
@@ -1489,7 +1625,21 @@ $('#nlist').onclick=e=>{const b=e.target.closest('[data-n]');if(b)openNote(+b.da
 $('#newNote').onclick=()=>{const n={id:now(),title:'',body:'',at:now(),pin:false};S.notes.unshift(n);save();openNote(n.id);$('#edT').focus()};
 let tk=0;setInterval(()=>{tk++;if(!run()||counting||document.hidden||$('#v-'+view).classList.contains('a'))return;
  if(view==='start')rStart(tk%30!==0);else if(view==='woche'&&tk%30===0&&!sheet.classList.contains('on'))rWoche()},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();sync()}});
+addEventListener('online',sync);
+(async()=>{const q=new URLSearchParams(location.hash.slice(1));if(!q.get('access_token')&&!q.get('error_description'))return;
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ if(q.get('error_description'))return setTimeout(()=>open(head('Anmelden hat nicht geklappt')+`<p class="hint" style="margin:0 0 12px">Meldung vom Server:</p><div class="grp"><div class="row"><span class="grow">${esc((()=>{try{return decodeURIComponent(q.get('error_description').replace(/\+/g,' '))}catch(e){return q.get('error_description')}})())}</span></div></div><p class="hint">Mach einen Screenshot davon und schick ihn mir.</p>`),1200);
+ try{await cloud.byLink(q.get('access_token'),q.get('refresh_token'))}catch(e){return toast('Anmelden hat nicht geklappt')}
+ const pwa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ setTimeout(()=>{if(pwa){cloudSheet();return}
+  // Safari und die Home-Bildschirm-App haben am iPhone getrennte Speicher → Code zum Übertragen
+  open(head('Fast geschafft')+`<p class="hint" style="margin:0 0 14px">Du bist hier im Browser angemeldet. Damit auch die App auf deinem Home-Bildschirm angemeldet ist:</p>
+   <div class="grp"><div class="row"><span class="grow">1. Code kopieren</span></div><div class="row"><span class="grow">2. Stempeluhr-App öffnen → Einstellungen → Konto & Sync</span></div><div class="row"><span class="grow">3. „Ich habe schon einen Code“ antippen und einfügen</span></div></div>
+   <button class="obb" data-cpy style="margin-top:14px">Code kopieren</button><p class="hint" style="text-align:center">Der Code ist geheim – nicht weitergeben.</p>`,
+   async e=>{if(e.target.closest('[data-cpy]')){const rt=AU&&AU.rt;try{await navigator.clipboard.writeText(rt);toast('Kopiert – jetzt in der App einfügen')}catch(x){prompt('Code kopieren:',rt)}
+    // Browser-Sitzung loslassen, damit der Code nur in der App weiterlebt
+    AU=null;auSave()}})},900)})();setInterval(()=>{if(!document.hidden)sync()},60000);setTimeout(sync,1200);
 $('#repBtn').onclick=()=>openSheet('report');$('#mTitle').onclick=()=>{mOff=0;rMonat()};
 swipe($('#days'),()=>{wOff--;rWoche()},()=>{wOff++;rWoche()});swipe($('#calWrap'),()=>{mOff--;rMonat()},()=>{mOff++;rMonat()});
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
