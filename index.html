@@ -236,7 +236,7 @@ textarea.io{width:100%;min-height:140px;background:var(--fill);border:0;border-r
 /* Tabs */
 .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(528px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:40px;background:rgba(95,100,115,.55);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .tabs button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;border-radius:32px;font-size:12px;color:#f2f2f6}
-.tabs svg{width:28px;height:28px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tabs svg{width:27px;height:27px;stroke-width:1.9;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .tabs button[aria-current=true]{color:var(--blue)}
 .tabs button[aria-current=true] svg{transform:scale(1.12)}
 .ind{position:absolute;top:6px;left:6px;height:62px;width:calc((100% - 12px)/5);border-radius:32px;background:rgba(30,34,48,.75);transition:transform .45s cubic-bezier(.3,1.3,.4,1);z-index:0}
@@ -245,19 +245,10 @@ textarea.io{width:100%;min-height:140px;background:var(--fill);border:0;border-r
 /* Animationen */
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(35% 30% at 30% 30%,rgba(60,140,150,.35),transparent 70%),radial-gradient(30% 28% at 75% 60%,rgba(110,80,220,.22),transparent 70%);animation:aur 22s ease-in-out infinite alternate}
 @keyframes aur{to{transform:translate(6%,-4%) rotate(8deg) scale(1.08)}}
-.a .cards,.a .day,.a .cell,.a .stat,.a .grp,.a .pill,.a .go,.a .projs,.a .prof{animation:rise .55s cubic-bezier(.2,.9,.25,1.15) both}
-.a .day:nth-child(2),.a .stat:nth-child(2){animation-delay:.04s}.a .day:nth-child(3),.a .stat:nth-child(3){animation-delay:.08s}.a .day:nth-child(4),.a .stat:nth-child(4){animation-delay:.12s}.a .day:nth-child(5),.a .stat:nth-child(5){animation-delay:.16s}.a .day:nth-child(6),.a .stat:nth-child(6){animation-delay:.2s}.a .day:nth-child(7){animation-delay:.24s}
-.a .cell{animation-delay:calc(var(--i,0)*12ms)}
-.a .pill{animation-delay:.08s}.a .projs{animation-delay:.1s}.a .go{animation-delay:.14s}
-@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
-.a circle.pg{animation:draw 1s cubic-bezier(.3,.8,.3,1) both .15s}
-@keyframes draw{from{stroke-dashoffset:var(--L)}}
-.a .bar i.w,.a .bar i.p,.a .wb .t i{animation:grow .9s cubic-bezier(.3,.8,.3,1) both .2s;transform-origin:left}
-@keyframes grow{from{transform:scaleX(0)}}
-.a .minib i{animation:growy .8s cubic-bezier(.3,.8,.3,1) both .2s;transform-origin:bottom}
-@keyframes growy{from{transform:scaleY(0)}}
-.a .big{animation:zoom .7s cubic-bezier(.2,.9,.25,1) both}
-@keyframes zoom{from{opacity:0;transform:scale(.92);filter:blur(8px)}}
+.day .c{will-change:transform;transform:translateZ(0)}
+
+
+
 .live .colon{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:.25}}
 .tickin{animation:tick .35s ease-out}
@@ -266,7 +257,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 @keyframes glow{50%{box-shadow:0 0 0 8px rgba(255,90,82,.14),0 0 40px rgba(255,90,82,.35)}}
 @keyframes glowv{50%{box-shadow:0 0 0 8px rgba(123,77,255,.16),0 0 40px rgba(123,77,255,.4)}}
 .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{40%{transform:scale(.93)}}
+
 .go .main,.go .side,.pill,.day,.cell,.row,.sbtn,.arr,.nav2 button,.projs button{transition:transform .18s cubic-bezier(.3,1.4,.5,1),background .3s,filter .2s}
 .go .main:active,.go .side:active,.pill:active,.day:active,.cell:active,button.row:active,.sbtn:active,.arr:active,.nav2 button:active,.projs button:active{transform:scale(.96)}
 .done .chk.pop svg{animation:chk .4s cubic-bezier(.3,1.6,.5,1)}
@@ -343,7 +334,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .yr i{width:100%;border-radius:6px;background:linear-gradient(180deg,var(--a1),var(--a3));min-height:3px}
 .yr div.cur{color:var(--ink);font-weight:600}
 .slideL{animation:sl .35s cubic-bezier(.2,.9,.3,1)}.slideR{animation:sr .35s cubic-bezier(.2,.9,.3,1)}
-@keyframes sl{from{opacity:0;transform:translateX(40px)}}@keyframes sr{from{opacity:0;transform:translateX(-40px)}}
+
 /* Onboarding */
 .ob{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top) + 40px) 20px 0;background:rgba(4,5,10,.86)}
 html.lock,html.lock body{overflow:hidden}
@@ -402,7 +393,7 @@ html.lock,html.lock body{overflow:hidden}
 .dial .big small{font-size:.36em}
 .dpct{color:var(--sub);font-size:16px;margin-top:6px}
 .dg{display:inline-block}.dg.roll{animation:roll .5s cubic-bezier(.2,.9,.25,1.25)}
-@keyframes roll{from{transform:translateY(-55%);opacity:0;filter:blur(4px)}}
+
 .burst{position:absolute;inset:0;pointer-events:none}
 .burst.ping::before,.burst.ping::after{content:"";position:absolute;inset:3%;border-radius:50%;border:2px solid var(--a1);animation:ping .9s cubic-bezier(.1,.7,.3,1) forwards}
 .burst.ping::after{animation-delay:.15s}
@@ -468,6 +459,20 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .wnmore{margin:18px 0 0;text-align:left}.wnmore summary{list-style:none;text-align:center;color:var(--sub);font-size:14px;cursor:pointer;min-height:36px;display:grid;place-items:center}
 .wnmore summary::-webkit-details-marker{display:none}
 .wnc .obb{margin-top:22px}
+.tour{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:35;display:none;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:22px;background:linear-gradient(160deg,rgba(64,64,72,.96),rgba(28,28,34,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.6);max-width:540px;margin:0 auto}
+.tour.on{display:flex;animation:tourIn .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes tourIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
+html.touring .tabs{opacity:0;pointer-events:none}
+html.touring .sheet .box{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+html.touring main{padding-bottom:190px}
+.tour{flex-wrap:wrap;row-gap:10px}.tour .grow{flex:1 1 calc(100% - 60px)}
+.tour .tlink{flex:none;min-height:38px;padding:0 10px;font-size:14px;color:var(--sub);margin-left:auto}
+.tour .tic{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.14)}.tour .tic svg{width:22px;height:22px}
+.tour small{display:block;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}.tour b{display:block;font-size:15px}.tour span{display:block;font-size:13px;color:rgba(235,235,245,.75);line-height:1.3}
+.tour .tbtn{flex:none;min-height:38px;padding:0 16px;border-radius:19px;background:linear-gradient(180deg,#fff,#d1d1d6);color:#000;font-weight:600;font-size:14px}
+.row.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,40%{background:rgba(255,255,255,.18)}}
+.wnshow{display:table;margin-top:8px;min-height:30px;padding:0 12px;border-radius:15px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important}
 .wn{max-width:520px;margin:0 auto}
 .wnv{text-align:center;color:var(--sub);font-size:14px;animation:rise .5s both}
 .wnt{text-align:center;font-size:40px!important;margin:6px 0 26px!important;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#9a9aa2);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .6s .05s both}
@@ -580,16 +585,34 @@ html[data-bg=schwarz] body::after{display:none}
 .glass,.grp,.day,.stat,.pill,.tiles>*,.banner{background:linear-gradient(155deg,rgba(40,40,46,.72),rgba(18,18,22,.78) 45%,rgba(28,28,33,.75))!important}
 html.icolor[data-acc][data-bg] .grp,.ob .card{background:linear-gradient(155deg,rgba(40,40,46,.72),rgba(18,18,22,.78) 45%,rgba(28,28,33,.75))}
 .dial::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-/* Einblend-Animationen kürzer, ohne Unschärfe, Verzögerungen begrenzt */
-.a .cards,.a .day,.a .stat,.a .grp,.a .pill,.a .go,.a .prof,.a .tiles>*{animation:rise .32s cubic-bezier(.2,.8,.25,1) both!important}
-.a .day:nth-child(n+2),.a .stat:nth-child(n+2),.a .tiles>*:nth-child(n+2){animation-delay:.03s!important}
-.a .day:nth-child(n+4){animation-delay:.06s!important}
-.a .cell{animation:fadeq .25s ease-out both!important;animation-delay:0s!important}
+/* Bewegung: eine Kurve für alles, nur transform + opacity (läuft auf der GPU) */
+:root{--ez:cubic-bezier(.22,1,.36,1);--sheet:cubic-bezier(.32,.72,0,1)}
+.view{animation:vin .3s ease-out}
+@keyframes vin{from{opacity:0}}
+.a .cards,.a .day,.a .stat,.a .grp,.a .pill,.a .go,.a .prof,.a .projs,.a .tiles>*,.a .lnk,.a .shd{animation:rise .55s var(--ez) both!important}
+.a>*:nth-child(2),.a .day:nth-child(2),.a .stat:nth-child(2),.a .tiles>*:nth-child(2){animation-delay:45ms!important}.a>*:nth-child(3),.a .day:nth-child(3),.a .stat:nth-child(3),.a .tiles>*:nth-child(3){animation-delay:90ms!important}.a>*:nth-child(4),.a .day:nth-child(4),.a .stat:nth-child(4),.a .tiles>*:nth-child(4){animation-delay:135ms!important}.a>*:nth-child(5),.a .day:nth-child(5),.a .stat:nth-child(5),.a .tiles>*:nth-child(5){animation-delay:180ms!important}.a>*:nth-child(6),.a .day:nth-child(6),.a .stat:nth-child(6),.a .tiles>*:nth-child(6){animation-delay:225ms!important}.a>*:nth-child(7),.a .day:nth-child(7),.a .stat:nth-child(7),.a .tiles>*:nth-child(7){animation-delay:270ms!important}.a>*:nth-child(8),.a .day:nth-child(8),.a .stat:nth-child(8),.a .tiles>*:nth-child(8){animation-delay:315ms!important}
+.a .cell{animation:fadeq .35s ease-out both!important;animation-delay:calc(var(--i,0)*6ms)!important}
 @keyframes fadeq{from{opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.a .dial{animation:dialIn .55s cubic-bezier(.2,.9,.25,1.1) both}
-@keyframes dialIn{from{opacity:0;transform:scale(.88) rotate(-15deg)}}
-.a .big{animation:none}
+@keyframes rise{from{opacity:0;transform:translate3d(0,12px,0)}}
+.a .wh circle.pg,.a .dial circle.pg{animation:draw 1s var(--ez) both .12s}
+.a .day circle.pg{animation:draw .8s var(--ez) both;animation-delay:calc(.15s + var(--d,0)*55ms)}
+@keyframes draw{from{stroke-dashoffset:var(--L)}}
+.a .bar i.w,.a .bar i.p,.a .wb .t i{animation:grow .8s var(--ez) both .15s;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.a .minib i{animation:growy .7s var(--ez) both .15s;transform-origin:bottom}
+@keyframes growy{from{transform:scaleY(0)}}
+.a .dial{animation:dialIn .6s var(--ez) both}
+@keyframes dialIn{from{opacity:0;transform:scale(.94)}}
+.sheet .box{animation:up .5s var(--sheet)}
+.ind{transition:transform .45s cubic-bezier(.34,1.15,.64,1)!important}
+.slideL{animation:sl .4s var(--ez)}.slideR{animation:sr .4s var(--ez)}
+@keyframes sl{from{opacity:0;transform:translate3d(24px,0,0)}}
+@keyframes sr{from{opacity:0;transform:translate3d(-24px,0,0)}}
+.dg.roll{animation:roll .45s var(--ez)}
+@keyframes roll{from{transform:translateY(-40%);opacity:0}}
+.pop{animation:pop .35s var(--ez)}
+@keyframes pop{40%{transform:scale(.96)}}
+.tabs svg{transition:transform .3s var(--ez)}
 /* Hintergrund: eigene Ebene, ruhiger */
 .bg{transform:translateZ(0);contain:strict}
 .bg svg{animation-duration:60s}
@@ -627,44 +650,51 @@ button:disabled{opacity:.35}
 .go.run{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 34px rgba(255,255,255,.14)!important}
 .go.pz{box-shadow:0 0 0 1px rgba(160,160,170,.3),0 10px 30px rgba(0,0,0,.45)!important}
 
-html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
+
+/* Woche: Karten nur sanft einblenden, Tageskarten als eigene Ebene */
+.a .day{animation:fadeq .22s ease-out both!important;animation-delay:0s!important}
+.day{contain:layout paint;transform:translateZ(0)}
+.day .c svg{shape-rendering:geometricPrecision}
+
+html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after{animation:none!important;transition:none!important}
 
 @media(max-width:380px){.day b{font-size:19px}.day .d{font-size:16px}.day .r{font-size:18px}.chip b{font-size:17px}.tr{gap:14px}.wh .r{font-size:17px}.row{font-size:16px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
-<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="3"/></g></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="16" cy="13" r="1.1"/><circle cx="8" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="16" cy="16.5" r="1.1"/></g></symbol>
-<symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 9 1.6 1.6L13 7.5M8 15.5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 2l.5 2.6 1.7.8 2.3-1.4 2.2 2.2-1.4 2.3.8 1.8 2.3.5v3.2l-2.6.5-.8 1.7 1.4 2.3-2.2 2.2-2.3-1.4-1.8.8-.5 2.3h-3.2l-.5-2.6-1.7-.8-2.3 1.4-2.2-2.2 1.4-2.3-.8-1.8L2 13.6v-3.2l2.6-.5.8-1.7L4 5.9l2.2-2.2 2.3 1.4 1.8-.8.5-2.3zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></symbol>
-<symbol id="i-pie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5V12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5-2.5M10 2.5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-chev" viewBox="0 0 12 20"><path d="m2 2 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 18C4 9 10 5 20 5c0 10-5 15-12 15-1.5 0-3-.5-4-2zm0 0 8-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-box" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5" fill="currentColor"/><path d="M4.5 9h15v10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M9.5 13h5" stroke="#1c1f2c" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-restore" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 9v10a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V9M9.5 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V4h6v2M6 6l1 15h10l1-15M10 10v8M14 10v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.5v4l2.6 1.6M10 3h4M18.2 6.8l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1.4" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.4" fill="currentColor"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="14.5" r="1.1" fill="currentColor"/><circle cx="12" cy="14.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1.1" fill="currentColor"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m7.8 9 1.6 1.6L12.2 8M7.8 15l1.6 1.6 2.8-2.6M14.5 9.5h2M14.5 15.5h2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.3 3.6a1.8 1.8 0 0 1 3.4 0l.3.9a1.8 1.8 0 0 0 2.4 1l.9-.4a1.8 1.8 0 0 1 2.4 2.4l-.4.9a1.8 1.8 0 0 0 1 2.4l.9.3a1.8 1.8 0 0 1 0 3.4l-.9.3a1.8 1.8 0 0 0-1 2.4l.4.9a1.8 1.8 0 0 1-2.4 2.4l-.9-.4a1.8 1.8 0 0 0-2.4 1l-.3.9a1.8 1.8 0 0 1-3.4 0l-.3-.9a1.8 1.8 0 0 0-2.4-1l-.9.4a1.8 1.8 0 0 1-2.4-2.4l.4-.9a1.8 1.8 0 0 0-1-2.4l-.9-.3a1.8 1.8 0 0 1 0-3.4l.9-.3a1.8 1.8 0 0 0 1-2.4l-.4-.9a1.8 1.8 0 0 1 2.4-2.4l.9.4a1.8 1.8 0 0 0 2.4-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.5v4l2.6 1.6M10 3h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m3 2.5 6 7.5-6 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-13 14M5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3.5c.6 3.9 2 5.3 5.9 5.9-3.9.6-5.3 2-5.9 5.9-.6-3.9-2-5.3-5.9-5.9 3.9-.6 5.3-2 5.9-5.9zM17.5 14.5c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.5v10M8 9.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 14v2.5a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M12 13.5v-10M8 7.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 14v2.5a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5M6.5 6.5l.8 11.6a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-11.6M10.2 10.5v6M13.8 10.5v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.4"/><path d="M12 2.5a9.5 9.5 0 1 1-8.2 14.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m8 12.3 2.8 2.8L16.3 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-palm" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c-2-4-6-5-9-4 3 0 6 2 9 4zm0 0c2-4 6-5 9-4-3 0-6 2-9 4zm0 0c-1-4-4-7-7-8 3 2 5 5 7 8zm0 0c1-4 4-7 7-8-3 2-5 5-7 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-paint" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.5" fill="currentColor"/><circle cx="16" cy="10" r="1.5" fill="currentColor"/><path d="M12 21c-1.5-2 0-4 2-4h3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-<symbol id="i-round" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M3 15h18M9 4v16" stroke="currentColor" stroke-width="2"/></symbol>
-<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5M17.5 8v6M14.5 11h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.2a2.3 2.3 0 0 1 0 4.6H16M8.5 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.8 6 1.8 6H4.2S6 14.5 6 10zM10 19.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4.5 10.5h9M4.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-palm" viewBox="0 0 24 24"><path d="M12 21v-8.5M4 11.5c1.5-4 5.2-6 8-6s6.5 2 8 6c-2.4-1.3-5.2-1.6-8-1.6s-5.6.3-8 1.6zM12 5.5V3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2.5 2.5 0 0 1 2.5-2.5h3.4l2 2.2H18a2.5 2.5 0 0 1 2.5 2.5v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-paint" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.4-2-.5-1.4.3-2.5 1.8-2.5h1.6a3.7 3.7 0 0 0 3.7-3.7C20.5 7.3 16.7 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.8" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="14.8" cy="7.8" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-round" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.5a2 2 0 0 1 3.4 0l7 12.2a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10v3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.6" r="1.1" fill="currentColor"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 15.5a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 15.5 3.5-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/><path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice">
@@ -738,6 +768,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="tour" id="tour" role="status"></div>
 <div class="ob" id="ob" role="dialog" aria-modal="true"></div>
 <div class="intro" id="intro" aria-hidden="true"><div class="ibox"><svg class="iring" viewBox="0 0 200 200"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8e8e93"/></linearGradient></defs><circle cx="100" cy="100" r="80" class="it"/><circle cx="100" cy="100" r="80" class="ip" pathLength="100" transform="rotate(-90 100 100)"/><g class="ih"><polyline points="72,100 93,121 131,80" fill="none"/></g></svg>
 <div class="iname">Stempeluhr</div><div class="ihi">Hallo.</div></div><div class="iskip">Tippen zum Überspringen</div></div>
@@ -747,7 +778,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.4.1';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.4.4';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -781,6 +812,7 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=merge(DEF(),JSON.parse(raw));el
  let it=sc.subjects.find(s=>s.name==='IT-Labor');if(!it){it={id:ls[0].id,name:'IT-Labor',color:ls[0].color,groups:['Gruppe 1','Gruppe 2','Gruppe 3']};sc.subjects.splice(sc.subjects.indexOf(ls[0]),0,it)}else if(!(it.groups||[]).length)it.groups=['Gruppe 1','Gruppe 2','Gruppe 3'];
  ls.forEach(s=>{const gi=+s.name.slice(-1)-1;sc.grades.forEach(g=>{if(g.subj===s.id){g.subj=it.id;g.grp=gi}});sc.exams.forEach(x=>{if(x.subj===s.id)x.subj=it.id})});
  sc.subjects=sc.subjects.filter(s=>!ls.includes(s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
+(()=>{const sc=S.school;if(!sc)return;sc.subjects.forEach(s=>{if(/^it[- ]?labor$/i.test(s.name.trim()))s.groups=['Hofer','Mühlebach','Volker'];else if((s.groups||[]).length){s.groups=[];sc.grades.forEach(g=>{if(g.subj===s.id)g.grp=null})}});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
 if(!S.mig63){S.mig63=true;if(S.autoPause.min===30)S.autoPause.min=45}
 if(!S.look.mono){S.look.mono=true;S.look.acc='schwarz';S.look.bg='schwarz'}
 const save=()=>{_ix=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -846,7 +878,7 @@ function rStart(live){
  if(r&&so&&pc>=100&&S.celebrated!==k){S.celebrated=k;save();if(S.look.party)celebrate();toast('Soll erreicht 💪')}
  if(live)return;
  applyTiles();
- let bn='';if(r&&S.remind.on&&now()-r.s>S.remind.h*H)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-bell"/></svg><span class="grow">Seit ${F(now()-r.s)} eingestempelt. Vergessen auszustempeln?</span><button data-act="stop">Stopp</button></div>`;
+ let bn='';if(false)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-bell"/></svg><span class="grow">Seit ${F(now()-r.s)} eingestempelt. Vergessen auszustempeln?</span><button data-act="stop">Stopp</button></div>`;
  else if(w>S.maxDay*M)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-warn"/></svg><span class="grow">Über ${F(S.maxDay*M)} heute – Höchstarbeitszeit überschritten.</span></div>`;
  if(!bn&&S.bkEvery){const last=S.lastBackup||S.since,days=Math.floor((now()-last)/D);if((S.entries.length||S.school.grades.length)&&days>=S.bkEvery&&now()>S.bkSnooze)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-box"/></svg><span class="grow">${S.lastBackup?'Letztes Backup vor '+days+' Tagen':'Noch kein Backup'} – jetzt sichern?</span><button data-act="backup">Sichern</button><button data-act="snooze" aria-label="Später erinnern" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`}
  if(!bn){const x=nextExam();if(x&&inDays(x.date)<=2){const s=subj(x.subj);bn=`<button class="banner" data-go="planer" data-school style="width:100%;text-align:left"><svg width="22" height="22" style="flex:none"><use href="#i-plan"/></svg><span class="grow"><b>${esc(x.type)} ${relDay(inDays(x.date))}</b> · ${esc(s?s.name:'')}${x.title?' – '+esc(x.title):''}</span></button>`}}
@@ -872,7 +904,7 @@ function rWoche(){
  const m=weekStart(wOff),[n,y]=kw(m),today=dk(now());let tw=0,ts=0;
  $('#days').innerHTML=WD.map((name,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),{w,so,auto}=day(k),we=!S.soll[i]&&!w;tw+=w;ts+=so;if(i>4&&!w&&!S.abs[k])return'';
   const df=w-so,ab=S.abs[k];
-  return`<button class="day${k===today?' is':''}${we?' we':''}" data-day="${k}"><span class="c">${we?'':ring(so?w/so:w?1:0,k===today&&run()?'var(--a1)':'var(--dr)',20,5)}</span><span><b>${name}</b><span class="d num">${d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>${ab?`<br><span class="tag">${esc(TYPES[ab]||ab)} · ${hm(absCredit(k))}</span>`:''}${auto?`<br><span class="tag" style="background:rgba(123,77,255,.25);color:#d2c4ff">+${Math.round(auto/M)} Min. Auto-Pause</span>`:''}</span>${we?'':`<span class="r num">${F(w)}<small class="${df>=0?'plus':'minus'}">${F(df,true)}</small></span>`}</button>`}).join('');
+  return`<button class="day${k===today?' is':''}${we?' we':''}" style="--d:${i}" data-day="${k}"><span class="c">${we?'':ring(so?w/so:w?1:0,k===today&&run()?'var(--a1)':'var(--dr)',20,5)}</span><span><b>${name}</b><span class="d num">${d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>${ab?`<br><span class="tag">${esc(TYPES[ab]||ab)} · ${hm(absCredit(k))}</span>`:''}${auto?`<br><span class="tag" style="background:rgba(123,77,255,.25);color:#d2c4ff">+${Math.round(auto/M)} Min. Auto-Pause</span>`:''}</span>${we?'':`<span class="r num">${F(w)}<small class="${df>=0?'plus':'minus'}">${F(df,true)}</small></span>`}</button>`}).join('');
  $('#wRing').innerHTML=ring(ts?tw/ts:0,'var(--wr)')+`<span class="num">${ts?Math.round(tw/ts*100):0}%</span>`;
  $('#wTitle').innerHTML=`Woche ${n}<small>${y}</small>`;
  $('#wSum').innerHTML=`<b>${hm(tw)}</b><small class="${tw>=ts?'plus':'minus'}">${sgnHM(tw-ts)} h</small>`;
@@ -912,7 +944,7 @@ const tog=p=>`<label class="sw"><input type="checkbox" data-k="${p}" data-t="boo
 const numI=(p,min,max,step)=>`<input class="tx nm" type="number" inputmode="decimal" data-k="${p}" data-t="num" min="${min}" max="${max}" step="${step}" value="${get(p)}">`;
 const selI=(p,o)=>`<select class="sl" data-k="${p}" data-t="${typeof o[0][0]==='number'?'num':'str'}">${o.map(([v,l])=>`<option value="${v}" ${get(p)==v?'selected':''}>${l}</option>`).join('')}</select>`;
 const txtI=(p,ph)=>`<input class="tx" type="text" data-k="${p}" data-t="str" placeholder="${ph}" value="${esc(get(p))}">`;
-const ICOL={'i-clock':'#0a84ff','i-scale':'#30b0c7','i-cup':'#bf5af2','i-cal':'#ff9f0a','i-palm':'#34c759','i-bell':'#ff3b30','i-paint':'#ff2d55','i-box':'#0a84ff','i-play':'#5e5ce6','i-list':'#64d2ff','i-sun':'#ffb300','i-leaf':'#30d158','i-plus':'#0a84ff','i-timer':'#ff9f0a','i-round':'#5e5ce6','i-warn':'#ff453a','i-folder':'#ff9f0a','i-restore':'#0a84ff','i-table':'#34c759','i-trash':'#ff453a','i-euro':'#34c759'};
+const ICOL={'i-logo':'#8e8e93','i-spark':'#ffd60a','i-clock':'#0a84ff','i-scale':'#30b0c7','i-cup':'#bf5af2','i-cal':'#ff9f0a','i-palm':'#34c759','i-bell':'#ff3b30','i-paint':'#ff2d55','i-box':'#0a84ff','i-play':'#5e5ce6','i-list':'#64d2ff','i-sun':'#ffb300','i-leaf':'#30d158','i-plus':'#0a84ff','i-timer':'#ff9f0a','i-round':'#5e5ce6','i-warn':'#ff453a','i-folder':'#ff9f0a','i-restore':'#0a84ff','i-table':'#34c759','i-trash':'#ff453a','i-euro':'#34c759','i-share':'#30d158'};
 const ico=(i,c)=>`<span class="ib" style="background:${c||'#636366'};--ic:${c||ICOL[i]||'#636366'}"><svg><use href="#${i}"/></svg></span>`;
 const row=(i,c,l,ctrl,sub)=>`<div class="row">${ico(i,c)}<span class="grow">${l}${sub?`<small>${sub}</small>`:''}</span>${ctrl}</div>`;
 const nav=(i,c,l,sheet,val='')=>`<button class="row" data-sheet="${sheet}">${ico(i,c)}<span class="grow">${l}</span><span class="val">${val}</span><svg class="chev"><use href="#i-chev"/></svg></button>`;
@@ -930,7 +962,7 @@ const SET={
  look:['Personalisierung',()=>`<div class="sec" style="margin-top:0">Farbe</div><div class="grp" style="padding:16px"><div class="acc" style="gap:12px">${Object.entries(ACC).filter(([k])=>k!=='eigene').map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:38px;height:38px"></button>`).join('')}<label class="cpick" aria-pressed="${S.look.acc==='eigene'}" style="--c:${S.look.custom}"><input type="color" data-cpick value="${S.look.custom}" aria-label="Eigene Farbe"></label></div><p class="hint" style="margin:10px 0 0">Der Regenbogen-Kreis = deine eigene Farbe.</p></div>
   <div class="sec">Hintergrund</div><div class="grp">${Object.entries(BG).map(([k,l])=>`<button class="row" data-bgk="${k}"><span class="grow">${l}</span>${S.look.bg===k?'<span style="color:var(--a1);font-weight:600">✓</span>':''}</button>`).join('')}</div>
   <div class="sec">Stil</div><div class="grp">${row('i-paint','','Symbole',selI('look.icons',[['mono','Schwarz-Weiß'],['color','Farbig (wie iOS)']]))}${row('i-paint','','Schrift',selI('look.font',[['sys','Standard'],['round','Rund'],['mono','Digital-Uhr']]))}${row('i-paint','','Ecken',selI('look.corners',[['round','Rund'],['sharp','Kantiger']]))}${row('i-clock','','Ring-Dicke',selI('look.ringW',[['thin','Dünn'],['n','Normal'],['thick','Dick']]))}${row('i-list','','Beschriftung in der Tab-Leiste',tog('look.labels'))}</div>
-  <div class="sec">Startseite</div><div class="grp">${row('i-sun','','Begrüßung',tog('look.greet'))}${S.look.greet?row('i-sun','','Eigener Text',txtI('look.greetTxt','z. B. Let’s go'),'Leer = Guten Morgen, Mahlzeit …'):''}${row('i-clock','','Im Ring anzeigen',selI('look.ring',[['pct','Prozent'],['rest','Restzeit'],['end','Feierabend']]))}${row('i-play','','Feier bei 100 %',tog('look.party'))}${row('i-play','','Intro beim Öffnen',tog('look.intro'))}</div>
+  <div class="sec">Startseite</div><div class="grp">${row('i-sun','','Begrüßung',tog('look.greet'))}${S.look.greet?row('i-sun','','Eigener Text',txtI('look.greetTxt','z. B. Let’s go'),'Leer = Guten Morgen, Mahlzeit …'):''}${row('i-clock','','Im Ring anzeigen',selI('look.ring',[['pct','Prozent'],['rest','Restzeit'],['end','Feierabend']]))}${row('i-spark','','Feier bei 100 %',tog('look.party'))}${row('i-logo','','Intro beim Öffnen',tog('look.intro'))}</div>
   <div class="sec">Kacheln auf der Startseite</div><div class="grp">${row('i-list','','Fertig um',tog('look.tiles.end'))}${row('i-list','','Differenz',tog('look.tiles.diff'))}${row('i-list','','Pause',tog('look.tiles.pause'))}${row('i-list','','Woche',tog('look.tiles.week'))}${row('i-list','','Gleitzeit-Konto',tog('look.tiles.konto'))}</div>
   <div class="sec">Anzeige</div><div class="grp">${row('i-clock','','Zeitformat',selI('look.fmt',[['text','7 Std. 42 Min.'],['hm','7:42 h'],['dec','7,70 h']]))}${row('i-paint','','Textgröße',selI('look.size',[['n','Kompakt'],['l','Groß']]))}${row('i-timer','','Sekunden anzeigen',tog('look.sec'))}${row('i-play','','Animationen',tog('look.anim'))}</div>`],
  abw:['Abwesenheiten',()=>`<div class="grp">${navR('i-list','Alle Abwesenheiten',Object.keys(S.abs).length||'','data-sheet="abs"')}${navR('i-sun','Feiertage importieren','','data-sheet="hol"')}${navR('i-leaf','Abwesenheitstypen','','data-sheet="types"')}</div>`],
@@ -978,12 +1010,11 @@ function rSetup(){
   ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-set="urlaub"')}
  </div>
  <div class="sec">Extras</div><div class="grp">
-  ${navR('i-bell','Erinnerungen',S.remind.on?'nach '+S.remind.h+' Std.':'Aus','data-set="erinnerung"')}
   ${navR('i-paint','Personalisierung',esc(BG[S.look.bg]||''),'data-set="look"')}
  </div>
  <div class="sec">Daten</div><div class="grp">
   ${navR('i-box','Backup & Export',S.lastBackup?'vor '+Math.floor((now()-S.lastBackup)/D)+' T.':'noch nie','data-set="daten"')}
-  ${navR('i-play','App mit Freunden teilen','','id="shApp"')}
+  ${navR('i-share','App mit Freunden teilen','','id="shApp"')}
   ${navR('i-list','Smarte Hilfe','Frag einfach','id="faq"')}
   ${navR('i-sun','Was ist neu','Version '+VERSION,'id="news"')}
  </div>
@@ -998,7 +1029,7 @@ const FAQ=[
  {q:'Was ist das Gleitzeit-Konto?',a:'Dein Plus oder Minus an Stunden. Tipp auf die Kachel „Gleitzeit-Konto“ und trag einmal den Stand ein, den dir deine Firma anzeigt – ab dann rechnet die App weiter.',k:['gleitzeit','konto','ueberstunden','minusstunden','plusstunden','plus','minus','saldo','stand','zeitkonto'],act:'saldo'},
  {q:'Wie trage ich Krank, Urlaub oder Schule ein?',a:'Tag in der Woche antippen → „Abwesenheit“ wählen. Wie viele Stunden das zählt, kannst du dort direkt ändern.',k:['krank','krankenstand','arzt','urlaub','schule','berufsschule','schultag','frei','feiertag','abwesend','abwesenheit','sonderurlaub','zeitausgleich','fehlen'],act:'woche'},
  {q:'Wie lange zählt ein Schultag oder Krankenstand?',a:'Standardmäßig so lange wie dein Soll. Unter Setup → Abwesenheiten → Abwesenheitstypen kannst du z. B. Berufsschule fix auf 8:00 stellen.',k:['stunden','zaehlt','dauer','schultag','berufsschule','krankenstand','urlaubstag','gutschrift','typen','abwesenheitstypen'],act:'types'},
- {q:'Wie werden meine Noten berechnet?',a:'Aus Punkten oder Prozent wird über den Notenschlüssel die Note (bis 50 % = 5). Schularbeiten zählen doppelt, bei IT-Labor zählt jede Gruppe gleich viel.',k:['note','noten','schnitt','durchschnitt','punkte','prozent','notenschluessel','zeugnis','it labor','gruppe','gruppen','dtsm','nwta','berechnet','rechnet'],act:'schule'},
+ {q:'Wie werden meine Noten berechnet?',a:'Aus Punkten oder Prozent wird über den Notenschlüssel die Note (bis 50 % = 5). Schularbeiten zählen doppelt, bei Fächern mit Gruppen zählt jede Gruppe gleich viel.',k:['note','noten','schnitt','durchschnitt','punkte','prozent','notenschluessel','zeugnis','it labor','gruppe','gruppen','dtsm','nwta','berechnet','rechnet'],act:'schule'},
  {q:'Wie trage ich einen Test oder eine Note ein?',a:'Planer → Schule. Bei „Tests“ oder „Noten“ auf das + tippen. Punkte, Prozent oder direkt die Note – die App rechnet den Rest.',k:['test','tests','pruefung','schularbeit','termin','note eintragen','punkte','abgabe','referat'],act:'schule'},
  {q:'Wie mache ich ein Backup?',a:'Setup → Backup & Export → „Backup jetzt sichern“ und in „Dateien“ speichern. Die App erinnert dich auch regelmäßig daran.',k:['backup','sichern','sicherung','export','datei','speichern','exportieren'],act:'set:daten'},
  {q:'Neues Handy – wie bekomme ich meine Daten?',a:'Am alten Handy ein Backup sichern. Am neuen Handy die App öffnen und beim Start „Ich habe ein Backup“ wählen.',k:['handy','neues','neuem','handywechsel','wechseln','uebertragen','wiederherstellen','einspielen','code','verloren','weg'],act:'set:daten'},
@@ -1085,7 +1116,7 @@ function go(v){if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo
  try{history.replaceState(null,'','#'+v)}catch(e){}
  // Erst die Leiste zeichnen lassen, dann den Inhalt bauen – fühlt sich sofort an
  requestAnimationFrame(()=>{const sec=$('#v-'+v);render();document.querySelectorAll('.view').forEach(e=>{e.classList.toggle('on',e===sec);e.classList.remove('a')});window.scrollTo(0,0);
-  void sec.offsetWidth;sec.classList.add('a');clearTimeout(aT);aT=setTimeout(()=>sec.classList.remove('a'),700);if(v==='start')countUp()})}
+  void sec.offsetWidth;sec.classList.add('a');clearTimeout(aT);aT=setTimeout(()=>sec.classList.remove('a'),1500);if(v==='start')countUp()})}
 
 /* ---------- Sheets ---------- */
 const sheet=$('#sheet'),box=$('#box');
@@ -1178,6 +1209,7 @@ function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'6.4.4',d:'2. Dezember 2026',items:[['i-gear','Neue Symbole','Alle Icons neu gezeichnet – klarer und runder. Probier auch die farbige Variante.','set:look','Symbole'],['i-list','Ruhigere Animationen','Alles gleitet jetzt mit einer weichen Kurve – ohne Nachfedern und Ruckeln. Die Kreise füllen sich nacheinander.','woche'],['i-plan','Eigene Fächer','In der Schule gibt es keine Vorlagen mehr – du legst deine Fächer selbst an.','schule'],['i-logo','Intro bei jedem Start','Die Startanimation kommt jetzt bei jedem Öffnen – abschaltbar.','set:look','Intro beim Öffnen'],['i-sun','Automatische Tour','Nach einem Update zeigt dir die App jede Neuerung direkt an der richtigen Stelle.','']]},
  {v:'6.4.1',d:'2. Dezember 2026',items:[['i-play','Animationen repariert','Animationen laufen jetzt auf allen iPhones – auch mit „Bewegung reduzieren“. Ausschalten kannst du sie unter Personalisierung.'],['i-clock','Flüssiger','Die Ansicht ruckelt deutlich weniger.']]},
  {v:'6.4',d:'2. Dezember 2026',items:[['i-list','Smarte Hilfe kann jetzt mehr','Sag „einstempeln“, „Pause“ oder „To-do: …“ – sie erledigt es für dich.'],['i-logo','Neues Logo','Glänzender Ring mit Häkchen – gestempelt, erledigt.'],['i-play','Flüssiger & schöner','Schnellere Seitenwechsel, weniger Ruckeln und alle Knöpfe neu gestaltet – mit Glanz und spürbarem Drück-Effekt.'],['i-clock','Pause auf die Minute','Mit + und − minutengenau einstellen oder direkt eintippen.'],['i-paint','Viel mehr Personalisierung','10 Farben + eigene Farbe, farbige Symbole, runde oder Digital-Schrift, Ecken, Ring-Dicke, Profilbild, eigene Begrüßung, Kacheln auf der Startseite wählen, Ring zeigt Prozent, Restzeit oder Feierabend, große Schrift.'],['i-play','Schnelleres Intro','Kurz und knackig – du fliegst direkt in die App.']]},
  {v:'6.3',d:'2. Dezember 2026',items:[['i-play','Intro-Animation','Kurz und knackig: Die Uhr zeichnet sich, „Stempeluhr“ schimmert auf und du fliegst in die App.'],['i-list','Smarte Hilfe','Frag einfach wie im Chat – sie kennt auch deine Zahlen: Feierabend, Gleitzeit, Urlaub, nächster Test.'],['i-sun','Neues „Was ist neu“','Mit allen bisherigen Versionen zum Nachlesen.'],['i-clock','Bessere Von–Bis-Eingabe','Große Zeitfelder, Pause mit + und −, Dauer sofort sichtbar.'],['i-cup','Mindestpause','Zu kurze Pausen werden automatisch aufgerundet, z. B. von 30 auf 45 Min.'],['i-leaf','Abwesenheitstypen mit Zeit','Z. B. Berufsschule zählt immer 8:00.'],['i-cal','Datum auf der Startseite','Oben steht immer das heutige Datum.'],['i-gear','Aufgeräumt & repariert','Verdienst entfernt, Zeitrad schließt nicht mehr, Einrichtung korrigiert.']]},
@@ -1191,11 +1223,27 @@ const CHANGELOG=[
  {v:'5.0',d:'1. Dezember 2026',items:[['i-restore','Backup beim Start','Neues Handy? Backup einspielen und weiter geht’s.'],['i-gear','Einstellungen in Kategorien','Übersichtlich wie beim iPhone.']]},
  {v:'4.x',d:'1. Dezember 2026',items:[['i-paint','Schwarz Liquid Glass','Seidiger Hintergrund, Glas-Optik, Onboarding, To-dos, Notizen, Stundenzettel.']]}];
 const NEWS=CHANGELOG[0].items;
+// Führt automatisch nacheinander zu jeder Neuerung
+// Führt nacheinander zu jeder Neuerung. Ein Schritt nach dem anderen, Doppeltipps werden ignoriert.
+function tour(){const steps=CHANGELOG[0].items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.length)return;
+ let i=0,busy=false,timers=[];const bar=$('#tour'),root=document.documentElement,later=(f,ms)=>timers.push(setTimeout(f,ms));
+ const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+ const shut=()=>{if(sheet.classList.contains('on')){clearTimeout(cT);sheet.classList.remove('on','closing')}};
+ const end=()=>{clear();bar.classList.remove('on');root.classList.remove('touring');shut();render();go('start')};
+ const spot=k=>{if(!k)return;const r=[...document.querySelectorAll('#box .row')].find(x=>x.textContent.includes(k));if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}};
+ const step=()=>{clear();busy=true;const[ic,t,d,a,k]=steps[i];shut();
+  bar.innerHTML=`<span class="tic"><svg><use href="#${ic}"/></svg></span><div class="grow"><small>Neu · ${i+1} von ${steps.length}</small><b>${t}</b><span>${d}</span></div><button class="tlink" data-tx>Beenden</button><button class="tbtn" data-tn>${i<steps.length-1?'Weiter':'Fertig'}</button>`;
+  bar.classList.remove('on');void bar.offsetWidth;bar.classList.add('on');
+  if(a.startsWith('set:')||a==='types'){if(view!=='setup')go('setup');later(()=>{ACT[a][1]();later(()=>spot(k),420)},300)}
+  else{const tgt={woche:'woche',monat:'monat',heute:'woche',schule:'planer',todos:'planer',notizen:'planer'}[a];if(a==='schule')ptab='schule';if(a==='todos')ptab='todo';if(a==='notizen')ptab='notiz';if(tgt)go(tgt);else ACT[a][1]()}
+  later(()=>busy=false,650)};
+ bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;i<steps.length?step():end()};
+ root.classList.add('touring');step()}
 function openNews(){const c=CHANGELOG[0];
  ob.innerHTML=`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>
- <div class="wnl">${c.items.slice(0,4).map(([i,t,d],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
+ <div class="wnl">${c.items.slice(0,4).map(([i,t,d,a],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
  ${c.items.length>4?`<details class="wnmore"><summary>und ${c.items.length-4} weitere Neuerungen</summary><div class="wnl" style="margin-top:14px">${c.items.slice(4).map(([i,t,d])=>`<div class="wni"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></details>`:''}
- <button class="obb" data-wn>Los geht's</button></div>`;ob.classList.add('on');document.documentElement.classList.add('lock');ob.scrollTop=0}
+ ${c.items.some(x=>x[3]&&ACT[x[3]])?`<button class="obb" data-wntour>Neuerungen ansehen</button><button class="obl" data-wn>Überspringen</button>`:`<button class="obb" data-wn>Los geht's</button>`}</div>`;ob.classList.add('on');document.documentElement.classList.add('lock');ob.scrollTop=0}
 function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>`;
  const P=[['462','38,5 Std. pro Woche','Mo–Fr 7:42 – typisch für Lehrlinge'],['480','40 Std. pro Woche','Mo–Fr 8:00'],['iv','38,5 Std., Freitag kurz','Mo–Do 8:15, Fr 5:30'],['240','20 Std. Teilzeit','Mo–Fr 4:00']];
  const cur=S.soll.join(',');const key=v=>v==='iv'?'495,495,495,495,330,0,0':[v,v,v,v,v,0,0].join(',');
@@ -1214,6 +1262,8 @@ const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
 ob.onchange=e=>{if(e.target.id==='obFile')readFile(e.target,x=>{$('#obI').value=x;if(restore(x))obDone('Backup eingespielt – willkommen zurück'+(S.profile.name?', '+S.profile.name:''));else $('#obMsg').textContent='Diese Datei ist kein gültiges Backup.'})};
 ob.onclick=e=>{const t=e.target;
  if(t.closest('[data-wn]')){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');return}
+ if(t.closest('[data-wntour]')){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');tour();return}
+ const wa=t.closest('[data-wnact]');if(wa){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');const a=ACT[wa.dataset.wnact];if(a)setTimeout(()=>{if(view!=='setup'&&wa.dataset.wnact.startsWith('set:'))go('setup');setTimeout(a[1],250)},50);return}
  if(t.closest('[data-obr]')){obStep='r';rOb();return}
  if(t.closest('[data-obback]')){obStep=0;rOb();return}
  if(t.closest('[data-obgo]')){if(restore($('#obI').value))obDone('Backup eingespielt – willkommen zurück'+(S.profile.name?', '+S.profile.name:''));else $('#obMsg').textContent='Das ist kein gültiger Backup-Code. Kopier ihn komplett aus „Backup erstellen“.';return}
@@ -1257,8 +1307,6 @@ const GN=['','Sehr gut','Gut','Befriedigend','Genügend','Nicht genügend'];
 const ET=['Test','Schularbeit','Prüfung','Abgabe','Referat'];
 const GT=[['Test',1],['Schularbeit',2],['Prüfung',2],['Mitarbeit',1],['Referat',1],['Hausübung',1]];
 const gw=t=>(GT.find(x=>x[0]===t)||[0,1])[1];
-const SUG=['DTSM','NWTA','IT-Labor'];
-const GRP3=['Gruppe 1','Gruppe 2','Gruppe 3'];
 const subj=id=>S.school.subjects.find(s=>s.id===id);
 // Notenschlüssel: key=[ab 1, ab 2, ab 3, über → 4]; alles bis key[3] ist eine 5
 const pctToG=p=>{const k=S.school.key;return p>=k[0]?1:p>=k[1]?2:p>=k[2]?3:p>k[3]?4:5};
@@ -1274,7 +1322,10 @@ const relDay=n=>n===0?'Heute':n===1?'Morgen':'in '+n+' Tagen';
 const dot=c=>`<span class="dt" style="background:${c}"></span>`;
 const chev='<svg class="chev"><use href="#i-chev"/></svg>';
 function nextExam(){const t=dk(now());return S.school.exams.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0]}
-function addSubjects(names){names.forEach(n=>{n=n.trim();if(n&&!S.school.subjects.some(s=>s.name===n))S.school.subjects.push({id:now()+S.school.subjects.length,name:n,color:COLORS[3+S.school.subjects.length%(COLORS.length-3)],groups:n==='IT-Labor'?[...GRP3]:[]})});save()}
+const ITG=['Hofer','Mühlebach','Volker'],isIT=n=>/^it[- ]?labor$/i.test(n.trim());
+// Gruppen gibt es nur bei IT-Labor
+const setGroups=s=>{const it=isIT(s.name);if(it&&!s.groups.length){s.groups=[...ITG];S.school.grades.forEach(g=>{if(g.subj===s.id)g.grp=g.grp??0})}else if(!it&&s.groups.length){s.groups=[];S.school.grades.forEach(g=>{if(g.subj===s.id)g.grp=null})}};
+function addSubjects(names){names.forEach(n=>{n=n.trim();if(n&&!S.school.subjects.some(s=>s.name===n))S.school.subjects.push({id:now()+S.school.subjects.length,name:n,color:COLORS[3+S.school.subjects.length%(COLORS.length-3)],groups:isIT(n)?[...ITG]:[]})});save()}
 // Fach mit Gruppen: jede Gruppe zählt gleich viel
 function subjAvg(s){const gs=S.school.grades.filter(g=>g.subj===s.id);if(!s.groups||!s.groups.length)return avgOf(gs);
  const ga=s.groups.map((_,i)=>avgOf(gs.filter(g=>g.grp===i))).filter(Boolean);if(!ga.length)return null;
@@ -1282,7 +1333,7 @@ function subjAvg(s){const gs=S.school.grades.filter(g=>g.subj===s.id);if(!s.grou
  return{pct:p,g:allP?pctToG(p):ga.reduce((a,x)=>a+x.g,0)/ga.length,n:ga.length}}
 function rSchule(){
  const sc=S.school,el=$('#pSchule');
- if(!sc.subjects.length){el.innerHTML=`<div class="grp" style="padding:26px 20px;text-align:center"><b style="font-size:20px">Berufsschule</b><p class="hint" style="margin:8px 0 18px">Noten und Tests an einem Ort.</p><button class="obb" data-sa="preset" style="margin:0">DTSM, NWTA, IT-Labor anlegen</button><button class="obl" data-sa="subj">Eigene Fächer</button></div>`;return}
+ if(!sc.subjects.length){el.innerHTML=`<div class="grp" style="padding:26px 20px;text-align:center"><b style="font-size:20px">Berufsschule</b><p class="hint" style="margin:8px 0 18px">Noten und Tests an einem Ort.</p><button class="obb" data-sa="subj" style="margin:0">Fach anlegen</button></div>`;return}
  const t=dk(now()),nowHM=clk(now());
  const ex=sc.exams.filter(x=>x.date>=t||(!x.graded&&inDays(x.date)>-30)).sort((a,b)=>a.date<b.date?-1:1);
  const av=sc.subjects.map(s=>[s,subjAvg(s)]);
@@ -1350,18 +1401,15 @@ function keySheet(){const k=[...S.school.key];
  const body=()=>`<div class="grp">${[0,1,2].map(i=>fRow(`${i+1} · ${GN[i+1]}`,`<span class="von">ab</span><input class="tm nm" type="number" inputmode="decimal" data-ki="${i}" value="${k[i]}" aria-label="Grenze Note ${i+1}"><span class="von">%</span>`)).join('')}${fRow('4 · Genügend',`<span class="von">über</span><input class="tm nm" type="number" inputmode="decimal" data-ki="3" value="${k[3]}" aria-label="Grenze Note 4"><span class="von">%</span>`)}<div class="row"><span class="grow">5 · Nicht genügend</span><span class="val" id="k5">bis ${k[3]} %</span></div></div><p class="hint" id="fMsg">Gilt auch rückwirkend für alle Noten mit Punkten oder Prozent.</p>`;
  open(fhead('Notenschlüssel')+body(),e=>{if(e.target.closest('[data-save]')){if(!(k[0]>k[1]&&k[1]>k[2]&&k[2]>k[3]&&k[3]>=0&&k[0]<=100))return $('#fMsg').textContent='Die Grenzen müssen von 1 bis 4 kleiner werden.';S.school.key=k;save();close();toast('Notenschlüssel gespeichert')}},
  null,e=>{const i=e.target.dataset.ki;if(i==null)return;k[i]=parseN(e.target.value)??0;$('#k5').textContent='bis '+k[3]+' %'})}
-function subjSheet(){const draw=()=>{const left=SUG.filter(x=>!S.school.subjects.some(s=>s.name===x));return head('Fächer')+`<div class="grp">${S.school.subjects.map(s=>`<div class="erow" style="padding:12px 16px" data-sid="${s.id}"><div style="display:flex;gap:10px;align-items:center"><input class="tx" type="text" data-sn value="${esc(s.name)}" style="flex:1;text-align:left;max-width:none" aria-label="Fachname"><button class="x" data-sdel="${s.id}" aria-label="Fach löschen"><svg><use href="#i-x"/></svg></button></div><div style="display:flex;justify-content:space-between;align-items:center;margin:2px 0 4px"><span class="hint" style="margin:0">Gruppen</span><select class="sl" data-sg aria-label="Anzahl Gruppen">${[0,2,3,4].map(n=>`<option value="${n}" ${(s.groups||[]).length===n?'selected':''}>${n?n+' Gruppen':'Keine'}</option>`).join('')}</select></div><div class="acc">${COLORS.map(c=>`<button data-sc="${c}" aria-label="Farbe" aria-pressed="${s.color===c}" style="background:${c}"></button>`).join('')}</div></div>`).join('')||'<div class="empty">Noch keine Fächer</div>'}</div>
- <form class="grp add" id="sAdd" style="margin-top:12px"><input type="text" id="sNew" placeholder="Neues Fach…" autocomplete="off" aria-label="Neues Fach"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-plus"/></svg></button></form>
- ${left.length?`<div class="fl" style="flex-wrap:wrap;margin:0">${left.map(x=>`<button data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:''}`};
+function subjSheet(){const draw=()=>{return head('Fächer')+`<div class="grp">${S.school.subjects.map(s=>`<div class="erow" style="padding:12px 16px" data-sid="${s.id}"><div style="display:flex;gap:10px;align-items:center"><input class="tx" type="text" data-sn value="${esc(s.name)}" style="flex:1;text-align:left;max-width:none" aria-label="Fachname"><button class="x" data-sdel="${s.id}" aria-label="Fach löschen"><svg><use href="#i-x"/></svg></button></div>${(s.groups||[]).length?`<p class="hint" style="margin:2px 0 4px">Gruppen: ${s.groups.map(esc).join(', ')}</p>`:''}<div class="acc">${COLORS.map(c=>`<button data-sc="${c}" aria-label="Farbe" aria-pressed="${s.color===c}" style="background:${c}"></button>`).join('')}</div></div>`).join('')||'<div class="empty">Leg unten dein erstes Fach an – Name eintippen und +</div>'}</div>
+ <form class="grp add" id="sAdd" style="margin-top:12px"><input type="text" id="sNew" placeholder="Neues Fach…" autocomplete="off" aria-label="Neues Fach"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-plus"/></svg></button></form>`};
  open(draw(),e=>{const t=e.target;
-  const sg=t.closest('[data-sug]');if(sg){addSubjects([sg.dataset.sug]);box.innerHTML=draw()}
   const sc=t.closest('[data-sc]');if(sc){const s=subj(+sc.closest('[data-sid]').dataset.sid);if(COLORS.includes(sc.dataset.sc))s.color=sc.dataset.sc;save();box.innerHTML=draw()}
   const sd=t.closest('[data-sdel]');if(sd){const id=+sd.dataset.sdel,sn=snap();S.school.subjects=S.school.subjects.filter(s=>s.id!==id);['lessons','grades','exams'].forEach(k=>S.school[k]=S.school[k].filter(x=>x.subj!==id));save();box.innerHTML=draw();toast('Fach gelöscht',sn)}},
- e=>{const t=e.target;if(t.dataset.sn!=null){const s=subj(+t.closest('[data-sid]').dataset.sid);s.name=t.value.trim()||'Fach';save()}
-  if(t.dataset.sg!=null){const s=subj(+t.closest('[data-sid]').dataset.sid),n=+t.value;s.groups=Array.from({length:n},(_,i)=>'Gruppe '+(i+1));S.school.grades.forEach(g=>{if(g.subj===s.id)g.grp=n?Math.min(g.grp??0,n-1):null});save()}});
+ e=>{const t=e.target;if(t.dataset.sn!=null){const s=subj(+t.closest('[data-sid]').dataset.sid);s.name=t.value.trim()||'Fach';setGroups(s);save()}});
  box.onsubmit=e=>{if(e.target.id!=='sAdd')return;e.preventDefault();addSubjects([$('#sNew').value]);box.innerHTML=draw()}}
 $('#pSchule').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- const a=b.dataset.sa;if(a==='preset'){addSubjects(SUG);rSchule();toast('Fächer angelegt');return}
+ const a=b.dataset.sa;
  if(a==='subj')return subjSheet();if(a==='key')return keySheet();if(a==='exam')return examSheet();if(a==='grade')return gradeSheet();
  if(b.dataset.ex)return examSheet(+b.dataset.ex);if(b.dataset.sj)return subjDetail(+b.dataset.sj)};
 
