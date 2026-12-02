@@ -1601,7 +1601,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();
 addEventListener('online',sync);
 (async()=>{const q=new URLSearchParams(location.hash.slice(1));if(!q.get('access_token')&&!q.get('error_description'))return;
  try{history.replaceState(null,'',location.pathname)}catch(e){}
- if(q.get('error_description'))return setTimeout(()=>open(head('Anmelden hat nicht geklappt')+`<p class="hint" style="margin:0 0 12px">Meldung vom Server:</p><div class="grp"><div class="row"><span class="grow">${esc(q.get('error_description').replace(/\+/g,' '))}</span></div></div><p class="hint">Mach einen Screenshot davon und schick ihn mir.</p>`),1200);
+ if(q.get('error_description'))return setTimeout(()=>open(head('Anmelden hat nicht geklappt')+`<p class="hint" style="margin:0 0 12px">Meldung vom Server:</p><div class="grp"><div class="row"><span class="grow">${esc((()=>{try{return decodeURIComponent(q.get('error_description').replace(/\+/g,' '))}catch(e){return q.get('error_description')}})())}</span></div></div><p class="hint">Mach einen Screenshot davon und schick ihn mir.</p>`),1200);
  try{await cloud.byLink(q.get('access_token'),q.get('refresh_token'))}catch(e){return toast('Anmelden hat nicht geklappt')}
  const pwa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
  setTimeout(()=>{if(pwa){cloudSheet();return}
