@@ -66,6 +66,7 @@ h1{font-size:34px;line-height:1.05;margin:8px 4px 18px;letter-spacing:-.02em;fon
 .hello{text-align:center;color:var(--sub);font-size:17px;margin:clamp(4px,2vh,24px) 0 0;min-height:24px}
 .big{font-size:clamp(80px,24vw,130px);font-weight:200;text-align:center;letter-spacing:-.02em;line-height:1;margin:2px 0 clamp(16px,3.5vh,40px);color:#d6d7de}
 .big small{font-size:.32em;color:var(--sub);font-weight:300;margin-left:4px;display:inline-block}
+.banner.ann>[data-act=ann]{background:none!important;box-shadow:none!important;border:0!important;min-height:0}.banner.ann{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}.annic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#ffd60a,#ff9f0a);color:#000}.annx{flex:none;background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px;min-height:36px}
 .banner{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(255,90,82,.18);border:1px solid rgba(255,90,82,.35);margin-bottom:14px;font-size:15px}
 .banner .grow{flex:1}
 .banner button{min-height:40px;padding:0 14px;border-radius:20px;background:var(--red);color:#fff;font-weight:600;font-size:14px}
@@ -626,7 +627,7 @@ button:active:not(:disabled),label.row:active,summary:active{transform:scale(.96
 button.row:active,label.row:active,.grp>.row:active{transform:none;background:rgba(255,255,255,.07)!important}
 .day:active,.tiles button:active,.cell:active{transform:scale(.97)!important;filter:brightness(1.15)}
 /* Hauptknöpfe: Glas mit Glanzkante */
-.obb,.sbtn,.banner button:not([data-act=notice]):not([data-act=snooze]),.msgact{position:relative;overflow:hidden;font-weight:600;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 6px rgba(0,0,0,.12),0 8px 20px rgba(0,0,0,.35)!important}
+.obb,.sbtn,.banner button:not([data-act=notice]):not([data-act=snooze]):not([data-act=ann]):not([data-act=annx]),.msgact{position:relative;overflow:hidden;font-weight:600;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 6px rgba(0,0,0,.12),0 8px 20px rgba(0,0,0,.35)!important}
 .obb::after,.sbtn::after,.go .main::after{content:"";position:absolute;inset:0 0 50% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}
 .obb:active,.sbtn:active{transform:scale(.97);filter:brightness(.92)}
 .go .main{position:relative;letter-spacing:-.01em}
@@ -778,7 +779,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.4.4';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.5';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -882,7 +883,8 @@ function rStart(live){
  else if(w>S.maxDay*M)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-warn"/></svg><span class="grow">Über ${F(S.maxDay*M)} heute – Höchstarbeitszeit überschritten.</span></div>`;
  if(!bn&&S.bkEvery){const last=S.lastBackup||S.since,days=Math.floor((now()-last)/D);if((S.entries.length||S.school.grades.length)&&days>=S.bkEvery&&now()>S.bkSnooze)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-box"/></svg><span class="grow">${S.lastBackup?'Letztes Backup vor '+days+' Tagen':'Noch kein Backup'} – jetzt sichern?</span><button data-act="backup">Sichern</button><button data-act="snooze" aria-label="Später erinnern" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`}
  if(!bn){const x=nextExam();if(x&&inDays(x.date)<=2){const s=subj(x.subj);bn=`<button class="banner" data-go="planer" data-school style="width:100%;text-align:left"><svg width="22" height="22" style="flex:none"><use href="#i-plan"/></svg><span class="grow"><b>${esc(x.type)} ${relDay(inDays(x.date))}</b> · ${esc(s?s.name:'')}${x.title?' – '+esc(x.title):''}</span></button>`}}
- $('#banner').innerHTML=bn;
+ const ann=S.ann==='big1'?'':`<div class="banner ann"><button class="grow" data-act="ann" style="display:flex;gap:12px;align-items:center;text-align:left;background:none;padding:0;color:inherit"><span class="annic"><svg width="20" height="20"><use href="#i-spark"/></svg></span><span><b>Das größte Update kommt bald</b><br><span class="hint" style="margin:0">Login, Sync, Mitteilungen und eine KI. Mehr erfahren</span></span></button><button data-act="annx" aria-label="Ausblenden" class="annx">✕</button></div>`;
+ $('#banner').innerHTML=ann+bn;
  const m=weekStart(0);let tw=0,ts=0;for(let i=0;i<7;i++){const dd=new Date(m);dd.setDate(m.getDate()+i);const kk=dk(dd);tw+=work(kk);ts+=soll(kk)}
  $('#tWeek').textContent=hm(tw);$('#tWeekS').textContent='von '+hm(ts)+' · Woche';
  const sl=saldo();$('#tKonto').textContent=sgnHM(sl);$('#tKonto').className='num '+(sl>=0?'plus':'minus');
@@ -974,13 +976,55 @@ function saldoSheet(){const cur=saldo(),base=cur-S.startSaldoH*H,a=Math.abs(Math
  const body=()=>fhead('Gleitzeit')+`<div class="kbig num" id="kBig"></div><p class="hint" style="text-align:center;margin:0 0 18px">Dein Gleitzeit-Konto</p>
   <div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><button data-sg="1" aria-pressed="${!d.neg}">＋ Plus</button><button data-sg="-1" aria-pressed="${d.neg}">− Minus</button></div>
   <div class="grp"><div class="row bigrow"><input class="bin" data-kh inputmode="numeric" value="${d.h}" aria-label="Stunden"><span class="von" style="font-size:30px">:</span><input class="bin" data-km inputmode="numeric" value="${pad(d.m)}" aria-label="Minuten"><span class="von">Std.</span></div></div>
-  <p class="hint">Trag einfach den Stand ein, den dir deine Firma anzeigt. Ab jetzt rechnet die App von dort aus weiter.</p><button class="obl" data-zero>Auf 0 setzen</button>`;
+  <p class="hint">Trag einfach den Stand ein, den dir deine Firma anzeigt. Ab jetzt rechnet die App von dort aus weiter.</p><button class="obl" data-zero>Auf 0 setzen</button><button class="obb" data-calc style="margin-top:10px">Gleitzeit-Rechner</button>`;
  open(body(),e=>{const t=e.target;
   const s=t.closest('[data-sg]');if(s){d.neg=s.dataset.sg==='-1';box.querySelectorAll('[data-sg]').forEach(b=>b.setAttribute('aria-pressed',b===s));upd();return}
+  if(t.closest('[data-calc]'))return calcSheet();
   if(t.closest('[data-zero]')){d.neg=false;d.h=0;d.m=0;box.innerHTML=body();upd();return}
   if(t.closest('[data-save]')){S.startSaldoH=(val()-base)/H;save();close();toast('Gleitzeit-Konto: '+sgnHM(val())+' Std.')}},
  null,e=>{const t=e.target;if(t.dataset.kh!=null)d.h=Math.max(0,Math.floor(parseN(t.value)||0));if(t.dataset.km!=null)d.m=Math.min(59,Math.max(0,Math.floor(parseN(t.value)||0)));upd()});
  upd()}
+// Gleitzeit-Rechner: wann muss ich an Tag X gehen, damit das Konto danach auf dem Ziel steht?
+// Annahme: alle Tage dazwischen (inkl. heute, falls nicht fertig) werden genau nach Soll gearbeitet.
+function calcPlan(k,goal,startT,pauseMin){const today=dk(now()),cur=saldo(),need=soll(k)+goal-cur,A=S.autoPause;
+ if(k===today){const d=day(k),r=run();
+  if(r){const left=need-d.w,pp=A.on&&d.p<A.min*M&&need>A.nach*M?A.min*M-d.p:0;return{need,end:left>0?now()+left+pp:null,done:left<=0,pause:pp}}
+  if(d.es.length)return{need,finished:true}}
+ const p=need>0?pauseMin*M:0,st=k===today?Math.max(now(),setT(k,startT)):setT(k,startT);return{need,end:need>0?st+need+p:null,start:st,pause:p}}
+function calcSheet(){const today=dk(now()),days=[];for(let i=0;days.length<6&&i<21;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);const k=dk(x);if(soll(k)>0&&!S.abs[k]&&!(k===today&&onDay(k).length&&!run()))days.push(k)}
+ const fri=days.find(k=>wdi(fromDk(k))===4&&k!==today);
+ const d={k:fri||days[0],keep:0,s:S.tpl.s,p:S.tpl.p,adv:false},cur=saldo();
+ const lbl=k=>k===today?'Heute':WD[wdi(fromDk(k))].slice(0,2)+' '+fromDk(k).getDate()+'.';
+ const cls=v=>v<0?'minus':v>0?'plus':'';
+ const out=()=>{const el=$('#cOut');if(!el)return;$('#cKeep').textContent=sgnHM(d.keep*M);
+  if(!d.k)return el.innerHTML='<p class="hint" style="text-align:center">In den nächsten Wochen gibt es keinen Arbeitstag.</p>';
+  const goal=d.keep*M,r=calcPlan(d.k,goal,d.s,d.p),name=d.k===today?'Heute':'Am '+WD[wdi(fromDk(d.k))],diff=cur-goal;
+  let big,lines;
+  if(r.finished){big='–';lines=['Heute bist du schon ausgestempelt.','Tipp einen anderen Tag an.']}
+  else if(r.done){big='Jetzt';lines=['Du kannst sofort gehen.',`Dein Konto steht danach bei ${sgnHM(goal)} Std.`]}
+  else if(r.end==null){big='Frei';lines=[`${name} kannst du den ganzen Tag freinehmen.`,`Dein Konto steht danach bei ${sgnHM(cur-soll(d.k))} Std.`]}
+  else{big=clk(r.end);const norm=r.end+diff;
+   lines=[`${name} kannst du um <b>${clk(r.end)}</b> gehen.`,
+    Math.round(diff/M)===0?`Das ist deine normale Zeit – dein Konto bleibt wie es ist.`:diff>0?`Normal wärst du um ${clk(norm)} fertig. Mit deinem Plus gehst du <b>${F(diff)} früher</b>.`:`Normal wärst du um ${clk(norm)} fertig. Wegen deinem Minus bleibst du <b>${F(-diff)} länger</b>.`,
+    `Danach steht dein Konto bei ${sgnHM(goal)} Std.`];
+   if(d.k===today&&!run()&&r.start>setT(d.k,d.s))lines.unshift('Gerechnet ab jetzt, falls du gleich einstempelst.')}
+  el.innerHTML=`<div class="kbig num">${big}</div>${lines.map(l=>`<p class="hint" style="text-align:center;margin:0 0 4px">${l}</p>`).join('')}${r.need>10*H&&!r.finished?'<p class="hint" style="text-align:center;color:#ff9f0a;margin-top:8px">Das wären mehr als 10 Stunden an einem Tag – verteil es lieber auf mehrere Tage.</p>':''}`};
+ const body=()=>head('Gleitzeit-Rechner')+`<p class="hint" style="margin:0 0 12px">Sagt dir, wann du an einem Tag gehen kannst, damit du deine Gleitzeit abbaust.</p>
+  <div class="grp"><div class="row"><span class="grow">Dein Konto jetzt</span><b class="num ${cls(cur)}" style="font-size:20px">${sgnHM(cur)} Std.</b></div></div>
+  <div class="sec">An welchem Tag willst du früher gehen?</div><div class="fl" style="flex-wrap:wrap;margin:0 0 4px">${days.map(k=>`<button data-ck="${k}" aria-pressed="${k===d.k}">${lbl(k)}</button>`).join('')}</div>
+  <div class="grp" style="padding:16px 16px 14px;margin-top:8px" id="cOut"></div>
+  <div class="sec">Wie viel Plus willst du behalten?</div>
+  <div class="grp"><div class="row"><button class="sbtn" data-cst="-30" aria-label="30 Minuten weniger">−</button><span class="grow num" style="text-align:center;font-size:22px" id="cKeep"></span><button class="sbtn" data-cst="30" aria-label="30 Minuten mehr">+</button></div></div>
+  <p class="hint">0:00 heißt: alles abbauen. Stell z. B. +1:00 ein, wenn du eine Stunde Reserve behalten willst.</p>
+  <button class="obl" data-cadv>${d.adv?'Weniger anzeigen':'Beginn und Pause ändern'}</button>
+  ${d.adv?`<div class="grp" style="margin-top:8px"><label class="row"><span class="grow">Arbeitsbeginn</span><input class="tm" type="time" data-cb value="${d.s}"></label><label class="row"><span class="grow">Pause</span><input class="tx nm" inputmode="numeric" data-cp value="${d.p}" style="width:70px" aria-label="Pause in Minuten"><span class="hint" style="margin:0 0 0 6px">Min.</span></label></div>`:''}`;
+ const redraw=()=>{const y=box.scrollTop;box.innerHTML=body();box.scrollTop=y;out()};
+ open(body(),e=>{const t=e.target;
+  const b=t.closest('[data-ck]');if(b){d.k=b.dataset.ck;box.querySelectorAll('[data-ck]').forEach(x=>x.setAttribute('aria-pressed',x===b));return out()}
+  const st=t.closest('[data-cst]');if(st){d.keep=Math.max(-600,Math.min(600,d.keep+ +st.dataset.cst));return out()}
+  if(t.closest('[data-cadv]')){d.adv=!d.adv;redraw()}},
+ null,e=>{const t=e.target;if(t.dataset.cb!=null&&/^\d\d:\d\d$/.test(t.value))d.s=t.value;if(t.dataset.cp!=null)d.p=Math.min(180,Math.max(0,Math.floor(parseN(t.value)||0)));out()});
+ out()}
 function openSet(key){const[title,body]=SET[key];
  const draw=()=>{const y=box.scrollTop;box.innerHTML=head(title)+body();box.scrollTop=y};
  open(head(title)+body(),e=>{const t=e.target;
@@ -1041,7 +1085,7 @@ const FAQ=[
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
 const ACT={todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
- schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
+ schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
  'set:pausen':['Pausen einstellen',()=>openSet('pausen')],'set:arbeit':['Arbeitszeit öffnen',()=>openSet('arbeit')],'set:daten':['Backup öffnen',()=>openSet('daten')],'set:look':['Darstellung öffnen',()=>openSet('look')],news:['Was ist neu',()=>{close();setTimeout(openNews,300)}]};
 const STOP=new Set('ich du er sie es wir ihr man mein meine meinen mich mir dein wie was wann warum wer welche kann koennen muss soll will habe hab hat haben ist bin sind war wird werden der die das den dem des ein eine einen einem und oder aber mit von zu zum zur im in am an auf fuer bei aus nicht kein keine noch schon mal bitte gibt geht gehts machen mache mach macht tun eigentlich so da dann wenn ob aendern aendere einstellen eintragen trage funktioniert finde sehe zeigen hilfe frage brauche'.split(' '));
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ');
@@ -1071,6 +1115,7 @@ function dataAnswer(q){const n=' '+norm(q)+' ',has=(...w)=>w.some(x=>n.includes(
  if(has('gestern')&&has('gearbeitet','viel','stunden','wie lange')){const x=day(dk(now()-D));return`<b>Gestern: ${F(x.w)}</b><span>${x.es.length?clk(x.es[0].s)+' – '+(x.es.at(-1).e?clk(x.es.at(-1).e):'…'):'Keine Einträge'}</span>`}
  // Anleitungs-Fragen beantwortet das FAQ, nicht die Zahlen
  if(has('eintrag','einstell','aender','berechn','rechnet','funktion','wie geht','wie mache','wie kann','wie trage')||/was (ist|bedeutet) (das|der|die|ein|eine) /.test(n))return null;
+ if(has('rechner','abbauen','auf 0','auf null','frueher gehen','freitag gehen','gleitzeit rechnen')){const ks=[];for(let i=1;i<8;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);const kk=dk(x);if(soll(kk)>0&&!S.abs[kk])ks.push(kk)}const kk=ks.find(z=>wdi(fromDk(z))===4)||ks[0];if(kk){const r=calcPlan(kk,0,S.tpl.s,S.tpl.p);return`<b>${r.end?WD[wdi(fromDk(kk))]+' gehen um '+clk(r.end):WD[wdi(fromDk(kk))]+' frei möglich'}</b><span>Damit steht dein Gleitzeit-Konto danach auf 0. Für andere Tage oder Ziele öffne den Gleitzeit-Rechner.</span>@rechner`}}
  if(has('feierabend','fertig','gehen','heimgehen','wie lange noch','wann aus')){
   if(r){const left=d.so-d.w;return left>0?`<b>Feierabend um ${clk(now()+left+pendPause(d))}</b><span>Noch ${F(left)}${pendPause(d)?' + '+Math.round(pendPause(d)/M)+' Min. Pause':''} – heute schon ${F(d.w)} gearbeitet.</span>`:`<b>Du hast dein Soll schon geschafft 🎉</b><span>Heute ${F(d.w)}, das sind ${sgnHM(d.w-d.so)} Std.</span>`}
   return d.es.length?`<b>Heute ${F(d.w)} gearbeitet</b><span>Du bist gerade nicht eingestempelt. ${d.w>=d.so?'Dein Soll ist erfüllt.':'Noch '+F(d.so-d.w)+' bis zum Soll.'}</span>`:`<b>Noch nicht eingestempelt</b><span>Wenn du jetzt startest, bist du um ${clk(now()+d.so+(S.autoPause.on?S.autoPause.min*M:0))} fertig${S.autoPause.on?' (inkl. '+S.autoPause.min+' Min. Pause)':''}.</span>`}
@@ -1209,6 +1254,7 @@ function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'6.5',d:'2. Dezember 2026',items:[['i-scale','Gleitzeit-Rechner','Tipp einen Tag an und die App sagt dir, wann du gehen kannst, um dein Plus abzubauen. Tipp dazu auf deine Gleitzeit-Kachel.','rechner']]},
  {v:'6.4.4',d:'2. Dezember 2026',items:[['i-gear','Neue Symbole','Alle Icons neu gezeichnet – klarer und runder. Probier auch die farbige Variante.','set:look','Symbole'],['i-list','Ruhigere Animationen','Alles gleitet jetzt mit einer weichen Kurve – ohne Nachfedern und Ruckeln. Die Kreise füllen sich nacheinander.','woche'],['i-plan','Eigene Fächer','In der Schule gibt es keine Vorlagen mehr – du legst deine Fächer selbst an.','schule'],['i-logo','Intro bei jedem Start','Die Startanimation kommt jetzt bei jedem Öffnen – abschaltbar.','set:look','Intro beim Öffnen'],['i-sun','Automatische Tour','Nach einem Update zeigt dir die App jede Neuerung direkt an der richtigen Stelle.','']]},
  {v:'6.4.1',d:'2. Dezember 2026',items:[['i-play','Animationen repariert','Animationen laufen jetzt auf allen iPhones – auch mit „Bewegung reduzieren“. Ausschalten kannst du sie unter Personalisierung.'],['i-clock','Flüssiger','Die Ansicht ruckelt deutlich weniger.']]},
  {v:'6.4',d:'2. Dezember 2026',items:[['i-list','Smarte Hilfe kann jetzt mehr','Sag „einstempeln“, „Pause“ oder „To-do: …“ – sie erledigt es für dich.'],['i-logo','Neues Logo','Glänzender Ring mit Häkchen – gestempelt, erledigt.'],['i-play','Flüssiger & schöner','Schnellere Seitenwechsel, weniger Ruckeln und alle Knöpfe neu gestaltet – mit Glanz und spürbarem Drück-Effekt.'],['i-clock','Pause auf die Minute','Mit + und − minutengenau einstellen oder direkt eintippen.'],['i-paint','Viel mehr Personalisierung','10 Farben + eigene Farbe, farbige Symbole, runde oder Digital-Schrift, Ecken, Ring-Dicke, Profilbild, eigene Begrüßung, Kacheln auf der Startseite wählen, Ring zeigt Prozent, Restzeit oder Feierabend, große Schrift.'],['i-play','Schnelleres Intro','Kurz und knackig – du fliegst direkt in die App.']]},
@@ -1421,6 +1467,8 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  if(e.target.closest('[data-act=stop]'))stamp();
  if(e.target.closest('[data-act=backup]'))doBackup();
  if(e.target.closest('[data-act=saldo]'))saldoSheet();
+ if(e.target.closest('[data-act=annx]')){S.ann='big1';save();rStart();return}
+ if(e.target.closest('[data-act=ann]')){open(head('Bald: das größte Update')+`<p class="hint" style="margin:0 0 14px">Stempeluhr bekommt einen eigenen Server. Das kommt:</p><div class="grp">${[['i-restore','Login und Sync','Anmelden per E-Mail-Link, ganz ohne Passwort. Deine Daten sind auf allen Geräten gleich und gehen nie verloren.'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist.'],['i-spark','Eine kleine KI','Die Hilfe wird schlauer und kennt deine Zeiten, Noten und To-dos.']].map(([i,t,x])=>`<div class="row" style="align-items:flex-start">${ico(i)}<span class="grow"><b>${t}</b><br><span class="hint" style="margin:0">${x}</span></span></div>`).join('')}</div><p class="hint">Deine Daten bleiben wie sie sind. Tipp: Mach vorher ein Backup unter Einstellungen → Daten.</p><button class="obb" data-close>Freu mich drauf</button>`);return}
  if(e.target.closest('[data-act=snooze]')){S.bkSnooze=now()+7*D;save();rStart();toast('Ich erinnere dich in 7 Tagen')}});
 function doBackup(){shareFile('Stempeluhr-Backup-'+dk(now())+'.json',JSON.stringify(S),'application/json');S.lastBackup=now();save();if(view==='start')rStart();toast('Backup erstellt – speicher es in „Dateien“')}
 $('#mainBtn').onclick=()=>{bump($('#go'));stamp()};
