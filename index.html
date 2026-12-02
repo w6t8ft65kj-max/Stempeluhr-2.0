@@ -332,7 +332,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .slideL{animation:sl .35s cubic-bezier(.2,.9,.3,1)}.slideR{animation:sr .35s cubic-bezier(.2,.9,.3,1)}
 @keyframes sl{from{opacity:0;transform:translateX(40px)}}@keyframes sr{from{opacity:0;transform:translateX(-40px)}}
 /* Onboarding */
-.ob{position:fixed;inset:0;z-index:40;display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 40px) 20px 40px;background:rgba(4,5,10,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ob{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top) + 40px) 20px 0;background:rgba(4,5,10,.86)}
+html.lock,html.lock body{overflow:hidden}
 .ob.on{display:block;animation:fade2 .4s both}
 @keyframes fade2{from{opacity:0}}
 .ob .card{max-width:480px;margin:0 auto;border-radius:32px;padding:30px 22px 24px;animation:rise .5s cubic-bezier(.2,.9,.25,1.15) both}
@@ -341,6 +342,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .ob .logo{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(160deg,#1c3a45,#222a4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5)}
 .ob .logo svg{width:52px;height:52px;color:var(--a1)}
 .ob input.tx{width:100%;max-width:none;text-align:left;min-height:50px;font-size:17px;margin-bottom:10px;padding:0 16px;border-radius:14px}
+.ob .row input.tx.nm{width:80px;min-height:40px;margin:0;padding:0 10px;text-align:right;border-radius:10px;flex:none}
 .opt{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
 .opt button{min-height:56px;border-radius:16px;padding:0 16px;text-align:left;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:16px}
 .opt button small{display:block;color:var(--sub);font-size:13px}
@@ -415,6 +417,56 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .wh .r b{display:block;font-size:22px;font-weight:600}
 .kbig{font-size:64px;font-weight:200;text-align:center;letter-spacing:-.02em;line-height:1;margin:6px 0 8px;transition:color .2s}
+.hello .today{display:block;font-size:14px;letter-spacing:.02em;color:rgba(235,235,245,.45);margin-bottom:2px}
+.ecard{padding:14px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);margin-bottom:12px;display:grid;gap:12px}
+.vb{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px}
+.vb label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--sub)}
+.tbig{width:100%;min-height:56px;border:0;border-radius:14px;background:rgba(255,255,255,.09);color:var(--ink);font-size:24px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums;color-scheme:dark;padding:0 6px}
+.tbig.run{display:grid;place-items:center;font-size:17px;color:var(--a1)}
+.vbarr{width:22px;height:22px;color:var(--sub);margin-bottom:17px}
+.erow2{display:flex;align-items:center;gap:12px}
+.step{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:12px;padding:3px}
+.step button{width:38px;height:38px;border-radius:10px;font-size:22px;background:rgba(255,255,255,.08)}
+.step button:disabled{opacity:.3}
+.step b{min-width:64px;text-align:center;font-size:15px;font-weight:600}
+.dur{margin-left:auto;font-size:17px;font-weight:600}
+.faq{padding:0 18px;border-bottom:1px solid var(--line)}.faq:last-child{border:0}
+.faq summary{list-style:none;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--sub);transition:transform .25s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 16px;color:var(--sub);font-size:15px;line-height:1.5}
+.sheet .box.full{height:90vh;display:flex;flex-direction:column}
+.box.full .chat{flex:1;max-height:none;min-height:0}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow-y:auto;padding:2px 2px 8px;scroll-behavior:smooth;overscroll-behavior:contain}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.box.full .ask{margin-top:8px;position:sticky;bottom:0}
+/* Was ist neu */
+.wn{max-width:520px;margin:0 auto}
+.wnv{text-align:center;color:var(--sub);font-size:14px;animation:rise .5s both}
+.wnt{text-align:center;font-size:40px!important;margin:6px 0 26px!important;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#9a9aa2);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .6s .05s both}
+.wnl{display:flex;flex-direction:column;gap:22px}
+.wni{display:flex;gap:16px;align-items:flex-start;animation:rise .6s cubic-bezier(.2,.9,.25,1.1) both;animation-delay:calc(.12s + var(--n)*70ms)}
+.wnic{width:50px;height:50px;border-radius:15px;flex:none;display:grid;place-items:center;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.4)}
+.wnic svg{width:26px;height:26px;color:var(--a1)}
+.wni b{display:block;font-size:17px;margin-bottom:2px}.wni span{color:var(--sub);font-size:15px;line-height:1.4}
+.wnul{margin:0 0 14px;padding-left:18px;color:var(--sub);font-size:14px;line-height:1.5}.wnul b{color:var(--ink);font-weight:600}
+.wnbtn{position:sticky;bottom:0;margin:20px -20px 0;padding:16px 20px max(20px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(4,5,10,.92) 40%);display:flex;justify-content:center}
+.wnbtn .obb{max-width:480px}
+.msg{max-width:86%;padding:12px 14px;border-radius:20px;font-size:15px;line-height:1.45;display:flex;flex-direction:column;gap:6px;animation:msgIn .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:linear-gradient(180deg,#fff,#d1d1d6);color:#000;border-bottom-right-radius:6px}
+.msg b{font-weight:600}.msg span{color:rgba(235,235,245,.85)}.msg small{color:var(--sub);margin-top:4px}
+.msg.typing{flex-direction:row;gap:5px;padding:16px}
+.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--sub);animation:dot 1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.msgact{align-self:flex-start;margin-top:4px;min-height:36px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.14);font-weight:600;font-size:14px}
+.msg .chip{align-self:flex-start;text-align:left;min-height:34px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:14px}
+.ask{display:flex;gap:8px;margin-top:12px;padding:6px 6px 6px 16px;border-radius:26px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ask input{flex:1;border:0;background:none;outline:none;font-size:16px;min-height:42px}
+.ask .sbtn{width:42px;padding:0;border-radius:50%}
 .steps{display:flex;gap:6px;justify-content:center;margin-top:18px}
 .steps i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);transition:width .3s}
 .steps i.on{width:22px;background:var(--a1)}
@@ -583,7 +635,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.2';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.3';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -596,8 +648,8 @@ const ACC={schwarz:'#000',gruen:'#9bc63f',blau:'#4aa3ff',orange:'#ffa53a',pink:'
 const BG={schwarz:'Schwarz Glas',nacht:'Nacht',ozean:'Ozean',sunset:'Sonnenuntergang',oled:'Schwarz (OLED)'};
 
 const DEF=()=>({v:3,profile:{name:'',firma:''},soll:[462,462,462,462,462,0,0],startSaldoH:0,urlaubTage:25,
- autoPause:{on:true,nach:360,min:30},round:0,maxDay:600,remind:{on:true,h:10},
- lohn:{on:false,rate:0,zuschlag:50},tpl:{s:'07:30',e:'16:15',p:45},absMin:{},since:Date.now(),lastBackup:0,bkEvery:30,bkSnooze:0,school:{subjects:[],lessons:[],grades:[],exams:[],key:[88,75,63,50],mode:'pts',lastMax:''},lists:['Arbeit','Schule','Privat'],hideDone:false,look:{acc:'schwarz',bg:'schwarz',mono:true,fmt:'text',sec:true,anim:true,greet:true},
+ autoPause:{on:true,nach:360,min:45},round:0,maxDay:600,remind:{on:true,h:10},
+ lohn:{on:false,rate:0,zuschlag:50},tpl:{s:'07:30',e:'16:15',p:45},absMin:{},absTypeMin:{},since:Date.now(),lastBackup:0,bkEvery:30,bkSnooze:0,school:{subjects:[],lessons:[],grades:[],exams:[],key:[88,75,63,50],mode:'pts',lastMax:''},lists:['Arbeit','Schule','Privat'],hideDone:false,look:{acc:'schwarz',bg:'schwarz',mono:true,fmt:'text',sec:true,anim:true,greet:true},
  projects:[{id:1,name:'Firma',color:'#f5f5f7'},{id:2,name:'Berufsschule',color:'#8e8e93'}],curProj:1,
  entries:[],abs:{},todos:[],notes:[]});
 function seed(){
@@ -617,6 +669,7 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=merge(DEF(),JSON.parse(raw));el
  let it=sc.subjects.find(s=>s.name==='IT-Labor');if(!it){it={id:ls[0].id,name:'IT-Labor',color:ls[0].color,groups:['Gruppe 1','Gruppe 2','Gruppe 3']};sc.subjects.splice(sc.subjects.indexOf(ls[0]),0,it)}else if(!(it.groups||[]).length)it.groups=['Gruppe 1','Gruppe 2','Gruppe 3'];
  ls.forEach(s=>{const gi=+s.name.slice(-1)-1;sc.grades.forEach(g=>{if(g.subj===s.id){g.subj=it.id;g.grp=gi}});sc.exams.forEach(x=>{if(x.subj===s.id)x.subj=it.id})});
  sc.subjects=sc.subjects.filter(s=>!ls.includes(s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
+if(!S.mig63){S.mig63=true;if(S.autoPause.min===30)S.autoPause.min=45}
 if(!S.look.mono){S.look.mono=true;S.look.acc='schwarz';S.look.bg='schwarz'}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const toast=(t,undo)=>{const e=$('#toast');e.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button id="undo">Rückgängig</button>':'');e.classList.toggle('u',!!undo);e.classList.add('on');
@@ -635,7 +688,9 @@ function day(k){const es=onDay(k);let g=0,p=0;es.forEach(e=>{g+=(e.e??now())-e.s
 const work=k=>day(k).w;
 const soll=k=>S.soll[wdi(fromDk(k))]*M;
 // Abwesenheit zählt als Arbeitszeit: eigene Zeit oder sonst das Soll des Tages
-const absCredit=k=>S.abs[k]?(S.absMin[k]??S.soll[wdi(fromDk(k))])*M:0;
+// Pause, die die Mindestpause noch automatisch dazurechnen wird
+const pendPause=d=>S.autoPause.on&&!d.auto&&d.p<S.autoPause.min*M&&d.w+(d.so-d.w)>S.autoPause.nach*M?S.autoPause.min*M-d.p:0;
+const absCredit=k=>{if(!S.abs[k])return 0;const s=S.soll[wdi(fromDk(k))],t=S.absTypeMin[S.abs[k]];return(S.absMin[k]??(t!=null&&s?t:s))*M};
 const hm=ms=>{const s=ms<0?'-':'';ms=Math.abs(ms);return s+pad(Math.floor(ms/H))+':'+pad(Math.floor(ms%H/M))};
 function F(ms,sign){const neg=ms<0,s=neg?'-':sign?'+':'';ms=Math.abs(Math.round(ms/M))*M;const h=Math.floor(ms/H),m=Math.floor(ms%H/M);
  if(S.look.fmt==='dec')return s+(ms/H).toFixed(2).replace('.',',')+' h';
@@ -665,12 +720,12 @@ function celebrate(){if(!S.look.anim)return;const b=$('#burst');for(let i=0;i<26
 function rStart(live){
  const k=dk(now()),d=day(k),r=run(),paused=r&&r.p.some(p=>!p.e),{w,so,es}=d,pc=so?w/so*100:w?100:0;
  const hrs=new Date().getHours();
- $('#hello').textContent=S.look.greet?(hrs<5?'Gute Nacht':hrs<11?'Guten Morgen':hrs<14?'Mahlzeit':hrs<18?'Guten Tag':'Guten Abend')+(S.profile.name?', '+S.profile.name:''):'';
+ $('#hello').innerHTML=`<span class="today">${new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'})}</span>`+(S.look.greet?esc((hrs<5?'Gute Nacht':hrs<11?'Guten Morgen':hrs<14?'Mahlzeit':hrs<18?'Guten Tag':'Guten Abend')+(S.profile.name?', '+S.profile.name:'')):'');
  if(!counting){setDigits($('#big'),hm(w),r&&!paused&&S.look.sec?pad(Math.floor(w%M/1e3)):'',true);$('#pct').textContent=Math.round(pc)+' %';setRing(pc)}
  const dial=$('#dial');dial.classList.toggle('run',!!r&&!paused);dial.classList.toggle('pz',!!paused);dial.classList.toggle('over',pc>=100);
  let stx='';if(paused){const p=r.p.find(p=>!p.e);stx='Pause seit <b>'+F(now()-p.s)+'</b>'}else if(r&&so>w)stx='Noch <b>'+F(so-w)+'</b> bis Feierabend';else if(r&&so)stx='Soll erreicht · <b class="plus">'+F(w-so,true)+'</b>';else if(!r&&es.length&&so)stx=w>=so?'Feierabend · '+F(w-so,true):'Heute '+F(w)+' von '+F(so);else if(!r&&S.abs[k])stx=esc(TYPES[S.abs[k]]||'')+' – genieß den Tag';else if(!so)stx='Heute ist frei';
  $('#status').innerHTML=stx;
- const st=es[0]?.s,ref=r?now():(es.at(-1)?.e??now()),fin=st?(w>=so?ref-(w-so):now()+(so-w)):null;
+ const st=es[0]?.s,ref=r?now():(es.at(-1)?.e??now()),fin=st?(w>=so?ref-(w-so):now()+(so-w)+pendPause(d)):null;
  $('#cEnd').textContent=fin?clk(fin):'–';
  $('#cDiff').textContent=es.length?sgnHM(w-so):'–';$('#cDiff').className='num '+(es.length&&w>=so?'plus':'');
  $('#cPause').textContent=hm(d.p+d.auto);
@@ -722,7 +777,7 @@ function rMonat(){
   c+=`<button style="--i:${i}" class="cell ${cls}${k===today?' is':''}" data-day="${k}"><span>${i}</span><em>${ab?esc((TYPES[ab]||ab).slice(0,6)):w?hm(w):''}</em></button>`}
  $('#cal').innerHTML=c;
  const sal=saldo();
- $('#mTiles').innerHTML=`<div><b class="num">${hm(tw)}</b><span>Gearbeitet</span></div><div><b class="num ${tw>=ts?'plus':'minus'}">${sgnHM(tw-ts)}</b><span>Differenz</span></div><button data-act="saldo"><b class="num ${sal>=0?'plus':'minus'}">${sgnHM(sal)}</b><span>Gleitzeit</span></button>`+(S.lohn.on?`<div style="grid-column:1/-1"><b class="num">${eur(eu)}</b><span>Verdienst</span></div>`:'');
+ $('#mTiles').innerHTML=`<div><b class="num">${hm(tw)}</b><span>Gearbeitet</span></div><div><b class="num ${tw>=ts?'plus':'minus'}">${sgnHM(tw-ts)}</b><span>Differenz</span></div><button data-act="saldo"><b class="num ${sal>=0?'plus':'minus'}">${sgnHM(sal)}</b><span>Gleitzeit</span></button>`;
 }
 /* ---------- Planer ---------- */
 function dueLbl(d){if(!d)return'';const t=dk(now()),tm=dk(now()+D);if(d<t)return['late','Überfällig · '+fromDk(d).toLocaleDateString('de-AT')];if(d===t)return['soon','Heute'];if(d===tm)return['soon','Morgen'];return['',fromDk(d).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})]}
@@ -753,9 +808,8 @@ const SET={
   <div class="sec">Pro Wochentag</div><div class="grp">${WD.slice(0,5).map((d,i)=>`<label class="row"><span class="grow">${d}</span><input class="tm" type="time" data-sd="${i}" value="${pad(Math.floor(S.soll[i]/60))}:${pad(S.soll[i]%60)}"></label>`).join('')}</div><p class="hint">00:00 = freier Tag.</p>
   <div class="sec">Standard-Arbeitstag</div><div class="grp"><label class="row"><span class="grow">Beginn</span><input class="tm" type="time" data-tp="s" value="${S.tpl.s}"></label><label class="row"><span class="grow">Ende</span><input class="tm" type="time" data-tp="e" value="${S.tpl.e}"></label><label class="row"><span class="grow">Pause (Min.)</span><input class="tm nm" type="number" min="0" data-tp="p" value="${S.tpl.p}"></label></div><p class="hint">Vergessen zu stempeln? Tag öffnen → „Standardtag eintragen“.</p>
   <div class="sec">Mehr</div><div class="grp">${row('i-round','','Stempelzeiten runden',selI('round',[[0,'Aus'],[5,'5 Min.'],[10,'10 Min.'],[15,'15 Min.']]))}${row('i-warn','','Höchstarbeitszeit',selI('maxDay',[[480,'8 Std.'],[540,'9 Std.'],[600,'10 Std.'],[720,'12 Std.']]),'Warnt dich, wenn du drüber bist')}</div>`],
- pausen:['Pausen',()=>`<div class="grp">${row('i-cup','','Automatische Pause',tog('autoPause.on'),'Zieht die gesetzliche Pause ab, wenn du keine stempelst')}${S.autoPause.on?row('i-clock','','Ab',selI('autoPause.nach',[4,5,6,7,8].map(x=>[x*60,x+' Std. Arbeit'])))+row('i-cup','','Dauer',selI('autoPause.min',[15,20,30,45,60].map(m=>[m,m+' Min.']))):''}</div><p class="hint">In Österreich: ab 6 Stunden Arbeit 30 Minuten Pause.</p>`],
+ pausen:['Pausen',()=>`<div class="grp">${row('i-cup','','Mindestpause',tog('autoPause.on'),'Kürzere Pausen werden automatisch aufgerundet')}${S.autoPause.on?row('i-cup','','Aufrunden auf',selI('autoPause.min',[15,20,30,45,60].map(m=>[m,m+' Min.'])))+row('i-clock','','Gilt ab',selI('autoPause.nach',[[0,'Immer'],...[4,5,6,7,8].map(x=>[x*60,x+' Std. Arbeit'])])):''}</div><p class="hint">${S.autoPause.on?`Beispiel: Du stempelst nur 30 Min. Pause – die App zählt ${S.autoPause.min} Min.${S.autoPause.nach?' (ab '+S.autoPause.nach/60+' Std. Arbeit)':''}`:'Aus: Es zählt genau die Pause, die du stempelst.'}</p>`],
  urlaub:['Urlaub',()=>{const u=urlaub();return`<div class="grp">${row('i-palm','','Urlaubstage pro Jahr',numI('urlaubTage',0,60,1))}<div class="row"><span class="grow">Genommen ${new Date().getFullYear()}</span><span class="val">${u.used} Tage</span></div><div class="row"><span class="grow">Übrig</span><span class="val">${u.rest} Tage</span></div></div><p class="hint">Urlaub trägst du bei einem Tag unter „Abwesenheit“ ein.</p>`}],
- verdienst:['Verdienst',()=>`<div class="grp">${row('i-euro','','Verdienst anzeigen',tog('lohn.on'))}${S.lohn.on?row('i-euro','','Stundenlohn (€)',numI('lohn.rate',0,500,.01))+row('i-euro','','Überstunden-Zuschlag (%)',numI('lohn.zuschlag',0,200,5)):''}</div><p class="hint">Wird auf der Startseite und im Monat angezeigt.</p>`],
  erinnerung:['Erinnerungen',()=>`<div class="grp">${row('i-bell','','Hinweis bei langem Einstempeln',tog('remind.on'))}${S.remind.on?row('i-clock','','Nach',selI('remind.h',[8,9,10,11,12].map(x=>[x,x+' Std.']))):''}</div><p class="hint">Der Hinweis erscheint in der App, wenn du sie öffnest.</p>`],
  look:['Darstellung',()=>`<div class="sec" style="margin-top:0">Farbe</div><div class="grp" style="padding:16px"><div class="acc" style="gap:14px">${Object.entries(ACC).map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:40px;height:40px"></button>`).join('')}</div></div>
   <div class="sec">Hintergrund</div><div class="grp">${Object.entries(BG).map(([k,l])=>`<button class="row" data-bgk="${k}"><span class="grow">${l}</span>${S.look.bg===k?'<span style="color:var(--a1);font-weight:600">✓</span>':''}</button>`).join('')}</div>
@@ -801,19 +855,89 @@ function rSetup(){
   ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-set="urlaub"')}
  </div>
  <div class="sec">Extras</div><div class="grp">
-  ${navR('i-euro','Verdienst',S.lohn.on?eur(S.lohn.rate)+' / h':'Aus','data-set="verdienst"')}
   ${navR('i-bell','Erinnerungen',S.remind.on?'nach '+S.remind.h+' Std.':'Aus','data-set="erinnerung"')}
   ${navR('i-paint','Darstellung',esc(BG[S.look.bg]||''),'data-set="look"')}
  </div>
  <div class="sec">Daten</div><div class="grp">
   ${navR('i-box','Backup & Export',S.lastBackup?'vor '+Math.floor((now()-S.lastBackup)/D)+' T.':'noch nie','data-set="daten"')}
   ${navR('i-play','App mit Freunden teilen','','id="shApp"')}
+  ${navR('i-list','Smarte Hilfe','Frag einfach','id="faq"')}
   ${navR('i-sun','Was ist neu','Version '+VERSION,'id="news"')}
  </div>
  <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>
  <p class="hint">Stempeluhr ${VERSION} · Deine Daten liegen nur auf diesem Gerät.</p>`;
 }
-$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
+/* ---------- Smarte Hilfe (offline, ohne KI-Server) ---------- */
+const FAQ=[
+ {q:'Wie stemple ich ein und aus?',a:'Auf der Startseite unten auf „Start“ tippen. Zum Ausstempeln auf „Stopp“. Der kleine Knopf daneben startet und beendet die Pause.',k:['einstempeln','ausstempeln','stempeln','start','stopp','anfangen','beginnen','arbeitsbeginn','feierabend','knopf','pause starten'],act:'start'},
+ {q:'Ich habe vergessen zu stempeln – was jetzt?',a:'Tag in der Woche antippen und „Standardtag eintragen“ wählen. Von, Bis und Pause kannst du danach einfach anpassen.',k:['vergessen','ausstempeln','einstempeln','stempeln','nachtragen','nachholen','gestern','vorgestern','falsch','korrigieren','bearbeiten','zeit','uhrzeit','eintrag','von','bis','vergass'],act:'heute'},
+ {q:'Wie funktioniert die Mindestpause?',a:'Stempelst du weniger Pause als eingestellt (z. B. 30 statt 45 Min.), rundet die App automatisch auf. Das stellst du unter Setup → Pausen ein.',k:['pause','pausen','mindestpause','aufrunden','gerundet','runden','mittag','mittagspause','automatisch','45','30'],act:'set:pausen'},
+ {q:'Was ist das Gleitzeit-Konto?',a:'Dein Plus oder Minus an Stunden. Tipp auf die Kachel „Gleitzeit-Konto“ und trag einmal den Stand ein, den dir deine Firma anzeigt – ab dann rechnet die App weiter.',k:['gleitzeit','konto','ueberstunden','minusstunden','plusstunden','plus','minus','saldo','stand','zeitkonto'],act:'saldo'},
+ {q:'Wie trage ich Krank, Urlaub oder Schule ein?',a:'Tag in der Woche antippen → „Abwesenheit“ wählen. Wie viele Stunden das zählt, kannst du dort direkt ändern.',k:['krank','krankenstand','arzt','urlaub','schule','berufsschule','schultag','frei','feiertag','abwesend','abwesenheit','sonderurlaub','zeitausgleich','fehlen'],act:'woche'},
+ {q:'Wie lange zählt ein Schultag oder Krankenstand?',a:'Standardmäßig so lange wie dein Soll. Unter Setup → Abwesenheiten → Abwesenheitstypen kannst du z. B. Berufsschule fix auf 8:00 stellen.',k:['stunden','zaehlt','dauer','schultag','berufsschule','krankenstand','urlaubstag','gutschrift','typen','abwesenheitstypen'],act:'types'},
+ {q:'Wie werden meine Noten berechnet?',a:'Aus Punkten oder Prozent wird über den Notenschlüssel die Note (bis 50 % = 5). Schularbeiten zählen doppelt, bei IT-Labor zählt jede Gruppe gleich viel.',k:['note','noten','schnitt','durchschnitt','punkte','prozent','notenschluessel','zeugnis','it labor','gruppe','gruppen','dtsm','nwta','berechnet','rechnet'],act:'schule'},
+ {q:'Wie trage ich einen Test oder eine Note ein?',a:'Planer → Schule. Bei „Tests“ oder „Noten“ auf das + tippen. Punkte, Prozent oder direkt die Note – die App rechnet den Rest.',k:['test','tests','pruefung','schularbeit','termin','note eintragen','punkte','abgabe','referat'],act:'schule'},
+ {q:'Wie mache ich ein Backup?',a:'Setup → Backup & Export → „Backup jetzt sichern“ und in „Dateien“ speichern. Die App erinnert dich auch regelmäßig daran.',k:['backup','sichern','sicherung','export','datei','speichern','exportieren'],act:'set:daten'},
+ {q:'Neues Handy – wie bekomme ich meine Daten?',a:'Am alten Handy ein Backup sichern. Am neuen Handy die App öffnen und beim Start „Ich habe ein Backup“ wählen.',k:['handy','neues','neuem','handywechsel','wechseln','uebertragen','wiederherstellen','einspielen','code','verloren','weg'],act:'set:daten'},
+ {q:'Wo sind meine Daten gespeichert?',a:'Nur auf deinem Handy – niemand sonst sieht sie, auch nicht auf GitHub. Deshalb regelmäßig ein Backup machen.',k:['wo','liegen','daten','gespeichert','datenschutz','sicher','privat','sieht','cloud','server'],act:''},
+ {q:'Wie ändere ich meine Arbeitszeit?',a:'Setup → Arbeitszeit. Dort gibt es eine Schnellwahl (38,5 / 40 / Teilzeit) oder du stellst jeden Wochentag einzeln ein.',k:['arbeitszeit','soll','sollzeit','wochenstunden','stunden','woche','38','40','teilzeit','vollzeit'],act:'set:arbeit'},
+ {q:'Wie ändere ich Farbe oder Hintergrund?',a:'Setup → Darstellung. Dort wählst du Farbe, Hintergrund und Zeitformat.',k:['farbe','farben','design','hintergrund','aussehen','dunkel','schwarz','theme','look','personalisieren'],act:'set:look'},
+ {q:'Was zeigt der Ring auf der Startseite?',a:'Wie viel von deinem Tagessoll du schon geschafft hast. Bei 100 % gibt es eine kleine Feier 🎉',k:['ring','kreis','prozent','startseite','anzeige','fortschritt'],act:'start'},
+ {q:'Ich habe etwas gelöscht – geht das zurück?',a:'Ja, direkt nach dem Löschen erscheint oben „Rückgängig“. Ein paar Sekunden lang kannst du alles zurückholen.',k:['geloescht','loeschen','rueckgaengig','zurueck','versehentlich','weg'],act:''},
+ {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
+ {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
+const ACT={monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
+ schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
+ 'set:pausen':['Pausen einstellen',()=>openSet('pausen')],'set:arbeit':['Arbeitszeit öffnen',()=>openSet('arbeit')],'set:daten':['Backup öffnen',()=>openSet('daten')],'set:look':['Darstellung öffnen',()=>openSet('look')],news:['Was ist neu',()=>{close();setTimeout(openNews,300)}]};
+const STOP=new Set('ich du er sie es wir ihr man mein meine meinen mich mir dein wie was wann warum wer welche kann koennen muss soll will habe hab hat haben ist bin sind war wird werden der die das den dem des ein eine einen einem und oder aber mit von zu zum zur im in am an auf fuer bei aus nicht kein keine noch schon mal bitte gibt geht gehts machen mache mach macht tun eigentlich so da dann wenn ob aendern aendere einstellen eintragen trage funktioniert finde sehe zeigen hilfe frage brauche'.split(' '));
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ');
+const stem=w=>w.length>5?w.replace(/(ungen|ung|en|er|es|e|n|s|t)$/,''):w;
+const toks=s=>norm(s).split(/\s+/).filter(w=>w&&!STOP.has(w)).map(stem);
+const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const FT=FAQ.map(f=>[...new Set(toks(f.q+' '+f.k.join(' ')))]);
+// Bewertung: exakt 3, Wortanfang 2, Tippfehler 1.5 – geteilt durch Wurzel der Wortzahl
+function rank(q){const qt=toks(q);if(!qt.length)return[];return FT.map((ft,i)=>{let s=0;qt.forEach(w=>{let b=0;for(const x of ft){if(x===w){b=3;break}if(w.length>=4&&x.length>=4&&(x.startsWith(w)||w.startsWith(x)))b=Math.max(b,2);else if(w.length>=5&&Math.abs(x.length-w.length)<=2&&lev(w,x)<=(w.length>=8?2:1))b=Math.max(b,1.5)}s+=b});return[s/Math.sqrt(qt.length),i]}).sort((a,b)=>b[0]-a[0])}
+// Antworten mit echten Daten – werden vor dem FAQ geprüft
+function dataAnswer(q){const n=' '+norm(q)+' ',has=(...w)=>w.some(x=>n.includes(x));
+ const k=dk(now()),d=day(k),r=run(),ask=has('viel','stand','hab ','habe','mein','aktuell','hoch','noch','wann','wie lange','bin ich');
+ if(/^ *(hallo|hi|hey|servus|moin|griass|gruess|guten (morgen|tag|abend)) /.test(n))return`<span>Hey${S.profile.name?' '+esc(S.profile.name):''}! 👋 Wie kann ich helfen?</span>`;
+ if(has(' danke',' merci',' passt',' super',' top '))return'<span>Gern! 💪</span>';
+ // Anleitungs-Fragen beantwortet das FAQ, nicht die Zahlen
+ if(has('eintrag','einstell','aender','berechn','rechnet','funktion','wie geht','wie mache','wie kann','wie trage')||/was (ist|bedeutet) (das|der|die|ein|eine) /.test(n))return null;
+ if(has('feierabend','fertig','gehen','heimgehen','wie lange noch','wann aus')){
+  if(r){const left=d.so-d.w;return left>0?`<b>Feierabend um ${clk(now()+left+pendPause(d))}</b><span>Noch ${F(left)}${pendPause(d)?' + '+Math.round(pendPause(d)/M)+' Min. Pause':''} – heute schon ${F(d.w)} gearbeitet.</span>`:`<b>Du hast dein Soll schon geschafft 🎉</b><span>Heute ${F(d.w)}, das sind ${sgnHM(d.w-d.so)} Std.</span>`}
+  return d.es.length?`<b>Heute ${F(d.w)} gearbeitet</b><span>Du bist gerade nicht eingestempelt. ${d.w>=d.so?'Dein Soll ist erfüllt.':'Noch '+F(d.so-d.w)+' bis zum Soll.'}</span>`:`<b>Noch nicht eingestempelt</b><span>Wenn du jetzt startest, bist du um ${clk(now()+d.so+(S.autoPause.on?S.autoPause.min*M:0))} fertig${S.autoPause.on?' (inkl. '+S.autoPause.min+' Min. Pause)':''}.</span>`}
+ if(has('eingestempelt','bin ich drin','laeuft')&&!has('vergessen'))return r?`<b>Ja, seit ${clk(r.s)}</b><span>${r.p.some(p=>!p.e)?'Du bist gerade in der Pause.':'Heute bisher '+F(d.w)}</span>`:'<b>Nein, gerade nicht eingestempelt.</b>';
+ if(has('gleitzeit','ueberstund','minusstund','plusstund','konto','saldo')&&ask){const s=saldo();return`<b>Gleitzeit-Konto: ${sgnHM(s)} Std.</b><span>${s>0?'Du hast Plusstunden – nice.':s<0?'Du bist im Minus.':'Genau auf null.'}</span>@saldo`}
+ if(has('urlaub')&&has('viel','noch','uebrig','rest','hab','tage')){const u=urlaub();return`<b>Noch ${u.rest} Urlaubstage</b><span>${u.used} von ${S.urlaubTage} Tagen schon genommen (${new Date().getFullYear()}).</span>`}
+ if(has('test','pruefung','schularbeit')&&has('naechst','wann','kommt','bald','welche')){const x=nextExam();if(!x)return'<b>Kein Test geplant 🙌</b><span>Neue Tests trägst du im Planer unter „Schule“ ein.</span>@schule';const s=subj(x.subj);return`<b>${esc(x.type)} in ${esc(s?s.name:'')} – ${relDay(inDays(x.date))}</b><span>${fromDk(x.date).toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'})}${x.title?' · '+esc(x.title):''}</span>@schule`}
+ if(has('schnitt','durchschnitt','note','noten','stehe')&&ask||has('schnitt','durchschnitt')){const sc=S.school.subjects,hit=sc.find(s=>n.includes(' '+norm(s.name).trim().split(' ')[0]+' ')||n.includes(norm(s.name).replace(/ /g,'')));
+  if(hit){const a=subjAvg(hit);return a?`<b>${esc(hit.name)}: ${fmtG(Math.round(a.g*10)/10)} · ${GN[Math.round(a.g)]}</b>${a.pct!=null?`<span>Schnitt ${fmtP(a.pct)} %</span>`:''}@schule`:`<b>${esc(hit.name)}: noch keine Noten</b>@schule`}
+  const av=sc.map(s=>[s,subjAvg(s)]).filter(x=>x[1]);if(av.length)return`<b>Deine Noten</b><span>${av.map(([s,a])=>esc(s.name)+': '+fmtG(Math.round(a.g*10)/10)).join(' · ')}</span>@schule`}
+ if(has('diese woche','woche')&&has('viel','gearbeitet','stunden','hab')){const m=weekStart(0);let tw=0,ts=0;for(let i=0;i<7;i++){const x=new Date(m);x.setDate(m.getDate()+i);tw+=work(dk(x));ts+=soll(dk(x))}return`<b>Diese Woche: ${F(tw)}</b><span>Soll ${F(ts)} · ${sgnHM(tw-ts)} Std.</span>@woche`}
+ if(has('heute')&&has('gearbeitet','viel','stunden'))return`<b>Heute: ${F(d.w)}</b><span>Soll ${F(d.so)} · ${sgnHM(d.w-d.so)} Std.</span>`;
+ if(has('monat')&&has('viel','gearbeitet','stunden')){const a=new Date();a.setDate(1);const t=range(a,new Date(),work);return`<b>Diesen Monat: ${F(t)}</b>@monat`}
+ return null}
+function openFaq(){
+ const say=(cls,html)=>{const c=$('#chat'),m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;c.appendChild(m);c.scrollTop=c.scrollHeight;return m};
+ const actBtn=a=>ACT[a]?`<button class="msgact" data-act2="${a}">${ACT[a][0]} →</button>`:'';
+ const answer=i=>{const f=FAQ[i];return`<b>${f.q}</b><span>${f.a}</span>${actBtn(f.act)}`};
+ const ask=q=>{q=q.trim();if(!q)return;say('me',esc(q));const t=say('bot typing','<i></i><i></i><i></i>');
+  setTimeout(()=>{t.classList.remove('typing');const da=dataAnswer(q);
+   if(da){const[html,a]=da.split('@');t.innerHTML=html+(a?actBtn(a):'')}
+   else{const r=rank(q);
+    if(r.length&&r[0][0]>=1.8)t.innerHTML=answer(r[0][1])+(r[1]&&r[1][0]>=1.8?`<small>Oder meintest du:</small><button class="chip" data-fq="${r[1][1]}">${FAQ[r[1][1]].q}</button>`:'');
+    else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
+   $('#chat').scrollTop=1e6},500+Math.random()*300)};
+ const sug=['Wann hab ich Feierabend?','Wie steht meine Gleitzeit?','Ich hab vergessen zu stempeln','Wann ist mein nächster Test?','Wie trage ich krank ein?','Wie viel Urlaub hab ich noch?'];
+ open(`<div class="grab"></div><div class="sh"><h3>Hilfe</h3><button class="link" data-close>Fertig</button></div>
+ <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich einfach – zur App oder zu deinen Zeiten, Noten und Tests.</span><div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
+ <form class="ask" id="ask"><input id="askIn" type="text" placeholder="Frag etwas …" autocomplete="off" enterkeyhint="send" aria-label="Frage"><button class="sbtn" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button></form>`,
+ e=>{const t=e.target;const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
+  const a=t.closest('[data-act2]');if(a&&ACT[a.dataset.act2])ACT[a.dataset.act2][1]()});
+ box.classList.add('full');box.onsubmit=e=>{if(e.target.id!=='ask')return;e.preventDefault();const i=$('#askIn');ask(i.value);i.value=''}}
+
+$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
@@ -831,25 +955,31 @@ sheet.onclick=e=>{if(e.target===sheet)close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))close()});
 const head=(t,extra='')=>`<div class="grab"></div><div class="sh"><h3>${t}</h3><div>${extra}<button class="link" data-close>Fertig</button></div></div>`;
 const setT=(k,v)=>{const[h,m]=v.split(':').map(Number);const d=fromDk(k);d.setHours(h,m,0,0);return d.getTime()};
-const open=(html,onClick,onChange,onInput)=>{clearTimeout(cT);sheet.classList.remove('closing');box.innerHTML=html;box.onclick=e=>{if(e.target.closest('[data-close]'))return close();onClick&&onClick(e)};box.onchange=onChange||null;box.oninput=onInput||null;sheet.classList.add('on')};
+const open=(html,onClick,onChange,onInput)=>{clearTimeout(cT);sheet.classList.remove('closing');box.classList.remove('full');box.innerHTML=html;box.onclick=e=>{if(e.target.closest('[data-close]'))return close();onClick&&onClick(e)};box.onchange=onChange||null;box.oninput=onInput||null;sheet.classList.add('on')};
 const projOpts=sel=>`<option value="0">Ohne Projekt</option>`+S.projects.map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
 function openDay(k){
+ const sumTxt=()=>{const d=day(k);return`Arbeitszeit: <b>${F(d.w)}</b> · Soll ${F(d.so)}${d.auto?` · inkl. ${Math.round(d.auto/M)} Min. Auto-Pause`:''}`};
+ const live=()=>{const s=$('#dSum');if(s)s.innerHTML=sumTxt();box.querySelectorAll('[data-e]').forEach(c=>{const en=S.entries.find(x=>x.id==c.dataset.e),u=c.querySelector('.dur');if(en&&u)u.textContent=hm((en.e??now())-en.s-pMs(en))+' h'})};
  const html=()=>{const d=day(k);return head(fromDk(k).toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'}))+
-  (d.es.length?d.es.map(e=>`<div class="erow" data-e="${e.id}"><div class="g3"><label>Beginn<input class="tm" type="time" data-f="s" value="${clk(e.s)}"></label><label>Ende<input class="tm" type="time" data-f="e" value="${e.e?clk(e.e):''}" ${e.e?'':'disabled'}></label><label>Pause (Min.)<input class="tm" type="number" min="0" data-f="p" value="${Math.round(pMs(e)/M)}" ${e.e?'':'disabled'}></label><button class="x" data-rm="${e.id}" aria-label="Eintrag löschen"><svg><use href="#i-x"/></svg></button></div><div><label>Notiz<input class="tx" type="text" data-f="note" value="${esc(e.note)}" placeholder="Was hast du gemacht?"></label></div></div>`).join('')+
-  `<p class="hint">Arbeitszeit: <b>${F(d.w)}</b> · Soll ${F(d.so)}${d.auto?` · inkl. ${Math.round(d.auto/M)} Min. Auto-Pause`:''}</p>`:'<div class="empty">Keine Einträge an diesem Tag.</div>')+
+  (d.es.length?d.es.map(e=>{const pm=Math.round(pMs(e)/M),dur=(e.e??now())-e.s-pMs(e);return`<div class="ecard" data-e="${e.id}"><div class="vb"><label><span>Von</span><input class="tbig" type="time" data-f="s" value="${clk(e.s)}"></label><svg class="vbarr" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><label><span>Bis</span>${e.e?`<input class="tbig" type="time" data-f="e" value="${clk(e.e)}">`:'<div class="tbig run">läuft</div>'}</label></div>
+  <div class="erow2"><span class="von">Pause</span><div class="step"><button data-pm="-5" data-id="${e.id}" aria-label="5 Minuten weniger Pause" ${e.e?'':'disabled'}>−</button><b class="num">${pm} Min.</b><button data-pm="5" data-id="${e.id}" aria-label="5 Minuten mehr Pause" ${e.e?'':'disabled'}>+</button></div><span class="dur num">${hm(dur)} h</span></div>
+  <div class="erow2"><input class="tx" type="text" data-f="note" value="${esc(e.note)}" placeholder="Notiz (optional)" style="flex:1;max-width:none;text-align:left"><button class="x" data-rm="${e.id}" aria-label="Eintrag löschen"><svg><use href="#i-trash"/></svg></button></div></div>`}).join('')+
+  `<p class="hint" id="dSum">${sumTxt()}</p>`:'<div class="empty">Keine Einträge an diesem Tag.</div>')+
   `<div class="grp" style="margin-top:12px"><button class="row" id="addE">${ico('i-plus','#0a84ff')}<span class="grow">${onDay(k).length?'Weiteren Eintrag hinzufügen':'Standardtag eintragen'}<small>${onDay(k).length?'':S.tpl.s+' – '+S.tpl.e+' · '+S.tpl.p+' Min. Pause'}</small></span></button>
-  <label class="row">${ico('i-leaf','#34c759')}<span class="grow">Abwesenheit</span><select class="sl" id="absSel"><option value="">Keine</option>${Object.entries(TYPES).map(([v,l])=>`<option value="${v}" ${S.abs[k]===v?'selected':''}>${l}</option>`).join('')}</select></label>${S.abs[k]?`<label class="row">${ico('i-clock','')}<span class="grow">Zählt als<small>Standard ist dein Soll (${hm(soll(k))})</small></span><input class="tm" type="time" id="absMin" value="${hm(absCredit(k))}"></label>`:''}</div>
+  <label class="row">${ico('i-leaf','#34c759')}<span class="grow">Abwesenheit</span><select class="sl" id="absSel"><option value="">Keine</option>${Object.entries(TYPES).map(([v,l])=>`<option value="${v}" ${S.abs[k]===v?'selected':''}>${l}</option>`).join('')}</select></label>${S.abs[k]?`<label class="row">${ico('i-clock','')}<span class="grow">Zählt als<small>Standard: ${S.absTypeMin[S.abs[k]]!=null?TYPES[S.abs[k]]+' '+hm(S.absTypeMin[S.abs[k]]*M):'dein Soll '+hm(soll(k))}</small></span><input class="tm" type="time" id="absMin" value="${hm(absCredit(k))}"></label>`:''}</div>
   <p class="hint">${S.abs[k]?'Diese Zeit wird als gearbeitet gezählt – z. B. bei Berufsschule die Schulzeit, bei halbem Krankenstand die Hälfte.':'Bei einer Abwesenheit wird der Tag als gearbeitet gezählt – kein Minus.'}</p>`};
  const redraw=()=>{box.innerHTML=html()};
- open(html(),e=>{const rm=e.target.closest('[data-rm]');if(rm){const sn=snap();S.entries=S.entries.filter(x=>x.id!=rm.dataset.rm);save();redraw();toast('Eintrag gelöscht',sn)}
+ open(html(),e=>{const pmb=e.target.closest('[data-pm]');if(pmb){const en=S.entries.find(x=>x.id==pmb.dataset.id);if(en&&en.e){const cur=Math.round(pMs(en)/M),m=Math.max(0,Math.min(Math.floor((en.e-en.s)/M),cur+ +pmb.dataset.pm))*M,mid=en.s+(en.e-en.s)/2-m/2;en.p=m?[{s:mid,e:mid+m}]:[];save();redraw()}return}
+ const rm=e.target.closest('[data-rm]');if(rm){const sn=snap();S.entries=S.entries.filter(x=>x.id!=rm.dataset.rm);save();redraw();toast('Eintrag gelöscht',sn)}
   if(e.target.closest('#addE')){const last=onDay(k).at(-1);let s,en,pm;if(last){s=(last.e??now())+30*M;en=s+H;pm=0}else{s=setT(k,S.tpl.s);en=setT(k,S.tpl.e);if(en<=s)en+=D;pm=S.tpl.p*M}const mid=s+(en-s)/2-pm/2;S.entries.push({id:now(),s,e:en,p:pm?[{s:mid,e:mid+pm}]:[],proj:S.curProj||null,note:''});save();redraw();toast(last?'Eintrag hinzugefügt':'Standardtag eingetragen')}},
  e=>{const t=e.target;if(t.id==='absSel'){if(t.value)S.abs[k]=t.value;else{delete S.abs[k];delete S.absMin[k]}save();redraw();return}
-  if(t.id==='absMin'){if(t.value){const[hh,mm]=t.value.split(':').map(Number);const v=hh*60+mm;if(v===S.soll[wdi(fromDk(k))])delete S.absMin[k];else S.absMin[k]=v;save();redraw()}return}
+  if(t.id==='absMin'){if(t.value){const[hh,mm]=t.value.split(':').map(Number);S.absMin[k]=hh*60+mm;save();live()}return}
   const r=t.closest('[data-e]');if(!r)return;const en=S.entries.find(x=>x.id==r.dataset.e),f=t.dataset.f;
   if(f==='proj')en.proj=+t.value||null;else if(f==='note')en.note=t.value;else{if(!t.value)return;
-   if(f==='s')en.s=setT(k,t.value);if(f==='e'){en.e=setT(k,t.value);if(en.e<en.s)en.e+=D}
-   if(f==='p'){const m=Math.max(0,+t.value)*M,mid=en.s+(en.e-en.s)/2-m/2;en.p=m?[{s:mid,e:mid+m}]:[]}}
-  save();if(f!=='note')redraw()});
+   const pm=pMs(en);if(f==='s')en.s=setT(k,t.value);if(f==='e'){en.e=setT(k,t.value);if(en.e<en.s)en.e+=D}
+   // Pause bleibt gleich lang und rückt in die Mitte der neuen Zeit
+   if(en.e&&pm){const m=Math.min(pm,en.e-en.s),mid=en.s+(en.e-en.s)/2-m/2;en.p=[{s:mid,e:mid+m}]}}
+  save();live()});
 }
 function openSheet(kind){
  const absList=()=>{const ks=Object.keys(S.abs).sort().reverse();return ks.length?`<div class="grp">${ks.map(k=>`<div class="row"><span class="grow">${fromDk(k).toLocaleDateString('de-AT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})}<small>${esc(TYPES[S.abs[k]]||S.abs[k])}</small></span><button class="x" data-ra="${k}" aria-label="Entfernen"><svg><use href="#i-x"/></svg></button></div>`).join('')}</div>`:'<div class="empty">Noch keine Abwesenheiten.</div>'};
@@ -857,7 +987,7 @@ function openSheet(kind){
  const copyBtn=(id,msg)=>`<div class="grp" style="margin-top:12px"><button class="row" data-copy="${id}" style="color:var(--a1)">Kopieren</button><button class="row" data-share="${id}" style="color:var(--a1)">Teilen / als Datei sichern</button></div><p class="hint" id="cpMsg">${msg}</p>`;
  const V={
   abs:()=>head('Abwesenheiten')+`<div class="grp" style="margin-bottom:14px"><label class="row"><span class="grow">Von</span><input class="tm" type="date" id="aFrom" value="${dk(now())}"></label><label class="row"><span class="grow">Bis</span><input class="tm" type="date" id="aTo" value="${dk(now())}"></label><label class="row"><span class="grow">Typ</span><select class="sl" id="aType">${Object.entries(TYPES).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><button class="row" id="aAdd" style="color:var(--blue)">${ico('i-plus','#0a84ff')}Hinzufügen</button></div>`+absList(),
-  types:()=>head('Abwesenheitstypen')+`<div class="grp">${Object.values(TYPES).map(t=>`<div class="row">${t}</div>`).join('')}</div><p class="hint">Alle Typen zählen den Tag ohne Sollzeit. Urlaub wird vom Urlaubskonto abgezogen.</p>`,
+  types:()=>head('Abwesenheitstypen')+`<div class="grp">${Object.entries(TYPES).map(([k,l])=>`<label class="row"><span class="grow">${l}<small>${S.absTypeMin[k]!=null?'Zählt immer '+hm(S.absTypeMin[k]*M):'Zählt wie dein Soll'}</small></span><input class="tm" type="time" data-at="${k}" value="${S.absTypeMin[k]!=null?hm(S.absTypeMin[k]*M):''}" aria-label="Zeit für ${l}">${S.absTypeMin[k]!=null?`<button class="x" data-atr="${k}" aria-label="Zurück auf Soll"><svg><use href="#i-x"/></svg></button>`:''}</label>`).join('')}</div><p class="hint">Leer = der Tag zählt so viel wie dein Soll. Z. B. Berufsschule auf 8:00 stellen, dann zählt jeder Schultag 8 Std. Einzelne Tage kannst du beim Tag selbst noch ändern.</p>`,
   hol:()=>head('Feiertage importieren')+`<div class="grp"><label class="row"><span class="grow">Jahr</span><select class="sl" id="hYear">${[0,1].map(o=>`<option>${new Date().getFullYear()+o}</option>`).join('')}</select></label><button class="row" id="hGo" style="color:var(--blue)">${ico('i-sun','#ff9f0a')}Österreichische Feiertage eintragen</button></div><p class="hint" id="hMsg">13 gesetzliche Feiertage (Neujahr bis Stefanitag).</p>`,
   projs:()=>head('Projekte',`<button class="link" id="pAdd">Neu</button>`)+(S.projects.length?`<div class="grp">${S.projects.map(p=>`<div class="erow" style="padding:12px 16px" data-pid="${p.id}"><div style="display:flex;gap:10px;align-items:center"><input class="tx" type="text" data-pn value="${esc(p.name)}" style="flex:1;text-align:left;max-width:none"><button class="x" data-pdel="${p.id}" aria-label="Projekt löschen"><svg><use href="#i-x"/></svg></button></div><div class="acc">${COLORS.map(c=>`<button data-pc="${c}" aria-label="Farbe" aria-pressed="${p.color===c}" style="background:${c}"></button>`).join('')}</div></div>`).join('')}</div>`:'<div class="empty">Noch keine Projekte.</div>')+`<p class="hint">Vor dem Einstempeln wählst du am Start-Bildschirm das Projekt. Wechselst du es während der Arbeit, wird automatisch ein neuer Eintrag begonnen.</p>`,
   csv:()=>head('Export als Tabelle')+`<textarea class="io" readonly id="cpT">${esc(csv())}</textarea>`+copyBtn('cpT','In Excel oder Numbers einfügen – Trennzeichen ist ein Strichpunkt.'),
@@ -868,6 +998,7 @@ function openSheet(kind){
   wipe:()=>head('Zeiten löschen')+`<p class="hint" style="font-size:16px">Wähl aus, was gelöscht wird. Das kann nicht rückgängig gemacht werden.</p><div class="grp"><button class="row danger" data-wipe="time">${ico('i-clock','#ff453a')}Nur Zeiten & Abwesenheiten</button><button class="row danger" data-wipe="all">${ico('i-trash','#ff453a')}Alles inkl. Einstellungen</button></div>`};
  const redraw=()=>{box.innerHTML=V[kind]()};
  open(V[kind](),e=>{const t=e.target;
+  const atr=t.closest('[data-atr]');if(atr){e.preventDefault();delete S.absTypeMin[atr.dataset.atr];save();redraw();return}
   const ra=t.closest('[data-ra]');if(ra){const sn=snap();delete S.abs[ra.dataset.ra];delete S.absMin[ra.dataset.ra];save();redraw();toast('Abwesenheit entfernt',sn)}
   if(t.closest('#aAdd')){let a=fromDk($('#aFrom').value||dk(now())),b=fromDk($('#aTo').value||$('#aFrom').value);if(b<a)[a,b]=[b,a];let n=0;while(a<=b&&n<370){if(S.soll[wdi(a)])S.abs[dk(a)]=$('#aType').value;a.setDate(a.getDate()+1);n++}save();redraw();toast('Abwesenheit eingetragen')}
   if(t.closest('#hGo')){const y=+$('#hYear').value;hol(y).forEach(k=>S.abs[k]='feiertag');save();$('#hMsg').textContent='Feiertage '+y+' eingetragen ✓'}
@@ -880,7 +1011,7 @@ function openSheet(kind){
   if(t.closest('[data-print]'))printReport();
   if(t.closest('#impGo'))$('#impMsg').textContent=restore($('#imp').value)?'Wiederhergestellt ✓':'Das ist kein gültiges Backup.';
   const wp=t.closest('[data-wipe]');if(wp){const wsn=snap();if(wp.dataset.wipe==='all'){const p=S.profile;S=DEF();S.profile=p;S.entries=[]}else{S.entries=[];S.abs={};S.absMin={}}save();applyLook();close();toast('Gelöscht',wsn)}
- },e=>{const t=e.target;if(t.dataset.file){readFile(t,x=>{$('#'+t.dataset.file).value=x;$('#impMsg').textContent=restore(x)?'Wiederhergestellt ✓':'Das ist kein gültiges Backup.'});return}
+ },e=>{const t=e.target;if(t.dataset.at){if(t.value){const[hh,mm]=t.value.split(':').map(Number);S.absTypeMin[t.dataset.at]=hh*60+mm}else delete S.absTypeMin[t.dataset.at];save();const sm=t.closest('.row').querySelector('small');if(sm)sm.textContent=S.absTypeMin[t.dataset.at]!=null?'Zählt immer '+hm(S.absTypeMin[t.dataset.at]*M):'Zählt wie dein Soll';return}if(t.dataset.file){readFile(t,x=>{$('#'+t.dataset.file).value=x;$('#impMsg').textContent=restore(x)?'Wiederhergestellt ✓':'Das ist kein gültiges Backup.'});return}
   if(t.dataset.pn!=null){const p=S.projects.find(p=>p.id==t.closest('[data-pid]').dataset.pid);p.name=t.value.trim()||'Projekt';save()}});
 }
 function openTodo(id){const t=S.todos.find(x=>x.id===id);
@@ -905,8 +1036,25 @@ function shareFile(name,txt,type){const msg=t=>{const m=$('#cpMsg');if(m)m.textC
 function printReport(){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+mOff);$('#print').innerHTML='<h2>Stundenzettel</h2>'+report(b);try{window.print()}catch(e){const m=$('#cpMsg');if(m)m.textContent='Drucken geht nur in der installierten App.'}}
 function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share){navigator.share({title:'Stempeluhr',text:'Meine Stempeluhr-App – probier sie aus:',url}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(url).then(()=>toast('Link kopiert'),()=>toast(url))}catch(e){toast(url)}}
 let obStep=0;const ob=$('#ob');
-const NEWS=[['i-scale','Gleitzeit ganz einfach','Tipp auf dein Gleitzeit-Konto, wähl Plus oder Minus und trag deinen Stand ein – fertig.'],['i-list','Woche ohne Wochenende','Samstag und Sonntag erscheinen nur, wenn du dort gearbeitet hast.'],['i-gear','Schlanker','Der Bereich Projekte ist entfernt.']];
-function openNews(){ob.innerHTML=`<div class="card"><div class="logo"><svg><use href="#i-sun"/></svg></div><h2>Neu in Version ${VERSION}</h2><div class="news">${NEWS.map(([i,t,d])=>`<div class="nw"><span class="ib"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div><button class="obb" data-wn>Weiter</button></div>`;ob.classList.add('on')}
+
+const CHANGELOG=[
+ {v:'6.3',d:'2. Dezember 2026',items:[['i-list','Smarte Hilfe','Frag einfach wie im Chat – sie kennt auch deine Zahlen: Feierabend, Gleitzeit, Urlaub, nächster Test.'],['i-sun','Neues „Was ist neu“','Mit allen bisherigen Versionen zum Nachlesen.'],['i-clock','Bessere Von–Bis-Eingabe','Große Zeitfelder, Pause mit + und −, Dauer sofort sichtbar.'],['i-cup','Mindestpause','Zu kurze Pausen werden automatisch aufgerundet, z. B. von 30 auf 45 Min.'],['i-leaf','Abwesenheitstypen mit Zeit','Z. B. Berufsschule zählt immer 8:00.'],['i-cal','Datum auf der Startseite','Oben steht immer das heutige Datum.'],['i-gear','Aufgeräumt & repariert','Verdienst entfernt, Zeitrad schließt nicht mehr, Einrichtung korrigiert.']]},
+ {v:'6.2',d:'1. Dezember 2026',items:[['i-scale','Gleitzeit ganz einfach','Plus oder Minus wählen, Stand eintragen, fertig.'],['i-list','Woche ohne Wochenende','Samstag und Sonntag nur, wenn du dort gearbeitet hast.'],['i-gear','Projekte entfernt','Schlanker und übersichtlicher.']]},
+ {v:'6.0',d:'1. Dezember 2026',items:[['i-clock','Neuer Name: Stempeluhr','Und Feinschliff fürs iPhone.']]},
+ {v:'5.5',d:'1. Dezember 2026',items:[['i-box','Backup-Erinnerung','Ein Tipp und dein Backup ist gesichert.'],['i-cal','Abwesenheiten mit Zeit','Einstellen, wie viele Stunden ein Tag zählt.']]},
+ {v:'5.4',d:'1. Dezember 2026',items:[['i-plan','IT-Labor mit 3 Gruppen','Schnitt aus allen Gruppen.'],['i-cal','Monat aufgeräumt','Nur noch das Wichtigste.']]},
+ {v:'5.3',d:'1. Dezember 2026',items:[['i-clock','Neue Startseite','Großer Ring, rollende Ziffern, Feier bei 100 %.']]},
+ {v:'5.2',d:'1. Dezember 2026',items:[['i-scale','Punkte & Prozent','Mit eigenem Notenschlüssel.']]},
+ {v:'5.1',d:'1. Dezember 2026',items:[['i-plan','Berufsschule','Noten, Tests und Schnitt.']]},
+ {v:'5.0',d:'1. Dezember 2026',items:[['i-restore','Backup beim Start','Neues Handy? Backup einspielen und weiter geht’s.'],['i-gear','Einstellungen in Kategorien','Übersichtlich wie beim iPhone.']]},
+ {v:'4.x',d:'1. Dezember 2026',items:[['i-paint','Schwarz Liquid Glass','Seidiger Hintergrund, Glas-Optik, Onboarding, To-dos, Notizen, Stundenzettel.']]}];
+const NEWS=CHANGELOG[0].items;
+function openNews(){const c=CHANGELOG[0];
+ ob.innerHTML=`<div class="wn"><div class="wnv">Version ${c.v} · ${c.d}</div><h2 class="wnt">Was ist neu</h2>
+ <div class="wnl">${c.items.map(([i,t,d],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
+ <div class="sec" style="margin:28px 4px 10px">Frühere Versionen</div>
+ <div class="grp">${CHANGELOG.slice(1).map(x=>`<details class="faq"><summary><span>Version ${x.v}<small style="display:block;color:var(--sub);font-size:13px">${x.d}</small></span></summary><ul class="wnul">${x.items.map(([,t,d])=>`<li><b>${t}</b> – ${d}</li>`).join('')}</ul></details>`).join('')}</div>
+ <div class="wnbtn"><button class="obb" data-wn>Weiter</button></div></div>`;ob.classList.add('on');document.documentElement.classList.add('lock');ob.scrollTop=0}
 function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>`;
  const P=[['462','38,5 Std. pro Woche','Mo–Fr 7:42 – typisch für Lehrlinge'],['480','40 Std. pro Woche','Mo–Fr 8:00'],['iv','38,5 Std., Freitag kurz','Mo–Do 8:15, Fr 5:30'],['240','20 Std. Teilzeit','Mo–Fr 4:00']];
  const cur=S.soll.join(',');const key=v=>v==='iv'?'495,495,495,495,330,0,0':[v,v,v,v,v,0,0].join(',');
@@ -920,7 +1068,7 @@ function openOb(){obStep=0;rOb();ob.classList.add('on')}
 const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
 ob.onchange=e=>{if(e.target.id==='obFile')readFile(e.target,x=>{$('#obI').value=x;if(restore(x))obDone('Backup eingespielt – willkommen zurück'+(S.profile.name?', '+S.profile.name:''));else $('#obMsg').textContent='Diese Datei ist kein gültiges Backup.'})};
 ob.onclick=e=>{const t=e.target;
- if(t.closest('[data-wn]')){S.seen=VERSION;save();ob.classList.remove('on');return}
+ if(t.closest('[data-wn]')){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');return}
  if(t.closest('[data-obr]')){obStep='r';rOb();return}
  if(t.closest('[data-obback]')){obStep=0;rOb();return}
  if(t.closest('[data-obgo]')){if(restore($('#obI').value))obDone('Backup eingespielt – willkommen zurück'+(S.profile.name?', '+S.profile.name:''));else $('#obMsg').textContent='Das ist kein gültiger Backup-Code. Kopier ihn komplett aus „Backup erstellen“.';return}
@@ -941,6 +1089,7 @@ function clean(d){if(!d||typeof d!=='object'||!Array.isArray(d.entries))throw 0;
  if(Array.isArray(d.soll))d.soll=d.soll.slice(0,7).map(v=>num(v));
  if(Array.isArray(d.todos))d.todos=d.todos.map(t=>({id:num(t.id),t:String(t.t??''),d:!!t.d,p:!!t.p,due:/^\d{4}-\d\d-\d\d$/.test(t.due)?t.due:'',list:String(t.list??'')}));
  if(Array.isArray(d.notes))d.notes=d.notes.map(n=>({id:num(n.id),title:String(n.title??''),body:String(n.body??''),at:num(n.at),pin:!!n.pin}));
+ if(d.absTypeMin&&typeof d.absTypeMin==='object'){const a={};for(const k in d.absTypeMin)if(k in TYPES&&Number.isFinite(+d.absTypeMin[k]))a[k]=Math.min(1440,Math.max(0,+d.absTypeMin[k]));d.absTypeMin=a}else d.absTypeMin={};
  if(d.absMin&&typeof d.absMin==='object'){const a={};for(const k in d.absMin)if(/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isFinite(+d.absMin[k]))a[k]=Math.min(1440,Math.max(0,+d.absMin[k]));d.absMin=a}else d.absMin={};
  if(d.abs&&typeof d.abs==='object'){const a={};for(const k in d.abs)if(/^\d{4}-\d\d-\d\d$/.test(k))a[k]=String(d.abs[k]);d.abs=a}
  if(d.school&&typeof d.school==='object'){const s=d.school,arr=x=>Array.isArray(x)?x:[],okD=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:dk(now()),okT=v=>/^\d\d:\d\d$/.test(v)?v:'08:00';
