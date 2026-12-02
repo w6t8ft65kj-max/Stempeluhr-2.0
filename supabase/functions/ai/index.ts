@@ -18,12 +18,13 @@ if (n >= LIMIT) return json({ error: `Für heute sind deine ${LIMIT} KI-Fragen a
 await sb.from("ai_usage").upsert({ user_id: u.user.id, day, n: n + 1 });
 const msgs = (Array.isArray(history) ? history : []).filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string").slice(-6).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
 msgs.push({ role: "user", content: q });
-const r = await fetch("https://api.anthropic.com/v1/messages", {
+const contents = msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
 method: "POST",
-headers: { "x-api-key": Deno.env.get("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01", "content-type": "application/json" },
-body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 600, system: SYS + "\n\nDaten des Nutzers:\n" + String(ctx || "").slice(0, 6000), messages: msgs }),
+headers: { "x-goog-api-key": Deno.env.get("GEMINI_API_KEY"), "content-type": "application/json" },
+body: JSON.stringify({ system_instruction: { parts: [{ text: SYS + "\n\nDaten des Nutzers:\n" + String(ctx || "").slice(0, 6000) }] }, contents, generationConfig: { maxOutputTokens: 600 } }),
 });
 const j = await r.json().catch(() => ({}));
 if (!r.ok) return json({ error: "Die KI ist gerade nicht erreichbar." + (j?.error?.message ? " (" + j.error.message + ")" : "") }, 502);
-return json({ a: (j.content || []).map((c) => c.text || "").join("").trim() });
+return json({ a: (j.candidates?.[0]?.content?.parts || []).map((c) => c.text || "").join("").trim() || "Dazu fällt mir gerade nichts ein." });
 });
