@@ -1052,7 +1052,7 @@ function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:fal
  box.onsubmit=async e=>{e.preventDefault();if(st.busy)return;
   if(e.target.id==='cF1'){const m=$('#cMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('#fMsg').textContent='Bitte eine gültige E-Mail eingeben.';return}
    st.email=m;st.busy=true;st.msg='';draw();try{await cloud.send(m);st.step='code'}catch(err){st.msg=/rate|seconds/i.test(err.message)?'Bitte kurz warten und nochmal probieren.':navigator.onLine?'Senden hat nicht geklappt: '+err.message:'Du bist offline.'}st.busy=false;draw()}
-  if(e.target.id==='cF2'){const raw=$('#cCode').value.trim(),long=raw.length>12&&!/^\d+$/.test(raw),c=long?raw:raw.replace(/\D/g,'');if(!long&&c.length<6){$('#fMsg').textContent='Bitte den Code aus der Mail eingeben.';return}
+  if(e.target.id==='cF2'){const raw=$('#cCode').value.trim(),long=raw.length>=6&&!/^\d+$/.test(raw),c=long?raw:raw.replace(/\D/g,'');if(!long&&c.length<6){$('#fMsg').textContent='Bitte den Code aus der Mail eingeben.';return}
    st.busy=true;st.msg='';draw();try{long?await cloud.byRT(c):await cloud.verify(st.email,c);await after()}catch(err){st.busy=false;st.msg=/expired|invalid/i.test(err.message)?'Der Code stimmt nicht oder ist abgelaufen.':'Anmelden hat nicht geklappt: '+err.message;draw()}}}}
 function calcSheet(){const today=dk(now()),days=[];for(let i=0;days.length<6&&i<21;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);const k=dk(x);if(soll(k)>0&&!S.abs[k]&&!(k===today&&onDay(k).length&&!run()))days.push(k)}
  const fri=days.find(k=>wdi(fromDk(k))===4&&k!==today);
