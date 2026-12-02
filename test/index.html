@@ -1214,21 +1214,38 @@ function dataAnswer(q){const n=' '+norm(q)+' ',has=(...w)=>w.some(x=>n.includes(
  if(has('heute')&&has('gearbeitet','viel','stunden'))return`<b>Heute: ${F(d.w)}</b><span>Soll ${F(d.so)} · ${sgnHM(d.w-d.so)} Std.</span>`;
  if(has('monat')&&has('viel','gearbeitet','stunden')){const a=new Date();a.setDate(1);const t=range(a,new Date(),work);return`<b>Diesen Monat: ${F(t)}</b>@monat`}
  return null}
+// ── KI: unbekannte Fragen gehen (nur angemeldet) an die Server-Funktion „ai“, mit einer kurzen Zusammenfassung der eigenen Daten ──
+function aiCtx(){const k=dk(now()),r=run(),ws=weekStart(0),we=new Date(ws);we.setDate(we.getDate()+6);
+ const sn=id=>(subj(id)||{}).name||'Fach',last=[];for(let i=1;i<=14;i++){const d=new Date();d.setDate(d.getDate()-i);const kk=dk(d),w=work(kk);if(w>0||S.abs[kk])last.push(kk+': '+(S.abs[kk]?S.abs[kk]:F(w)))}
+ return[`Jetzt: ${new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${clk(now())} Uhr`,
+  `Name: ${S.profile.name||'-'}${S.profile.firma?', Firma '+S.profile.firma:''}`,
+  `Status: ${r?'eingestempelt seit '+clk(r.s):'nicht eingestempelt'}; heute ${F(work(k))} von ${F(soll(k))} Soll`,
+  `Gleitzeit-Konto: ${sgnHM(saldo())} Std.`,`Diese Woche: ${F(range(ws,we,work))} von ${F(range(ws,we,soll))} Soll`,
+  `Urlaub: ${urlaub().rest} von ${S.urlaubTage} Tagen übrig`,`Letzte 14 Tage: ${last.join('; ')||'-'}`,
+  `Fächer: ${S.school.subjects.map(s=>{const a=subjAvg(s);return s.name+' (Schnitt '+(a?fmtG(a.g):'–')+(a&&a.pct!=null?', '+Math.round(a.pct)+' %':'')+')'}).join('; ')||'-'}`,
+  `Kommende Tests: ${S.school.exams.filter(x=>x.date>=k&&!x.graded).sort((a,b)=>a.date<b.date?-1:1).slice(0,8).map(x=>x.date+' '+sn(x.subj)+' '+x.type+(x.title?' – '+x.title:'')).join('; ')||'-'}`,
+  `Letzte Noten: ${S.school.grades.slice(-15).map(g=>g.date+' '+sn(g.subj)+' '+g.type+' Note '+fmtG(gOf(g))+(g.pct!=null?' ('+Math.round(g.pct)+' %)':'')).join('; ')||'-'}`,
+  `Offene To-dos: ${S.todos.filter(t=>!t.d).slice(0,25).map(t=>t.t+(t.due?' (bis '+t.due+')':'')).join('; ')||'-'}`,
+  `Notizen: ${S.notes.slice(0,8).map(n=>(n.title||'Ohne Titel')+': '+n.body.slice(0,200).replace(/\s+/g,' ')).join(' | ')||'-'}`].join('\n')}
+async function askAI(q,hist){const r=await sbF('/functions/v1/ai',{method:'POST',body:JSON.stringify({q,ctx:aiCtx(),history:hist.slice(-6)})});return r.a}
 function openFaq(){
  const say=(cls,html)=>{const c=$('#chat'),m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;c.appendChild(m);c.scrollTop=c.scrollHeight;return m};
  const actBtn=a=>ACT[a]?`<button class="msgact" data-act2="${a}">${ACT[a][0]} →</button>`:'';
  const answer=i=>{const f=FAQ[i];return`<b>${f.q}</b><span>${f.a}</span>${actBtn(f.act)}`};
- const asked=new Set(),follow=()=>{const o=[run()?'Wann hab ich Feierabend?':'Einstempeln',...sug.slice(1)].filter(s=>!asked.has(s)&&!(s==='Einstempeln'&&run())).sort(()=>Math.random()-.5);return o.length?`<div class="sugg" style="margin-top:8px">${o.slice(0,2).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>`:''};
+ const hist=[],asked=new Set(),follow=()=>{const o=[run()?'Wann hab ich Feierabend?':'Einstempeln',...sug.slice(1)].filter(s=>!asked.has(s)&&!(s==='Einstempeln'&&run())).sort(()=>Math.random()-.5);return o.length?`<div class="sugg" style="margin-top:8px">${o.slice(0,2).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>`:''};
  const ask=q=>{q=q.trim();if(!q)return;asked.add(q);say('me',esc(q));const t=say('bot typing','<i></i><i></i><i></i>');
   setTimeout(()=>{t.classList.remove('typing');const da=dataAnswer(q);
    if(da){const[html,a]=da.split('@');t.innerHTML=html+(a?actBtn(a):'')+follow()}
    else{const r=rank(q);
+    if(AU&&!(r.length&&r[0][0]>=3)){t.classList.add('typing');t.innerHTML='<i></i><i></i><i></i>';
+     askAI(q,hist).then(a=>{hist.push({role:'user',content:q},{role:'assistant',content:a});t.classList.remove('typing');t.innerHTML='<span class="ai">'+esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+follow();$('#chat').scrollTop=1e6})
+      .catch(err=>{t.classList.remove('typing');t.innerHTML='<span>'+esc(err.message==='login'?'Bitte melde dich unter Konto & Sync neu an.':navigator.onLine?err.message:'Du bist offline – die KI braucht Internet.')+'</span>'});return}
     if(r.length&&r[0][0]>=1.8)t.innerHTML=answer(r[0][1])+follow()+(r[1]&&r[1][0]>=1.8?`<small>Oder meintest du:</small><button class="chip" data-fq="${r[1][1]}">${FAQ[r[1][1]].q}</button>`:'');
     else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
    $('#chat').scrollTop=1e6},500+Math.random()*300)};
  const sug=[run()?'Wann hab ich Feierabend?':'Einstempeln','Wie steht meine Gleitzeit?','Was muss ich noch machen?','Wann ist mein nächster Test?','Wie viel hab ich diese Woche gearbeitet?','Wie viel Urlaub hab ich noch?','Ich hab vergessen zu stempeln'];
  open(`<div class="grab"></div><div class="sh"><h3>Hilfe</h3><button class="link" data-close>Fertig</button></div>
- <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich was oder sag mir, was ich tun soll – z. B. „einstempeln“, „Pause“ oder „To-do: Router konfigurieren“.</span><div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
+ <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich was oder sag mir, was ich tun soll – z. B. „einstempeln“, „Pause“ oder „To-do: Router konfigurieren“.${AU?' Ich bin jetzt eine KI und kenne deine Zeiten, Noten und To-dos.':''}</span><div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
  <form class="ask" id="ask"><input id="askIn" type="text" placeholder="Frag etwas …" autocomplete="off" enterkeyhint="send" aria-label="Frage"><button class="sbtn" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button></form>`,
  e=>{const t=e.target;const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
   const a=t.closest('[data-act2]');if(a&&ACT[a.dataset.act2])ACT[a.dataset.act2][1]()});
