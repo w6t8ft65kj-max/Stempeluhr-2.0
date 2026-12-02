@@ -779,7 +779,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.5';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.6';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -816,7 +816,38 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=merge(DEF(),JSON.parse(raw));el
 (()=>{const sc=S.school;if(!sc)return;sc.subjects.forEach(s=>{if(/^it[- ]?labor$/i.test(s.name.trim()))s.groups=['Hofer','Mühlebach','Volker'];else if((s.groups||[]).length){s.groups=[];sc.grades.forEach(g=>{if(g.subj===s.id)g.grp=null})}});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
 if(!S.mig63){S.mig63=true;if(S.autoPause.min===30)S.autoPause.min=45}
 if(!S.look.mono){S.look.mono=true;S.look.acc='schwarz';S.look.bg='schwarz'}
-const save=()=>{_ix=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queueSync()};
+// ── Cloud: Login per E-Mail-Code + Sync über Supabase. Jeder sieht nur seine eigene Zeile (Row Level Security). ──
+const SB='https://hjqlldlrcehavdcrsxdu.supabase.co',SBK='sb_publishable_Yn2RoG4-AYTV52ZaUYIPzQ_A5_ntvVm',AK='stempel-auth',LOCAL=['seen','ann'];
+let AU=null,syT=0,syBusy=false,syErr='';try{AU=JSON.parse(localStorage.getItem(AK))}catch(e){}
+function auSave(){try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}}
+function setSess(j){AU={...(AU||{}),at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3,id:j.user.id,email:j.user.email};auSave()}
+async function sbF(path,opt={},auth=true){const hd={apikey:SBK,'Content-Type':'application/json',...(opt.headers||{})};
+ if(auth){await sbTok();if(!AU)throw new Error('login');hd.Authorization='Bearer '+AU.at}
+ const r=await fetch(SB+path,{...opt,headers:hd,cache:'no-store'});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||'Fehler '+r.status);e.status=r.status;throw e}return j}
+async function sbTok(){if(!AU||AU.exp-60e3>Date.now())return;
+ try{setSess(await sbF('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.rt})},false))}
+ catch(e){if(e.status>=400&&e.status<500){AU=null;auSave()}throw e}}
+const cloud={
+ send:email=>sbF('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:true})},false),
+ verify:async(email,token)=>setSess(await sbF('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email,token})},false)),
+ out:async()=>{try{await sbF('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;auSave()},
+ get:async()=>(await sbF('/rest/v1/app_state?select=data&user_id=eq.'+AU.id))[0]||null,
+ put:()=>sbF('/rest/v1/app_state',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.id,data:S,updated_at:new Date().toISOString()})})};
+function applyRemote(d){const keep={};LOCAL.forEach(k=>keep[k]=S[k]);S=merge(DEF(),clean(d));Object.assign(S,keep);_ix=null;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyLook();if(!sheet.classList.contains('on'))render()}
+// shortcut: der neuere Stand gewinnt ganz (kein Zusammenführen einzelner Einträge) – reicht, solange man nicht auf zwei Geräten gleichzeitig offline arbeitet
+async function sync(){if(!AU||AU.pick||syBusy)return;if(!navigator.onLine){syErr='Offline – wird nachgeholt';return updSync()}syBusy=true;
+ try{const r=await cloud.get(),rm=r?+r.data.mod||0:0,lm=+S.mod||0;
+  if(r&&rm>lm)applyRemote(r.data);else if(!r||lm>rm)await cloud.put();
+  if(AU){AU.last=Date.now();auSave()}syErr=''}catch(e){syErr=e.message==='login'?'Bitte neu anmelden':navigator.onLine?'Sync fehlgeschlagen':'Offline – wird nachgeholt'}
+ finally{syBusy=false;updSync()}}
+function queueSync(){if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
+const ago=t=>{const m=Math.round((Date.now()-t)/M);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
+const syncLbl=()=>!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
+function updSync(){const el=$('#syncLbl');if(el)el.textContent=syncLbl();const c=$('#cSt');if(c)c.textContent=syncLbl()}
+
 const toast=(t,undo)=>{const e=$('#toast');e.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button id="undo">Rückgängig</button>':'');e.classList.toggle('u',!!undo);e.classList.add('on');
  if(undo)$('#undo').onclick=()=>{S=JSON.parse(undo);save();applyLook();e.classList.remove('on','u');if(sheet.classList.contains('on'))close();else render();toast('Wiederhergestellt')};
  clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on','u'),undo?4500:1800)};
@@ -991,6 +1022,34 @@ function calcPlan(k,goal,startT,pauseMin){const today=dk(now()),cur=saldo(),need
   if(r){const left=need-d.w,pp=A.on&&d.p<A.min*M&&need>A.nach*M?A.min*M-d.p:0;return{need,end:left>0?now()+left+pp:null,done:left<=0,pause:pp}}
   if(d.es.length)return{need,finished:true}}
  const p=need>0?pauseMin*M:0,st=k===today?Math.max(now(),setT(k,startT)):setT(k,startT);return{need,end:need>0?st+need+p:null,start:st,pause:p}}
+function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:false,msg:''};
+ const body=()=>head('Konto & Sync')+(st.step==='in'?`<div class="kbig" style="font-size:44px;margin:10px 0 6px">☁︎</div><p style="text-align:center;margin:0 0 2px"><b>${esc(AU.email)}</b></p><p class="hint" style="text-align:center;margin:0 0 18px" id="cSt">${syncLbl()}</p>
+   <button class="obb" data-csync style="margin:0 0 10px">Jetzt synchronisieren</button><button class="obl" data-cout>Abmelden</button>
+   <p class="hint">Deine Daten werden automatisch gesichert, sobald du etwas änderst. Auf einem anderen Gerät meldest du dich einfach mit derselben E-Mail an.</p>`
+  :st.step==='mail'?`<p class="hint" style="margin:0 0 14px">Melde dich an, damit deine Daten sicher gespeichert und auf allen Geräten gleich sind. Kein Passwort nötig – du bekommst einen Code per Mail.</p>
+   <form id="cF1"><div class="grp"><input class="tx" type="email" id="cMail" placeholder="deine@email.at" autocomplete="email" inputmode="email" value="${esc(st.email)}" style="width:100%;max-width:none;text-align:left;padding:14px 16px" aria-label="E-Mail"></div>
+   <p class="hint" id="fMsg">${esc(st.msg)}</p><button class="obb" type="submit" ${st.busy?'disabled':''}>${st.busy?'Wird gesendet …':'Code senden'}</button></form>`
+  :`<p class="hint" style="margin:0 0 14px">Wir haben dir einen Code an <b>${esc(st.email)}</b> geschickt. Schau auch im Spam-Ordner nach.</p>
+   <form id="cF2"><div class="grp"><input class="tx num" id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" style="width:100%;max-width:none;text-align:center;font-size:28px;letter-spacing:.3em;padding:14px" aria-label="Code aus der E-Mail"></div>
+   <p class="hint" id="fMsg">${esc(st.msg)}</p><button class="obb" type="submit" ${st.busy?'disabled':''}>${st.busy?'Wird geprüft …':'Anmelden'}</button></form><button class="obl" data-cback style="margin-top:10px">Andere E-Mail</button>`);
+ const draw=()=>{box.innerHTML=body();const f=$('#cMail')||$('#cCode');if(f&&!st.busy)setTimeout(()=>f.focus(),300)};
+ const after=async()=>{// erster Abgleich nach dem Login: nie stillschweigend Daten überschreiben
+  const r=await cloud.get(),mine=S.entries.length||S.school.grades.length||S.todos.length>3;
+  if(r&&mine&&!(+S.mod&&+S.mod===+r.data.mod)){AU.pick=true;auSave();updSync();box.innerHTML=head('Welche Daten behalten?')+`<p class="hint" style="margin:0 0 14px">In deinem Konto und auf diesem Gerät gibt es schon Daten. Welche willst du behalten? Die anderen werden ersetzt.</p>
+   <div class="grp"><div class="row"><span class="grow">Im Konto</span><span class="hint" style="margin:0">${(r.data.entries||[]).length} ${(r.data.entries||[]).length===1?'Eintrag':'Einträge'}</span></div><div class="row"><span class="grow">Auf diesem Gerät</span><span class="hint" style="margin:0">${S.entries.length} ${S.entries.length===1?'Eintrag':'Einträge'}</span></div></div>
+   <button class="obb" data-pick="cloud" style="margin:14px 0 10px">Daten aus dem Konto</button><button class="obl" data-pick="here">Daten von diesem Gerät</button>`;return}
+  if(r)applyRemote(r.data);else await cloud.put();AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')};
+ open(body(),async e=>{const t=e.target;
+  if(t.closest('[data-cback]')){st.step='mail';st.msg='';return draw()}
+  if(t.closest('[data-csync]')){await sync();toast(syErr||'Synchronisiert');return}
+  if(t.closest('[data-cout]')){await cloud.out();close();render();toast('Abgemeldet – deine Daten bleiben auf diesem Gerät');return}
+  const pk=t.closest('[data-pick]');if(pk){try{if(pk.dataset.pick==='cloud'){const r=await cloud.get();if(r)applyRemote(r.data)}else{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}await cloud.put()}delete AU.pick;AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')}catch(err){toast(err.message)}}});
+ if(AU&&AU.pick)after().catch(err=>toast(err.message));
+ box.onsubmit=async e=>{e.preventDefault();if(st.busy)return;
+  if(e.target.id==='cF1'){const m=$('#cMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('#fMsg').textContent='Bitte eine gültige E-Mail eingeben.';return}
+   st.email=m;st.busy=true;st.msg='';draw();try{await cloud.send(m);st.step='code'}catch(err){st.msg=/rate|seconds/i.test(err.message)?'Bitte kurz warten und nochmal probieren.':navigator.onLine?'Senden hat nicht geklappt: '+err.message:'Du bist offline.'}st.busy=false;draw()}
+  if(e.target.id==='cF2'){const c=$('#cCode').value.replace(/\D/g,'');if(c.length<6){$('#fMsg').textContent='Bitte den Code aus der Mail eingeben.';return}
+   st.busy=true;st.msg='';draw();try{await cloud.verify(st.email,c);await after()}catch(err){st.busy=false;st.msg=/expired|invalid/i.test(err.message)?'Der Code stimmt nicht oder ist abgelaufen.':'Anmelden hat nicht geklappt: '+err.message;draw()}}}}
 function calcSheet(){const today=dk(now()),days=[];for(let i=0;days.length<6&&i<21;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);const k=dk(x);if(soll(k)>0&&!S.abs[k]&&!(k===today&&onDay(k).length&&!run()))days.push(k)}
  const fri=days.find(k=>wdi(fromDk(k))===4&&k!==today);
  const d={k:fri||days[0],keep:0,s:S.tpl.s,p:S.tpl.p,adv:false},cur=saldo();
@@ -1046,6 +1105,7 @@ function rSetup(){
  const wk=S.soll.reduce((a,b)=>a+b,0)*M,nm=S.profile.name||'Dein Name';
  $('#setup').innerHTML=`
  <button class="grp prof" data-set="profil" style="width:100%;text-align:left">${avatar()}<div style="flex:1"><b>${esc(nm)}</b><span>${esc(S.profile.firma||'Tippen, um Name & Firma einzutragen')}</span></div><svg class="chev" style="width:11px;height:18px;color:rgba(235,235,245,.35)"><use href="#i-chev"/></svg></button>
+ <div class="grp" style="margin-top:12px">${navR('i-restore','Konto & Sync',`<span id="syncLbl">${syncLbl()}</span>`,'data-act="cloud"')}</div>
  <div class="sec">Zeiterfassung</div><div class="grp">
   ${navR('i-clock','Arbeitszeit',(wk/H).toLocaleString('de-AT')+' h / Woche','data-set="arbeit"')}
   ${navR('i-scale','Gleitzeit-Konto',sgnHM(saldo())+' h','data-act="saldo"')}
@@ -1085,7 +1145,7 @@ const FAQ=[
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
 const ACT={todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
- schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
+ schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],cloud:['Konto & Sync',()=>cloudSheet()],types:['Abwesenheitstypen',()=>openSheet('types')],
  'set:pausen':['Pausen einstellen',()=>openSet('pausen')],'set:arbeit':['Arbeitszeit öffnen',()=>openSet('arbeit')],'set:daten':['Backup öffnen',()=>openSet('daten')],'set:look':['Darstellung öffnen',()=>openSet('look')],news:['Was ist neu',()=>{close();setTimeout(openNews,300)}]};
 const STOP=new Set('ich du er sie es wir ihr man mein meine meinen mich mir dein wie was wann warum wer welche kann koennen muss soll will habe hab hat haben ist bin sind war wird werden der die das den dem des ein eine einen einem und oder aber mit von zu zum zur im in am an auf fuer bei aus nicht kein keine noch schon mal bitte gibt geht gehts machen mache mach macht tun eigentlich so da dann wenn ob aendern aendere einstellen eintragen trage funktioniert finde sehe zeigen hilfe frage brauche'.split(' '));
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ');
@@ -1254,6 +1314,7 @@ function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'6.6',d:'2. Dezember 2026',items:[['i-restore','Konto & Sync','Melde dich mit deiner E-Mail an – ohne Passwort, mit Code. Deine Daten sind dann gesichert und auf allen Geräten gleich.','cloud']]},
  {v:'6.5',d:'2. Dezember 2026',items:[['i-scale','Gleitzeit-Rechner','Tipp einen Tag an und die App sagt dir, wann du gehen kannst, um dein Plus abzubauen. Tipp dazu auf deine Gleitzeit-Kachel.','rechner']]},
  {v:'6.4.4',d:'2. Dezember 2026',items:[['i-gear','Neue Symbole','Alle Icons neu gezeichnet – klarer und runder. Probier auch die farbige Variante.','set:look','Symbole'],['i-list','Ruhigere Animationen','Alles gleitet jetzt mit einer weichen Kurve – ohne Nachfedern und Ruckeln. Die Kreise füllen sich nacheinander.','woche'],['i-plan','Eigene Fächer','In der Schule gibt es keine Vorlagen mehr – du legst deine Fächer selbst an.','schule'],['i-logo','Intro bei jedem Start','Die Startanimation kommt jetzt bei jedem Öffnen – abschaltbar.','set:look','Intro beim Öffnen'],['i-sun','Automatische Tour','Nach einem Update zeigt dir die App jede Neuerung direkt an der richtigen Stelle.','']]},
  {v:'6.4.1',d:'2. Dezember 2026',items:[['i-play','Animationen repariert','Animationen laufen jetzt auf allen iPhones – auch mit „Bewegung reduzieren“. Ausschalten kannst du sie unter Personalisierung.'],['i-clock','Flüssiger','Die Ansicht ruckelt deutlich weniger.']]},
@@ -1467,6 +1528,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  if(e.target.closest('[data-act=stop]'))stamp();
  if(e.target.closest('[data-act=backup]'))doBackup();
  if(e.target.closest('[data-act=saldo]'))saldoSheet();
+ if(e.target.closest('[data-act=cloud]'))cloudSheet();
  if(e.target.closest('[data-act=annx]')){S.ann='big1';save();rStart();return}
  if(e.target.closest('[data-act=ann]')){open(head('Bald: das größte Update')+`<p class="hint" style="margin:0 0 14px">Stempeluhr bekommt einen eigenen Server. Das kommt:</p><div class="grp">${[['i-restore','Login und Sync','Anmelden per E-Mail-Link, ganz ohne Passwort. Deine Daten sind auf allen Geräten gleich und gehen nie verloren.'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist.'],['i-spark','Eine kleine KI','Die Hilfe wird schlauer und kennt deine Zeiten, Noten und To-dos.']].map(([i,t,x])=>`<div class="row" style="align-items:flex-start">${ico(i)}<span class="grow"><b>${t}</b><br><span class="hint" style="margin:0">${x}</span></span></div>`).join('')}</div><p class="hint">Deine Daten bleiben wie sie sind. Tipp: Mach vorher ein Backup unter Einstellungen → Daten.</p><button class="obb" data-close>Freu mich drauf</button>`);return}
  if(e.target.closest('[data-act=snooze]')){S.bkSnooze=now()+7*D;save();rStart();toast('Ich erinnere dich in 7 Tagen')}});
@@ -1489,7 +1551,8 @@ $('#nlist').onclick=e=>{const b=e.target.closest('[data-n]');if(b)openNote(+b.da
 $('#newNote').onclick=()=>{const n={id:now(),title:'',body:'',at:now(),pin:false};S.notes.unshift(n);save();openNote(n.id);$('#edT').focus()};
 let tk=0;setInterval(()=>{tk++;if(!run()||counting||document.hidden||$('#v-'+view).classList.contains('a'))return;
  if(view==='start')rStart(tk%30!==0);else if(view==='woche'&&tk%30===0&&!sheet.classList.contains('on'))rWoche()},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();sync()}});
+addEventListener('online',sync);setInterval(()=>{if(!document.hidden)sync()},60000);setTimeout(sync,1200);
 $('#repBtn').onclick=()=>openSheet('report');$('#mTitle').onclick=()=>{mOff=0;rMonat()};
 swipe($('#days'),()=>{wOff--;rWoche()},()=>{wOff++;rWoche()});swipe($('#calWrap'),()=>{mOff--;rMonat()},()=>{mOff++;rMonat()});
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
