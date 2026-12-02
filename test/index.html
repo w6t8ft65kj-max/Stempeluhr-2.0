@@ -222,7 +222,7 @@ input.nm{width:84px;text-align:right}
 @keyframes up{from{transform:translateY(100%)}}
 @keyframes down{to{transform:translateY(100%)}}
 @keyframes fade{from{background:rgba(0,0,0,0)}}
-.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px;position:relative}.grab::before{content:"";position:absolute;inset:-14px -60px}html:has(.sheet.on) .aibtn,html.touring .aibtn{opacity:0;pointer-events:none}.aibtn{transition:opacity .25s,transform .25s cubic-bezier(.3,1.5,.5,1)}.tabs.scrub .ind{transition:transform .22s cubic-bezier(.3,1.3,.4,1)}.tabs.scrub button svg{transition:transform .2s}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px;position:relative}.grab::before{content:"";position:absolute;inset:-14px -60px}html:has(.sheet.on) .aibtn{opacity:0;pointer-events:none}.aibtn{transition:opacity .25s,transform .25s cubic-bezier(.3,1.5,.5,1)}.tabs.scrub .ind{transition:transform .22s cubic-bezier(.3,1.3,.4,1)}.tabs.scrub button svg{transition:transform .2s}
 .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
 .sh h3{margin:0;font-size:22px}
 .link{color:var(--blue);font-size:17px;min-height:44px;padding:0 4px}
@@ -490,6 +490,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 @keyframes wnring{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-15deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
 @keyframes wntwinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
 
+.tguide{position:fixed;inset:0;z-index:34;pointer-events:none;opacity:0;transition:opacity .3s}.tguide.on{opacity:1}.tguide svg{position:absolute;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,214,10,.55))}.tguide rect{fill:none;stroke:#ffd60a;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}.tguide.drawn rect{transition:stroke-dashoffset .65s cubic-bezier(.65,0,.35,1);stroke-dashoffset:0}.tdot{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(255,255,255,.18),0 6px 20px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0}.tguide.on .tdot{opacity:1}.tdot.press{transition:transform .15s,opacity .3s}.tdot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0}.tdot.rip::after{animation:trip .5s ease-out}@keyframes trip{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}.tpress{transition:transform .15s,filter .15s!important;transform:scale(.96)!important;filter:brightness(1.35)}
 .tour{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:35;display:none;flex-direction:column;gap:12px;padding:14px 14px 12px;border-radius:26px;background:linear-gradient(160deg,rgba(58,58,66,.92),rgba(22,22,28,.96));-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px rgba(0,0,0,.65);max-width:540px;margin:0 auto}
 .tour.on{display:flex;animation:tourIn .5s cubic-bezier(.22,1.2,.36,1) both}
 @keyframes tourIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
@@ -539,7 +540,7 @@ html.touring main{padding-bottom:230px}
 .ask .sbtn{width:42px;padding:0;border-radius:50%}
 .intro{position:fixed;inset:0;z-index:60;background:#000;display:none;place-items:center;overflow:hidden}
 .intro.on{display:grid}
-.intro.out{animation:ifade .45s ease-in forwards}.intro.out .ibox{animation:iout .45s ease-in forwards}
+.intro.out{animation:ifade .5s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
 @keyframes ifade{to{opacity:0}}
 @keyframes iout{to{transform:scale(1.12);opacity:0}}
 .iglow{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 62%);opacity:0;transform:scale(.4);animation:iglow 1.4s .35s cubic-bezier(.22,1,.36,1) forwards}
@@ -805,9 +806,9 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 <div class="toast" id="toast" role="status"></div>
-<div class="tour" id="tour" role="status"></div>
+<div class="tour" id="tour" role="status"></div><div class="tguide" id="tguide" aria-hidden="true"><svg><rect pathLength="100"/></svg><i class="tdot"></i></div>
 <div class="ob" id="ob" role="dialog" aria-modal="true"></div>
-<div class="intro" id="intro" aria-hidden="true"><div class="iglow"></div><div class="ibox"><svg class="iring" viewBox="0 0 200 200"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8e8e93"/></linearGradient></defs><circle cx="100" cy="100" r="80" class="it"/><circle cx="100" cy="100" r="80" class="ip" pathLength="100" transform="rotate(-90 100 100)"/><polyline class="ih" points="72,100 93,121 131,80" pathLength="100"/></svg>
+<div class="intro on" id="intro" aria-hidden="true"><div class="iglow"></div><div class="ibox"><svg class="iring" viewBox="0 0 200 200"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8e8e93"/></linearGradient></defs><circle cx="100" cy="100" r="80" class="it"/><circle cx="100" cy="100" r="80" class="ip" pathLength="100" transform="rotate(-90 100 100)"/><polyline class="ih" points="72,100 93,121 131,80" pathLength="100"/></svg>
 <div class="iname">Stempeluhr</div><div class="ihi">Hallo.</div></div><div class="iskip">Tippen zum Überspringen</div></div>
 <div id="print"></div>
 
@@ -1283,7 +1284,7 @@ function openFaq(){
     else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
    $('#chat').scrollTop=1e6},500+Math.random()*300)};
  const sug=[run()?'Wann hab ich Feierabend?':'Einstempeln','Wie steht meine Gleitzeit?','Was muss ich noch machen?','Wann ist mein nächster Test?','Wie viel hab ich diese Woche gearbeitet?','Wie viel Urlaub hab ich noch?','Ich hab vergessen zu stempeln'];
- open(`<div class="grab"></div><div class="sh"><h3>Hilfe</h3><button class="link" data-close>Fertig</button></div>
+ open(`<div class="grab"></div><div class="sh"><h3>Hilfe</h3></div>
  <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich was oder sag mir, was ich tun soll – z. B. „einstempeln“, „Pause“ oder „To-do: Router konfigurieren“.${AU?' Ich bin jetzt eine KI und kenne deine Zeiten, Noten und To-dos.':''}</span><div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
  <form class="ask" id="ask"><input id="askIn" type="text" placeholder="Frag etwas …" autocomplete="off" enterkeyhint="send" aria-label="Frage"><button class="sbtn" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button></form>`,
  e=>{const t=e.target;const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
@@ -1316,7 +1317,7 @@ sheet.onclick=e=>{if(e.target===sheet)close()};
   if(dy>130||fast&&dy>40){box.style.transform='translateY(110%)';sheet.style.transition='background .28s';sheet.style.background='rgba(0,0,0,0)';clearTimeout(cT);cT=setTimeout(()=>{sheet.classList.remove('on','closing');box.style.cssText='';sheet.style.cssText='';render()},280)}
   else{box.style.transform='';sheet.style.background='';setTimeout(()=>{box.style.transition=''},300)}})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))close()});
-const head=(t,extra='')=>`<div class="grab"></div><div class="sh"><h3>${t}</h3><div>${extra}<button class="link" data-close>Fertig</button></div></div>`;
+const head=(t,extra='')=>`<div class="grab"></div><div class="sh"><h3>${t}</h3><div>${extra}</div></div>`;
 const setT=(k,v)=>{const[h,m]=v.split(':').map(Number);const d=fromDk(k);d.setHours(h,m,0,0);return d.getTime()};
 const open=(html,onClick,onChange,onInput)=>{clearTimeout(cT);sheet.classList.remove('closing');box.classList.remove('full');box.style.cssText='';sheet.style.cssText='';box.innerHTML=html;box.onclick=e=>{if(e.target.closest('[data-close]'))return close();onClick&&onClick(e)};box.onchange=onChange||null;box.oninput=onInput||null;sheet.classList.add('on')};
 const projOpts=sel=>`<option value="0">Ohne Projekt</option>`+S.projects.map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
@@ -1425,13 +1426,27 @@ function tour(){const steps=CHANGELOG[0].items.filter(x=>x[3]&&ACT[x[3]]);if(!st
  let i=0,busy=false,timers=[];const bar=$('#tour'),root=document.documentElement,later=(f,ms)=>timers.push(setTimeout(f,ms));
  const clear=()=>{timers.forEach(clearTimeout);timers=[]};
  const shut=()=>{if(sheet.classList.contains('on')){clearTimeout(cT);sheet.classList.remove('on','closing')}};
- const end=()=>{clear();bar.classList.remove('on');root.classList.remove('touring');shut();render();go('start')};
+ const end=()=>{clear();gOff();bar.classList.remove('on');root.classList.remove('touring');shut();render();go('start')};
  const spot=k=>{if(!k)return;const r=[...document.querySelectorAll('#box .row')].find(x=>x.textContent.includes(k));if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}};
- const step=()=>{clear();busy=true;const[ic,t,d,a,k]=steps[i];shut();
+ const gd=$('#tguide'),dot=gd.querySelector('.tdot'),svg=gd.querySelector('svg'),rc=gd.querySelector('rect');
+ const gOff=()=>{gd.classList.remove('on','drawn');document.querySelectorAll('.tpress').forEach(e=>e.classList.remove('tpress'))};
+ const G=a=>a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
+ // Finger fährt hin, Rand wird umkreist, dann automatisch gedrückt
+ const guide=(a,then)=>{const g=G(a);if(!g)return then();if(view!==g[0])go(g[0]);
+  later(()=>{const el=typeof g[1]==='string'?document.querySelector(g[1]):g[1]();if(!el)return then();el.scrollIntoView({block:'center',behavior:'smooth'});
+   later(()=>{const r=el.getBoundingClientRect(),pd=6,w=r.width+pd*2,hh=r.height+pd*2,rad=el.id==='aibtn'?hh/2:18,cx=r.left+r.width/2,cy=r.top+r.height/2;
+    svg.style.cssText=`left:${r.left-pd}px;top:${r.top-pd}px;width:${w}px;height:${hh}px`;Object.entries({x:1,y:1,width:w-2,height:hh-2,rx:rad}).forEach(([k,v])=>rc.setAttribute(k,v));
+    dot.className='tdot';dot.style.transition='none';dot.style.transform=`translate(${innerWidth/2}px,${innerHeight-230}px)`;void dot.offsetWidth;dot.style.transition='';gd.classList.remove('drawn');gd.classList.add('on');
+    later(()=>dot.style.transform=`translate(${cx}px,${cy}px)`,80);
+    later(()=>gd.classList.add('drawn'),780);
+    later(()=>{dot.classList.add('press');dot.style.transform=`translate(${cx}px,${cy}px) scale(.7)`;el.classList.add('tpress')},1450);
+    later(()=>{dot.style.transform=`translate(${cx}px,${cy}px)`;dot.classList.add('rip');el.classList.remove('tpress')},1620);
+    later(()=>{then();gd.classList.remove('on')},1800);later(()=>gd.classList.remove('drawn'),2100)},450)},380)};
+ const step=()=>{clear();gOff();busy=true;const[ic,t,d,a,k]=steps[i];shut();
   bar.innerHTML=`<div class="tprog">${steps.map((_,n)=>`<i class="${n<i?'done':n===i?'now':''}"></i>`).join('')}</div><div class="tbody"><span class="tic"><svg><use href="#${ic}"/></svg></span><div class="grow"><small>Neu in ${CHANGELOG[0].v} · ${i+1}/${steps.length}</small><b>${t}</b><span>${d}</span></div></div><div class="tfoot"><button class="tlink" data-tx>Beenden</button><button class="tbtn" data-tn>${i<steps.length-1?'Weiter <svg width="14" height="14"><use href="#i-right"/></svg>':'Fertig 🎉'}</button></div>`;
   bar.classList.remove('on');void bar.offsetWidth;bar.classList.add('on');
-  if(a.startsWith('set:')||a==='types'){if(view!=='setup')go('setup');later(()=>{ACT[a][1]();later(()=>spot(k),420)},300)}
-  else{const tgt={woche:'woche',monat:'monat',heute:'woche',schule:'planer',todos:'planer',notizen:'planer'}[a];if(a==='schule')ptab='schule';if(a==='todos')ptab='todo';if(a==='notizen')ptab='notiz';if(tgt)go(tgt);else ACT[a][1]()}
+  if(a.startsWith('set:'))guide(a,()=>{ACT[a][1]();later(()=>spot(k),420)});else if(a==='types'){if(view!=='setup')go('setup');later(()=>{ACT[a][1]();later(()=>spot(k),420)},300)}
+  else{const tgt={woche:'woche',monat:'monat',heute:'woche',schule:'planer',todos:'planer',notizen:'planer'}[a];if(a==='schule')ptab='schule';if(a==='todos')ptab='todo';if(a==='notizen')ptab='notiz';if(tgt)go(tgt);else guide(a,ACT[a][1])}
   later(()=>busy=false,650)};
  bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;if(i<steps.length)step();else{end();setTimeout(celebrate,400)}};
  root.classList.add('touring');step()}
@@ -1449,9 +1464,9 @@ function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===ob
   `<h2>Dein Look</h2><p>Such dir eine Farbe aus.</p><div class="acc" style="gap:14px;margin-bottom:22px">${Object.entries(ACC).map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:44px;height:44px"></button>`).join('')}</div><div class="opt">${Object.entries(BG).map(([k,l])=>`<button data-obb="${k}" aria-pressed="${S.look.bg===k}">${l}</button>`).join('')}</div><p style="font-size:14px">Tipp: Öffne die Seite in Safari → Teilen → „Zum Home-Bildschirm“. Dann läuft Stempeluhr wie eine echte App.</p><button class="obb" data-obn>Los geht's</button>`];
  if(obStep==='r'){ob.innerHTML=`<div class="card"><div class="logo"><svg><use href="#i-restore"/></svg></div><h2>Backup einspielen</h2><p>Füg deinen Backup-Code ein oder wähl die Backup-Datei. Danach sind alle Zeiten, To-dos, Notizen und Einstellungen sofort wieder da.</p><textarea class="io" id="obI" placeholder="Backup-Code hier einfügen…"></textarea><label class="obl" style="display:grid;place-items:center;cursor:pointer"><input type="file" accept=".json,.txt,application/json,text/plain" id="obFile" hidden>Backup-Datei auswählen…</label><p id="obMsg" style="min-height:22px;margin:6px 0 4px"></p><button class="obb" data-obgo>Wiederherstellen</button><button class="obl" data-obback>Zurück</button></div>`;return}
  ob.innerHTML=`<div class="card">${V[obStep]}${st}</div>`}
-function intro(then){const el=$('#intro');if(!el||!S.look.anim)return then();
+function intro(then){const el=$('#intro');if(!el||!S.look.anim){el&&el.classList.remove('on');return then()}
  el.classList.remove('out');el.classList.add('on');let done=false;
- const end=()=>{if(done)return;done=true;el.classList.add('out');then();setTimeout(()=>el.classList.remove('on','out'),600)};
+ const end=()=>{if(done)return;done=true;el.classList.add('out');then();setTimeout(()=>el.classList.remove('on','out'),550)};
  el.onclick=end;setTimeout(end,1750)}
 function openOb(){obStep=0;rOb();ob.classList.add('on')}
 const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
@@ -1673,7 +1688,7 @@ $('#aibtn').addEventListener('click',openFaq);
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1);go(TABS.includes(h)?h:'start');if(first)intro(openOb);else if(S.look.intro!==false)intro(()=>{if(S.seen!==VERSION)setTimeout(openNews,450)});else if(S.seen!==VERSION)setTimeout(openNews,700);
+const h=location.hash.slice(1);go(TABS.includes(h)?h:'start');if(first)intro(openOb);else if(S.look.intro!==false)intro(()=>{if(S.seen!==VERSION)setTimeout(openNews,450)});else{$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(openNews,700)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
