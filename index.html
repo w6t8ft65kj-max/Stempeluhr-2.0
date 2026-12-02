@@ -2,7 +2,7 @@
 <html lang="de" data-bg="schwarz" data-acc="schwarz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" id="vp" content="width=device-width,initial-scale=0.9,maximum-scale=0.9,user-scalable=no,viewport-fit=cover">
 <title>Stempeluhr</title>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -390,8 +390,9 @@ html.lock,html.lock body{overflow:hidden}
 .dtrack{fill:none;stroke:rgba(255,255,255,.07);stroke-width:13}
 .dprog{fill:none;stroke:url(#rg);stroke-width:13;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.2,1),stroke .4s}
 .dknob{fill:#fff;transform-box:view-box;transform-origin:110px 110px;transition:transform 1.2s cubic-bezier(.2,.9,.2,1),opacity .3s;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
-.dial.run .dprog{animation:breath 2.6s ease-in-out infinite}
-.dial.run .dknob{animation:knob 1.3s ease-in-out infinite}
+.dial.run .dprog{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--a1) 45%,transparent))}
+.dial.run .dknob{animation:kpulse 1.3s ease-in-out infinite}
+@keyframes kpulse{50%{opacity:.55}}
 @keyframes breath{50%{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--a1) 55%,transparent))}}
 @keyframes knob{50%{filter:drop-shadow(0 0 14px #fff)}}
 .dial.pz .dprog{stroke:#6e6e73}.dial.pz .dknob{fill:#aeaeb2}
@@ -515,8 +516,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 img.av{object-fit:cover;padding:0}
 .av.big{width:96px;height:96px;font-size:38px}
 .hpic{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;margin:0 auto 8px;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
-body{zoom:.9}
-html.bigtxt body{zoom:1}
+
 .cpick{position:relative;width:38px;height:38px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);cursor:pointer;box-shadow:inset 0 0 0 4px rgba(0,0,0,.35)}
 .cpick[aria-pressed=true]{box-shadow:0 0 0 2px #fff,inset 0 0 0 9px var(--c)}
 .cpick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
@@ -565,7 +565,7 @@ html[data-acc=schwarz] .acc button[data-acc=schwarz]{box-shadow:inset 0 0 0 1px 
 .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#000}
 .bg svg{position:absolute;inset:-12%;width:124%;height:124%;animation:drift 34s ease-in-out infinite alternate;will-change:transform}
 @keyframes drift{to{transform:translate(-3%,2.5%) scale(1.06) rotate(-2deg)}}
-.bg::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg::after{content:"";position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .bg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 70% at 50% 40%,transparent 30%,rgba(0,0,0,.7) 100%),linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.5))}
 html:not([data-bg=schwarz]) .bg{display:none}
 html[data-bg=schwarz] body::before{display:none}
@@ -621,8 +621,14 @@ button.row:active,label.row:active,.grp>.row:active{transform:none;background:rg
 :focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3px}
 button:disabled{opacity:.35}
 
+
+/* Stempeln: ruhiges, statisches Leuchten statt teurer Dauer-Animation */
+.go.run,.go.pz,html[data-acc] .go.run,html[data-acc] .go.pz{animation:none!important}
+.go.run{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 34px rgba(255,255,255,.14)!important}
+.go.pz{box-shadow:0 0 0 1px rgba(160,160,170,.3),0 10px 30px rgba(0,0,0,.45)!important}
+
 html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
 @media(max-width:380px){.day b{font-size:19px}.day .d{font-size:16px}.day .r{font-size:18px}.chip b{font-size:17px}.tr{gap:14px}.wh .r{font-size:17px}.row{font-size:16px}}
 </style>
 </head>
@@ -741,7 +747,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.4';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='6.4.1';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -814,7 +820,7 @@ function saldo(){const first=S.entries.reduce((a,e)=>Math.min(a,e.s),now());cons
  let t=S.startSaldoH*H+range(fromDk(dk(first)),y,k=>work(k)-soll(k));const k=dk(now()),d=day(k);if(d.es.length&&!run())t+=d.w-d.so;return t}
 function urlaub(){const y=new Date().getFullYear();const used=Object.entries(S.abs).filter(([k,v])=>v==='urlaub'&&k.startsWith(y+'-')).length;return{used,rest:S.urlaubTage-used}}
 function weekStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-wdi(d)+off*7);return d}
-function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim)}
+function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');if(v)v.content=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim)}
 
 /* ---------- Start ---------- */
 function ringLbl(pc,w,so){const m=S.look.ring;if(m==='rest')return so>w?'noch '+sgnHM(so-w).slice(1):'Soll erreicht';if(m==='end'){const d=day(dk(now()));if(!d.es.length)return Math.round(pc)+' %';const f=run()?now()+(so-w)+pendPause(d):null;return so>w?(f?'bis '+clk(f):Math.round(pc)+' %'):'fertig ✓'}return Math.round(pc)+' %'}
@@ -854,7 +860,7 @@ function rStart(live){
  $('#sideBtn').setAttribute('aria-label',r?(paused?'Pause beenden':'Pause starten'):'Zeit nachtragen');
 }
 function countUp(){const k=dk(now()),{w,so}=day(k),pc=so?w/so*100:w?100:0,t0=performance.now();
- if(!S.look.anim||matchMedia('(prefers-reduced-motion:reduce)').matches)return;counting=true;$('#big').dataset.v='';
+ if(!S.look.anim)return;counting=true;$('#big').dataset.v='';
  const f=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);$('#big').innerHTML=hm(w*e).replace(':','<span class="colon">:</span>');$('#pct').textContent=p<1?Math.round(pc*e)+' %':ringLbl(pc,w,so);setRing(pc*e);
   if(p<1)requestAnimationFrame(f);else{counting=false;rStart()}};requestAnimationFrame(f)}
 
@@ -1172,6 +1178,7 @@ function shareApp(){const url=location.href.split('#')[0];try{if(navigator.share
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'6.4.1',d:'2. Dezember 2026',items:[['i-play','Animationen repariert','Animationen laufen jetzt auf allen iPhones – auch mit „Bewegung reduzieren“. Ausschalten kannst du sie unter Personalisierung.'],['i-clock','Flüssiger','Die Ansicht ruckelt deutlich weniger.']]},
  {v:'6.4',d:'2. Dezember 2026',items:[['i-list','Smarte Hilfe kann jetzt mehr','Sag „einstempeln“, „Pause“ oder „To-do: …“ – sie erledigt es für dich.'],['i-logo','Neues Logo','Glänzender Ring mit Häkchen – gestempelt, erledigt.'],['i-play','Flüssiger & schöner','Schnellere Seitenwechsel, weniger Ruckeln und alle Knöpfe neu gestaltet – mit Glanz und spürbarem Drück-Effekt.'],['i-clock','Pause auf die Minute','Mit + und − minutengenau einstellen oder direkt eintippen.'],['i-paint','Viel mehr Personalisierung','10 Farben + eigene Farbe, farbige Symbole, runde oder Digital-Schrift, Ecken, Ring-Dicke, Profilbild, eigene Begrüßung, Kacheln auf der Startseite wählen, Ring zeigt Prozent, Restzeit oder Feierabend, große Schrift.'],['i-play','Schnelleres Intro','Kurz und knackig – du fliegst direkt in die App.']]},
  {v:'6.3',d:'2. Dezember 2026',items:[['i-play','Intro-Animation','Kurz und knackig: Die Uhr zeichnet sich, „Stempeluhr“ schimmert auf und du fliegst in die App.'],['i-list','Smarte Hilfe','Frag einfach wie im Chat – sie kennt auch deine Zahlen: Feierabend, Gleitzeit, Urlaub, nächster Test.'],['i-sun','Neues „Was ist neu“','Mit allen bisherigen Versionen zum Nachlesen.'],['i-clock','Bessere Von–Bis-Eingabe','Große Zeitfelder, Pause mit + und −, Dauer sofort sichtbar.'],['i-cup','Mindestpause','Zu kurze Pausen werden automatisch aufgerundet, z. B. von 30 auf 45 Min.'],['i-leaf','Abwesenheitstypen mit Zeit','Z. B. Berufsschule zählt immer 8:00.'],['i-cal','Datum auf der Startseite','Oben steht immer das heutige Datum.'],['i-gear','Aufgeräumt & repariert','Verdienst entfernt, Zeitrad schließt nicht mehr, Einrichtung korrigiert.']]},
  {v:'6.2',d:'1. Dezember 2026',items:[['i-scale','Gleitzeit ganz einfach','Plus oder Minus wählen, Stand eintragen, fertig.'],['i-list','Woche ohne Wochenende','Samstag und Sonntag nur, wenn du dort gearbeitet hast.'],['i-gear','Projekte entfernt','Schlanker und übersichtlicher.']]},
@@ -1198,7 +1205,7 @@ function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===ob
   `<h2>Dein Look</h2><p>Such dir eine Farbe aus.</p><div class="acc" style="gap:14px;margin-bottom:22px">${Object.entries(ACC).map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:44px;height:44px"></button>`).join('')}</div><div class="opt">${Object.entries(BG).map(([k,l])=>`<button data-obb="${k}" aria-pressed="${S.look.bg===k}">${l}</button>`).join('')}</div><p style="font-size:14px">Tipp: Öffne die Seite in Safari → Teilen → „Zum Home-Bildschirm“. Dann läuft Stempeluhr wie eine echte App.</p><button class="obb" data-obn>Los geht's</button>`];
  if(obStep==='r'){ob.innerHTML=`<div class="card"><div class="logo"><svg><use href="#i-restore"/></svg></div><h2>Backup einspielen</h2><p>Füg deinen Backup-Code ein oder wähl die Backup-Datei. Danach sind alle Zeiten, To-dos, Notizen und Einstellungen sofort wieder da.</p><textarea class="io" id="obI" placeholder="Backup-Code hier einfügen…"></textarea><label class="obl" style="display:grid;place-items:center;cursor:pointer"><input type="file" accept=".json,.txt,application/json,text/plain" id="obFile" hidden>Backup-Datei auswählen…</label><p id="obMsg" style="min-height:22px;margin:6px 0 4px"></p><button class="obb" data-obgo>Wiederherstellen</button><button class="obl" data-obback>Zurück</button></div>`;return}
  ob.innerHTML=`<div class="card">${V[obStep]}${st}</div>`}
-function intro(then){const el=$('#intro');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return then();
+function intro(then){const el=$('#intro');if(!el||!S.look.anim)return then();
  el.classList.remove('out');el.classList.add('on');let done=false;
  const end=()=>{if(done)return;done=true;el.classList.add('out');then();setTimeout(()=>el.classList.remove('on','out'),600)};
  el.onclick=end;setTimeout(end,1900)}
