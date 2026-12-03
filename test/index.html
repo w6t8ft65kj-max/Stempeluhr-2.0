@@ -788,6 +788,68 @@ html,body{overflow-x:clip}main{position:relative}.view.peek{display:block!import
 .achips{display:flex;flex-wrap:wrap;gap:8px}.achips button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;font-size:15px;font-weight:600;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:transform .15s,background .2s}.achips button:active{transform:scale(.94)}.achips i{font-style:normal;font-size:16px}
 .achips button[aria-pressed=true]{background:#f5f5f7;color:#000;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .ann72{background:linear-gradient(135deg,rgba(94,92,230,.28),rgba(191,90,242,.18))!important;box-shadow:inset 0 0 0 1px rgba(191,90,242,.35)!important}.a72{font-size:24px;flex:none}
+/* ===== Wow: Farblicht, Glas-Glow, Verläufe ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--w1:#3d7bff;--w2:#8b5cf6;--w3:#ff4fa3;--w4:#22d3ee}
+html:not([data-acc=schwarz]){--w1:var(--a1);--w2:color-mix(in srgb,var(--a1) 55%,#8b5cf6);--w3:color-mix(in srgb,var(--a1) 45%,#ff4fa3);--w4:color-mix(in srgb,var(--a1) 60%,#22d3ee)}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none;transition:filter 1.2s ease}
+html.wow .aurora{display:block}
+.aurora i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;opacity:.26;will-change:transform}
+.aurora i:nth-child(1){background:radial-gradient(circle,var(--w1) 0,transparent 62%);left:-42vmax;top:-38vmax;animation:au1 24s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(circle,var(--w2) 0,transparent 62%);right:-48vmax;top:12vh;opacity:.22;animation:au2 28s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:radial-gradient(circle,var(--w3) 0,transparent 62%);left:-25vmax;bottom:-58vmax;opacity:.16;animation:au3 32s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(22vw,12vh) scale(1.12)}}@keyframes au2{to{transform:translate(-18vw,-10vh) scale(.9)}}@keyframes au3{to{transform:translate(16vw,-14vh) scale(1.15)}}
+html.wow[data-view=woche] .aurora{filter:hue-rotate(-35deg)}html.wow[data-view=monat] .aurora{filter:hue-rotate(40deg)}html.wow[data-view=planer] .aurora{filter:hue-rotate(95deg)}html.wow[data-view=setup] .aurora{filter:hue-rotate(-80deg) saturate(.8)}
+html.wow .bg{opacity:.7}
+
+/* Glasrand bekommt farbiges Licht unten rechts */
+html.wow :is(.glass,.grp,.day,.stat,.pill,.tabs,.go,.sheet .box,.ob .card)::before{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.06) 32%,rgba(255,255,255,0) 58%,color-mix(in srgb,var(--w2) 60%,transparent) 88%,color-mix(in srgb,var(--w3) 55%,transparent))}
+html.wow .tiles>*{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.06),0 10px 30px -12px color-mix(in srgb,var(--w2) 55%,transparent)}
+html.wow .tiles b{text-shadow:0 0 22px color-mix(in srgb,var(--w2) 55%,transparent)}
+
+/* Start: farbiger Ring mit Lichthof */
+html.wow .dprog{stroke:url(#wg)}
+html.wow .dial::after{content:"";position:absolute;inset:4%;border-radius:50%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,var(--w1),var(--w2),var(--w3),var(--w4),var(--w1));filter:blur(34px);opacity:.28;animation:wspin 16s linear infinite;transition:opacity .6s}
+html.wow .dial.run::after{opacity:.5}html.wow .dial.pz::after{opacity:.12}
+html.wow .dial.run .dprog,html.wow .dial.over .dprog{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--w2) 70%,transparent))}
+html.wow .dknob{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px var(--w2))}
+@keyframes wspin{to{transform:rotate(1turn)}}
+html.wow .go .main{overflow:hidden}
+html.wow .go .main::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%);transform:translateX(-120%);animation:wsheen 5s 1.5s ease-in-out infinite}
+@keyframes wsheen{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+html.wow .go{box-shadow:0 14px 40px -14px color-mix(in srgb,var(--w2) 70%,transparent)}
+
+/* Tab-Leiste und Segmente leuchten */
+html.wow .ind{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14),0 0 22px -2px color-mix(in srgb,var(--w2) 65%,transparent),0 4px 16px rgba(0,0,0,.35)}
+html.wow .tabs button[aria-current=true] svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--w2) 90%,transparent))}
+html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 18px -2px color-mix(in srgb,var(--w2) 70%,transparent)}
+
+/* Seitentitel mit Verlauf */
+html.wow :is(.view h1,#wTitle){background:linear-gradient(100deg,#fff 30%,color-mix(in srgb,#fff 45%,var(--w2)) 70%,color-mix(in srgb,#fff 40%,var(--w3)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Woche: heute mit umlaufendem Lichtrand, Ringe im Verlauf */
+html.wow .day.is::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:conic-gradient(from var(--ang),transparent 0 55%,var(--w1) 70%,var(--w3) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wang 4s linear infinite}
+@keyframes wang{to{--ang:1turn}}
+html.wow{--dr:url(#wg);--wr:url(#wg)}
+html.wow .day .c .pg,html.wow #wRing .pg{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--w2) 70%,transparent))}
+
+/* Monat */
+html.wow .cell.ok{background:linear-gradient(160deg,color-mix(in srgb,var(--w1) 30%,transparent),color-mix(in srgb,var(--w2) 22%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+html.wow .cell.is{outline:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 0 18px color-mix(in srgb,var(--w2) 70%,transparent)}
+html.wow .mwb i{background:linear-gradient(90deg,var(--w1),var(--w2),var(--w3))!important;box-shadow:0 0 12px color-mix(in srgb,var(--w2) 60%,transparent)}
+html.wow .minib i:not(.z){background:linear-gradient(180deg,var(--w3),var(--w2),var(--w1))}
+
+/* Planer */
+html.wow .done .chk{color:#fff;background:linear-gradient(135deg,var(--w1),var(--w2))!important;border-color:transparent!important}
+
+/* Fenster */
+html.wow .sheet .box{box-shadow:0 -1px 0 rgba(255,255,255,.18),0 -18px 60px -24px color-mix(in srgb,var(--w2) 80%,transparent)}
+html.wow .grab{background:linear-gradient(90deg,var(--w1),var(--w2),var(--w3))!important;opacity:.9}
+html.wow #toast{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 26px -6px color-mix(in srgb,var(--w2) 80%,transparent)}
+html.wow .ib{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 14px -4px color-mix(in srgb,var(--w2) 80%,transparent)!important}
+html.wow .sw input:checked+i{background:linear-gradient(135deg,var(--w1),var(--w2))!important}
+html.wow .sw input:checked+i::after{background:#fff!important}
+html.noanim .aurora i,html.noanim .dial::after,html.noanim .go .main::before,html.noanim .day.is::after{animation:none!important}
 </style>
 </head>
 <body>
@@ -840,6 +902,7 @@ html,body{overflow-x:clip}main{position:relative}.view.peek{display:block!import
 <g class="r1"><path d="M-120 300C60 170 230 470 520 290L520 500C250 690 100 380-120 520Z" fill="url(#g1)"/><path d="M-120 410C70 300 230 600 520 395" fill="none" stroke="url(#ln)" stroke-width="1.2" opacity=".7"/></g>
 <g class="r2"><path d="M-120 650C110 560 270 820 520 650L520 780C270 940 120 720-120 820Z" fill="url(#g2)" opacity=".85"/><path d="M-120 735C110 650 270 900 520 715" fill="none" stroke="url(#ln)" stroke-width=".8" opacity=".5"/></g>
 </svg></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset=".55" style="stop-color:var(--w2)"/><stop offset="1" style="stop-color:var(--w3)"/></linearGradient></defs></svg>
 <div class="top" id="top"></div>
 <main>
 <section class="view" id="v-start">
@@ -1035,7 +1098,7 @@ function saldo(){const first=S.entries.reduce((a,e)=>Math.min(a,e.s),now());cons
  let t=S.startSaldoH*H+range(fromDk(dk(first)),y,k=>work(k)-soll(k));const k=dk(now()),d=day(k);if(d.es.length&&!run())t+=d.w-d.so;return t}
 function urlaub(){const y=new Date().getFullYear(),t=dk(now()),d=Object.keys(S.abs).filter(k=>S.abs[k]==='urlaub'&&k.startsWith(y+'-')).sort(),taken=d.filter(k=>k<=t).length;return{days:d,used:d.length,taken,planned:d.length-taken,rest:S.urlaubTage-d.length}}
 function weekStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-wdi(d)+off*7);return d}
-function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');if(v)v.content=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim)}
+function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');if(v)v.content=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim);if(L.wow==null)L.wow=true;h.classList.toggle('wow',!!L.wow)}
 
 /* ---------- Start ---------- */
 function ringLbl(pc,w,so){const m=S.look.ring;if(m==='rest')return so>w?'noch '+sgnHM(so-w).slice(1):'Soll erreicht';if(m==='end'){const d=day(dk(now()));if(!d.es.length)return Math.round(pc)+' %';const f=run()?now()+(so-w)+pendPause(d):null;return so>w?(f?'bis '+clk(f):Math.round(pc)+' %'):'fertig ✓'}return Math.round(pc)+' %'}
@@ -1154,7 +1217,7 @@ const SET={
   <div class="sec">Stil</div><div class="grp">${row('i-paint','','Symbole',selI('look.icons',[['mono','Schwarz-Weiß'],['color','Farbig (wie iOS)']]))}${row('i-paint','','Schrift',selI('look.font',[['sys','Standard'],['round','Rund'],['mono','Digital-Uhr']]))}${row('i-paint','','Ecken',selI('look.corners',[['round','Rund'],['sharp','Kantiger']]))}${row('i-clock','','Ring-Dicke',selI('look.ringW',[['thin','Dünn'],['n','Normal'],['thick','Dick']]))}${row('i-list','','Beschriftung in der Tab-Leiste',tog('look.labels'))}</div>
   <div class="sec">Startseite</div><div class="grp">${row('i-sun','','Begrüßung',tog('look.greet'))}${S.look.greet?row('i-sun','','Eigener Text',txtI('look.greetTxt','z. B. Let’s go'),'Leer = Guten Morgen, Mahlzeit …'):''}${row('i-clock','','Im Ring anzeigen',selI('look.ring',[['pct','Prozent'],['rest','Restzeit'],['end','Feierabend']]))}${row('i-spark','','Feier bei 100 %',tog('look.party'))}${row('i-logo','','Intro beim Öffnen',tog('look.intro'))}${row('i-gym','','Gym-Modus',tog('gym.on'))}</div>
   <div class="sec">Kacheln auf der Startseite</div><div class="grp">${row('i-list','','Fertig um',tog('look.tiles.end'))}${row('i-list','','Differenz',tog('look.tiles.diff'))}${row('i-list','','Pause',tog('look.tiles.pause'))}${row('i-list','','Woche',tog('look.tiles.week'))}${row('i-list','','Gleitzeit-Konto',tog('look.tiles.konto'))}</div>
-  <div class="sec">Anzeige</div><div class="grp">${row('i-clock','','Zeitformat',selI('look.fmt',[['text','7 Std. 42 Min.'],['hm','7:42 h'],['dec','7,70 h']]))}${row('i-paint','','Textgröße',selI('look.size',[['n','Kompakt'],['l','Groß']]))}${row('i-timer','','Sekunden anzeigen',tog('look.sec'))}${row('i-play','','Animationen',tog('look.anim'))}</div>`],
+  <div class="sec">Anzeige</div><div class="grp">${row('i-clock','','Zeitformat',selI('look.fmt',[['text','7 Std. 42 Min.'],['hm','7:42 h'],['dec','7,70 h']]))}${row('i-paint','','Textgröße',selI('look.size',[['n','Kompakt'],['l','Groß']]))}${row('i-timer','','Sekunden anzeigen',tog('look.sec'))}${row('i-play','','Animationen',tog('look.anim'))}${row('i-spark','','Leucht-Effekte',tog('look.wow'),'Farblicht, Glow und Verläufe')}</div>`],
  abw:['Abwesenheiten',()=>`<div class="grp">${navR('i-list','Alle Abwesenheiten',Object.keys(S.abs).length||'','data-sheet="abs"')}${navR('i-sun','Feiertage importieren','','data-sheet="hol"')}${navR('i-leaf','Abwesenheitstypen','','data-sheet="types"')}</div>`],
  daten:['Backup & Export',()=>`<button class="obb" data-bk style="margin:0 0 6px">Backup jetzt sichern</button><p class="hint" style="text-align:center;margin:0 0 16px">${S.lastBackup?'Letztes Backup: '+new Date(S.lastBackup).toLocaleDateString('de-AT'):'Noch kein Backup gemacht'}</p><div class="grp" style="margin-bottom:12px">${row('i-bell','','Erinnerung',selI('bkEvery',[[7,'Jede Woche'],[14,'Alle 2 Wochen'],[30,'Jeden Monat'],[0,'Aus']]))}</div><div class="grp">${navR('i-box','Backup in iCloud sichern','','data-act="backup"')}${navR('i-box','Backup erstellen','','data-sheet="export"')}${navR('i-restore','Backup einspielen','','data-sheet="import"')}${navR('i-table','Export als Tabelle (CSV)','','data-sheet="csv"')}</div><p class="hint">Mach ab und zu ein Backup. Bei einem neuen Handy fügst du es beim ersten Start ein.</p><div class="grp">${navR('i-trash','Zeiten löschen','','data-sheet="wipe"')}</div>`]};
 // Gleitzeit: man trägt den aktuellen Stand ein, der Startwert wird daraus berechnet
