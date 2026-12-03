@@ -758,6 +758,24 @@ html:not([data-view=start]) .aibtn,html.touring:not([data-view=start]) .aibtn{op
 .aisend{background:conic-gradient(from 210deg,#0a84ff,#5e5ce6,#bf5af2,#ff375f,#ff9f0a,#64d2ff,#0a84ff)!important;color:#fff!important}
 .ask:has(input:placeholder-shown) .aisend{background:rgba(255,255,255,.12)!important;color:var(--sub)!important}
 .msg.typing i{background:linear-gradient(135deg,#0a84ff,#bf5af2)!important}
+.aitool{background:rgba(255,255,255,.08)!important;color:var(--txt,#f5f5f7)!important;flex:none}
+.aimic{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.aimic.rec{background:#ff375f!important;color:#fff!important;transform:scale(1.18);box-shadow:0 0 0 0 rgba(255,55,95,.6);animation:recp 1.2s ease-out infinite}
+@keyframes recp{to{box-shadow:0 0 0 16px rgba(255,55,95,0)}}.recording .aisend{display:none}
+.msg.pic{padding:4px!important;background:none!important;box-shadow:none!important}.msg.pic img{display:block;max-width:180px;max-height:220px;border-radius:16px}
+.aidone,.aipick{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.aipick label{display:flex;gap:10px;align-items:flex-start}.aipick input{width:18px;height:18px;accent-color:#5e5ce6;flex:none;margin-top:1px}
+.aibh{width:100%;min-height:48px;margin:0 0 16px;border:0;border-radius:14px;font:600 16px/1 inherit;color:#fff;background:conic-gradient(from 210deg at 50% 50%,#0a84ff,#5e5ce6,#bf5af2,#ff375f,#ff9f0a,#64d2ff,#0a84ff);box-shadow:0 6px 20px rgba(94,92,230,.35);display:flex;align-items:center;justify-content:center;gap:8px}
+.aibh.busy{opacity:.75}.aispin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;display:inline-block;animation:aispin .8s linear infinite}@keyframes aispin{to{transform:rotate(1turn)}}
+.frload{display:grid;place-items:center;padding:40px}.frhero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px 20px}.frhero b{font-size:19px}.frhero span{color:var(--sub);font-size:15px}.frbig{font-size:44px}
+.frme{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);margin-bottom:14px}.frme small{color:var(--sub)}
+.frme b{font:700 34px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;margin:2px 0 10px}.frme .obb{width:100%;margin:0}
+#frAdd{margin-bottom:6px}#frIn{text-transform:uppercase;letter-spacing:.12em}
+.row.fr{gap:12px}.row.fr b{display:block}.row.fr small{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px}
+.frav{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,#3a6cff,#7b4dff);color:#fff}
+.frdot{width:8px;height:8px;border-radius:50%;background:#636366;flex:none}.frdot.on{background:#30d158;box-shadow:0 0 6px rgba(48,209,88,.8)}.frdot.pa{background:#ff9f0a}
+.frx{border:0;background:none;color:var(--sub);font-size:14px;padding:8px;border-radius:10px}.frx.sure{background:#ff3b30;color:#fff;font-size:13px}
+.frrank{width:28px;text-align:center;font-size:18px}.frmine{background:rgba(255,255,255,.04)}
 
 .uring .p{stroke:url(#ug)}.urow{display:flex;align-items:center;gap:8px}.urow input{flex:1;min-width:0;width:auto!important;max-width:none!important;text-align:center}.urow span{color:var(--sub)}.ulist .row{gap:14px}.ulist .row.past{opacity:.5}.ulist .grow{display:flex;flex-direction:column;min-width:0}.ulist .grow small{font-size:13px;color:var(--sub)}
 .udate{width:42px;height:42px;border-radius:12px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:rgba(10,132,255,.16);color:#64d2ff}.udate b{font-size:17px}.udate small{font-size:10px;margin-top:2px;text-transform:uppercase}
@@ -794,7 +812,7 @@ html,body{overflow-x:clip}main{position:relative}.view.peek{display:block!import
 <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2.4"/><path d="M12 2.5a9.5 9.5 0 1 1-8.2 14.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m8 12.3 2.8 2.8L16.3 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5M17.5 8v6M14.5 11h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.4-2h4.8l1.4 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
 <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.2a2.3 2.3 0 0 1 0 4.6H16M8.5 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.8 6 1.8 6H4.2S6 14.5 6 10zM10 19.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4.5 10.5h9M4.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -975,7 +993,7 @@ async function sync(){if(!AU||AU.pick||syBusy)return;if(!navigator.onLine){syErr
   if(AU){AU.last=Date.now();auSave()}syErr=''}catch(e){syErr=e.message==='login'?'Bitte neu anmelden':navigator.onLine?'Sync fehlgeschlagen':'Offline – wird nachgeholt'}
  finally{syBusy=false;updSync()}
  if(AU&&!syErr&&!AU.pick){const me=(S.devices||{})[DID];if(!me||Date.now()-me.last>30*M){S.devices={...(S.devices||{}),[DID]:{n:devName(),last:Date.now()}};try{localStorage.setItem(KEY,JSON.stringify(S));await cloud.put()}catch(e){}}}}
-function queueSync(){if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
+function queueSync(){frQ();if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
 const ago=t=>{const m=Math.round((Date.now()-t)/M);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
 const syncLbl=()=>syBusy?'Wird synchronisiert …':AU&&!AU.pick&&!syErr?'Test: liest nur aus dem Konto':!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
 function updSync(){const el=$('#syncLbl');if(el)el.textContent=syncLbl();const c=$('#cSt');if(c){c.querySelector('span').textContent=syncLbl();c.className='kst '+(syBusy?'busy':syErr?'err':'ok')}}
@@ -1293,6 +1311,7 @@ function rSetup(){
   ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-act="urlaub"')}
  </div>
  <div class="sec">Extras</div><div class="grp"><div id="lehrRow">${row('i-list','#ff9f0a','Lehrlings-Modus',`<label class="sw"><input type="checkbox" id="lehrTog" ${LM()?'checked':''} aria-label="Lehrlings-Modus"><i></i></label>`,'Berufsschule, Noten und Tests')}</div>
+  ${navR('i-share','Freunde',frGet().on?'':'Neu','id="frBtn"')}
   ${navR('i-paint','Personalisierung',esc(BG[S.look.bg]||''),'data-set="look"')}
  </div>
  <div class="sec">Daten</div><div class="grp">
@@ -1381,7 +1400,7 @@ function aiCtx(){const k=dk(now()),r=run(),ws=weekStart(0),we=new Date(ws);we.se
   `Letzte Noten: ${S.school.grades.slice(-15).map(g=>g.date+' '+sn(g.subj)+' '+g.type+' Note '+fmtG(gOf(g))+(g.pct!=null?' ('+Math.round(g.pct)+' %)':'')).join('; ')||'-'}`,
   `Offene To-dos: ${S.todos.filter(t=>!t.d).slice(0,25).map(t=>t.t+(t.due?' (bis '+t.due+')':'')).join('; ')||'-'}`,
   `Notizen: ${S.notes.slice(0,8).map(n=>(n.title||'Ohne Titel')+': '+n.body.slice(0,200).replace(/\s+/g,' ')).join(' | ')||'-'}`].join('\n')}
-async function askAI(q,hist){const r=await sbF('/functions/v1/ai',{method:'POST',body:JSON.stringify({q,ctx:aiCtx(),history:hist.slice(-6)})});return r.a}
+const askAI=(q,hist,audio)=>aiCall('act',{q,history:hist.slice(-6),audio});
 function openFaq(){
  const say=(cls,html)=>{const c=$('#chat'),m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;c.appendChild(m);c.scrollTop=c.scrollHeight;return m};
  const actBtn=a=>ACT[a]?`<button class="msgact" data-act2="${a}">${ACT[a][0]} →</button>`:'';
@@ -1391,8 +1410,8 @@ function openFaq(){
   setTimeout(()=>{t.classList.remove('typing');const da=dataAnswer(q);
    if(da){const[html,a]=da.split('@');t.innerHTML=html+(a?actBtn(a):'')+follow()}
    else{const r=rank(q);
-    if(AU&&!(r.length&&r[0][0]>=3)){t.classList.add('typing');t.innerHTML='<i></i><i></i><i></i>';
-     askAI(q,hist).then(a=>{hist.push({role:'user',content:q},{role:'assistant',content:a});t.classList.remove('typing');t.innerHTML='<span class="ai">'+esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+follow();$('#chat').scrollTop=1e6})
+    if(AU){t.classList.add('typing');t.innerHTML='<i></i><i></i><i></i>';
+     askAI(q,hist).then(o=>{hist.push({role:'user',content:q},{role:'assistant',content:o.say||''});t.classList.remove('typing');t.innerHTML=actHtml(o)+follow();$('#chat').scrollTop=1e6})
       .catch(err=>{t.classList.remove('typing');t.innerHTML='<small style="opacity:.6">KI: '+esc(err.message)+'</small>'+(r.length&&r[0][0]>=1.8?answer(r[0][1])+follow():`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`)});return}
     if(r.length&&r[0][0]>=1.8)t.innerHTML=answer(r[0][1])+follow()+(r[1]&&r[1][0]>=1.8?`<small>Oder meintest du:</small><button class="chip" data-fq="${r[1][1]}">${FAQ[r[1][1]].q}</button>`:'');
     else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts.${AU?' Vielleicht hilft dir eins davon:':' Mit Konto beantwortet dir die KI auch freie Fragen.'}</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
@@ -1401,12 +1420,120 @@ function openFaq(){
  open(`<div class="grab"></div><div class="aihead"><span class="aiav"><svg width="20" height="20"><use href="#i-spark"/></svg></span><div><h3>Assistent</h3><small>${AU?'<i class="aion"></i>KI · kennt deine Zeiten, Noten und To-dos':'Hilfe · für KI-Antworten anmelden'}</small></div></div>
  <div class="chat" id="chat"><div class="msg bot"><b>Hallo${S.profile.name?' '+esc(S.profile.name):''}.</b><span>Ich beantworte Fragen zu deinen Zeiten und erledige Dinge für dich – zum Beispiel einstempeln, eine Pause starten oder ein To-do anlegen.</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}</div></div>
  <div class="sugg aisugg">${sug.slice(0,5).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>
- <form class="ask" id="ask"><input id="askIn" type="text" placeholder="Nachricht an den Assistenten" autocomplete="off" enterkeyhint="send" aria-label="Nachricht"><button class="sbtn aisend" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button></form>`,
- e=>{const t=e.target;const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
+ <form class="ask" id="ask">${AU?'<button class="sbtn aitool" type="button" id="aiCam" aria-label="Foto"><svg width="20" height="20"><use href="#i-cam"/></svg></button><input type="file" accept="image/*" id="aiPic" hidden>':''}<input id="askIn" type="text" placeholder="Nachricht an den Assistenten" autocomplete="off" enterkeyhint="send" aria-label="Nachricht"><button class="sbtn aisend" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button>${AU?'<button class="sbtn aitool aimic" type="button" id="aiMic" aria-label="Gedrückt halten zum Sprechen"><svg width="20" height="20"><use href="#i-mic"/></svg></button>':''}</form>`,
+ e=>{const t=e.target;const u=t.closest('[data-aiundo]');if(u){S=JSON.parse(AIU[+u.dataset.aiundo]);save();applyLook();render();u.parentNode.innerHTML='<div>↩️ Rückgängig gemacht</div>';return}
+  if(t.closest('[data-pimp]')&&pend){const k=new Set([...t.closest('.aipick').querySelectorAll('input:checked')].map(x=>x.dataset.pk)),n=photoImport(pend,k);pend=null;t.closest('.aipick').innerHTML=`<div>✅ ${n} ${n===1?'Eintrag':'Einträge'} übernommen</div>`;return}
+  if(t.closest('#aiCam'))return $('#aiPic').click();const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
   const a=t.closest('[data-act2]');if(a&&ACT[a.dataset.act2])ACT[a.dataset.act2][1]()});
- box.classList.add('full');box.onsubmit=e=>{if(e.target.id!=='ask')return;e.preventDefault();const i=$('#askIn');ask(i.value);i.value=''}}
+ box.classList.add('full');box.onsubmit=e=>{if(e.target.id!=='ask')return;e.preventDefault();const i=$('#askIn');ask(i.value);i.value=''};
+ let pend=null;const pic=$('#aiPic'),mic=$('#aiMic');if(!pic)return;
+ pic.onchange=async()=>{const f=pic.files[0];pic.value='';if(!f)return;const sg=box.querySelector('.aisugg');if(sg)sg.remove();let data;try{data=await shrink(f)}catch(e){return toast('Das Bild kann ich nicht öffnen')}
+  say('me pic','<img src="data:image/jpeg;base64,'+data+'" alt="Foto">');const t=say('bot typing','<i></i><i></i><i></i>');
+  aiCall('photo',{image:{mime:'image/jpeg',data}}).then(r=>{pend=r;t.classList.remove('typing');t.innerHTML=photoHtml(r);$('#chat').scrollTop=1e6}).catch(e=>{t.classList.remove('typing');t.innerHTML='<small style="opacity:.6">KI: '+esc(e.message)+'</small>'})};
+ let t0=0;const inp=$('#askIn'),ph=inp.placeholder,end=async()=>{if(!t0)return;const d=Date.now()-t0;t0=0;mic.classList.remove('rec');box.classList.remove('recording');inp.placeholder=ph;const w=REC.stop();
+  if(d<450||!w||w.sec<.4)return toast('Mikrofon gedrückt halten und sprechen');const sg=box.querySelector('.aisugg');if(sg)sg.remove();const me=say('me','🎤 …'),t=say('bot typing','<i></i><i></i><i></i>');
+  askAI('',hist,{mime:'audio/wav',data:w.data}).then(o=>{me.textContent=o.transcript||'🎤 Sprachnachricht';hist.push({role:'user',content:o.transcript||''},{role:'assistant',content:o.say||''});t.classList.remove('typing');t.innerHTML=actHtml(o);$('#chat').scrollTop=1e6})
+   .catch(e=>{t.classList.remove('typing');t.innerHTML='<small style="opacity:.6">KI: '+esc(e.message)+'</small>'})};
+ mic.addEventListener('pointerdown',e=>{e.preventDefault();if(t0)return;t0=Date.now();mic.classList.add('rec');box.classList.add('recording');inp.placeholder='Ich höre zu … loslassen zum Senden';if(navigator.vibrate)navigator.vibrate(10);
+  REC.start().catch(()=>{t0=0;REC.stop();mic.classList.remove('rec');box.classList.remove('recording');inp.placeholder=ph;toast('Bitte Mikrofon erlauben')})});
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>mic.addEventListener(n,end));mic.oncontextmenu=e=>e.preventDefault()}
 
-$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
+// KI: Sprache, Foto, Befehle, Berichtsheft
+const aiCall=(mode,body)=>sbF('/functions/v1/ai',{method:'POST',body:JSON.stringify({mode,ctx:aiCtx(),...body})}).then(r=>r&&r.r||{});
+const AIE={urlaub:'🌴',krank:'🤒',feiertag:'🎉',schule:'📚',za:'⏱️',sonder:'✨'},okD=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+async function shrink(file){const img=await createImageBitmap(file),s=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82).split(',')[1]}
+// WAV statt MediaRecorder: iPhone nimmt sonst mp4 auf, das Gemini nicht sicher liest
+const REC={async start(){const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();REC.s={ac,buf:[],t0:Date.now()};
+ const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});if(!REC.s||REC.s.ac!==ac){st.getTracks().forEach(t=>t.stop());ac.close();return}
+ const src=ac.createMediaStreamSource(st),pr=ac.createScriptProcessor(4096,1,1);pr.onaudioprocess=e=>{REC.s&&REC.s.buf.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(pr);pr.connect(ac.destination);Object.assign(REC.s,{st,pr,sr:ac.sampleRate})},
+ stop(){const s=REC.s;REC.s=null;if(!s)return null;try{s.pr&&s.pr.disconnect();s.st&&s.st.getTracks().forEach(t=>t.stop());s.ac.close()}catch(e){}return s.sr?wav16(s.buf,s.sr):null}};
+function wav16(chunks,sr){const n=chunks.reduce((a,c)=>a+c.length,0),all=new Float32Array(n);let o=0;chunks.forEach(c=>{all.set(c,o);o+=c.length});
+ const r=sr/16000,m=Math.min(Math.floor(n/r),16000*90),v=new DataView(new ArrayBuffer(44+m*2)),w=(p,s)=>[...s].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+m*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,m*2,true);
+ for(let i=0;i<m;i++){const x=Math.max(-1,Math.min(1,all[Math.floor(i*r)]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
+ let b='';const u=new Uint8Array(v.buffer);for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return{data:btoa(b),sec:m/16000}}
+function subjFor(n){n=String(n||'').trim();const l=n.toLowerCase();if(!n)return S.school.subjects[0]||null;
+ let s=S.school.subjects.find(x=>x.name.toLowerCase()===l)||S.school.subjects.find(x=>x.name.toLowerCase().includes(l)||l.includes(x.name.toLowerCase()));
+ if(!s){s={id:now()+S.school.subjects.length,name:n.slice(0,40),color:COLORS[3+S.school.subjects.length%(COLORS.length-3)],groups:isIT(n)?[...ITG]:[]};S.school.subjects.push(s)}return s}
+// Führt KI-Aktionen aus und gibt lesbare Zeilen zurück (Rückgängig über snap im Aufrufer)
+function doActs(list){const out=[],t=dk(now());let id=now();
+ (Array.isArray(list)?list:[]).slice(0,20).forEach(a=>{if(!a||typeof a!=='object')return;const r=run(),p=r&&r.p.find(p=>!p.e),txt=String(a.text||'').trim().slice(0,300);
+  switch(a.type){
+   case'stamp_in':if(!r){S.entries.push({id:id++,s:rnd(now(),1),e:null,p:[],proj:null,note:''});out.push('▶️ Eingestempelt um '+clk(rnd(now(),1)))}break;
+   case'stamp_out':if(r){const e=Math.max(r.s,rnd(now(),-1));r.p.forEach(p=>p.e??=e);r.e=e;out.push('⏹️ Ausgestempelt um '+clk(e))}break;
+   case'pause_start':if(r&&!p){r.p.push({s:now(),e:null});out.push('☕ Pause gestartet')}break;
+   case'pause_end':if(p){p.e=now();out.push('▶️ Pause beendet')}break;
+   case'todo':if(txt){S.todos.unshift({id:id++,t:txt,d:false,p:false,due:okD(a.date)?a.date:'',list:''});out.push('📝 To-do: '+esc(txt)+(okD(a.date)?' (bis '+a.date+')':''))}break;
+   case'note':if(txt){S.notes.unshift({id:id++,title:txt.slice(0,40),body:txt,at:now(),pin:false});out.push('🗒️ Notiz gespeichert')}break;
+   case'exam':if(okD(a.date)){const s=subjFor(a.subject);S.school.exams.push({id:id++,subj:s.id,date:a.date,type:ET.includes(a.examType)?a.examType:'Test',title:txt,graded:false});out.push('📚 '+esc(ET.includes(a.examType)?a.examType:'Test')+' '+esc(s.name)+' am '+a.date)}break;
+   case'grade':{const g=Math.round(+a.grade),pc=a.pct!=null&&a.pct!==''?Math.max(0,Math.min(100,+a.pct)):null;if(!(g>=1&&g<=5)&&!(pc>=0))break;const s=subjFor(a.subject);
+    S.school.grades.push({id:id++,subj:s.id,grp:(s.groups||[]).length?0:null,type:ET.includes(a.examType)?a.examType:'Test',date:okD(a.date)?a.date:t,exam:null,pct:pc,pts:null,max:null,g:pc!=null&&!(g>=1)?pctToG(pc):g});out.push('🎓 Note '+(g>=1?g:pctToG(pc))+' in '+esc(s.name))}break;
+   case'gym':{const k=okD(a.date)?a.date:t;S.gym.days[k]={t:txt||'Training',n:String(a.note||'').slice(0,300)};out.push('💪 Training am '+k+': '+esc(txt||'Training'))}break;
+   case'absence':{if(!AIE[a.absType]||!okD(a.date))break;const d=new Date(a.date+'T12:00'),e=okD(a.endDate)?a.endDate:a.date;let n=0;while(dk(d)<=e&&n<31){S.abs[dk(d)]=a.absType;d.setDate(d.getDate()+1);n++}out.push(AIE[a.absType]+' '+esc(TYPES[a.absType]||a.absType)+' eingetragen ('+n+(n>1?' Tage':' Tag')+')')}break}});
+ if(out.length){save();try{render()}catch(e){}}return out}
+const AIU=[],actHtml=o=>{const sn=snap(),done=doActs(o.actions);if(done.length)AIU.push(sn);return'<span class="ai">'+esc(o.say||'Erledigt.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+(done.length?`<div class="aidone">${done.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-aiundo="${AIU.length-1}">Rückgängig</button></div>`:'')};
+// Foto → Vorschau → übernehmen
+function photoHtml(r){const L=[];(r.exams||[]).forEach((x,i)=>okD(x.date)&&L.push(['e',i,`📚 ${esc(x.examType||'Test')} ${esc(x.subject||'')} · ${x.date}${x.text?' – '+esc(x.text):''}`]));
+ (r.grades||[]).forEach((x,i)=>(x.grade||x.pct!=null)&&L.push(['g',i,`🎓 ${esc(x.subject||'')} · Note ${x.grade||pctToG(+x.pct)}${x.pct!=null?' ('+Math.round(x.pct)+' %)':''}`]));
+ (r.todos||[]).forEach((x,i)=>x.text&&L.push(['t',i,`📝 ${esc(x.text)}${okD(x.date)?' · bis '+x.date:''}`]));
+ const ls=(r.lessons||[]).filter(x=>x.subject&&x.day>=1&&x.day<=6);if(ls.length)L.push(['l',0,`🗓️ Stundenplan: ${ls.length} Stunden, ${new Set(ls.map(x=>x.subject.toLowerCase())).size} Fächer`]);
+ return'<span class="ai">'+esc(r.say||'Das hab ich erkannt:')+'</span>'+(L.length?`<div class="aipick">${L.map(([k,i,t])=>`<label><input type="checkbox" checked data-pk="${k}${i}"><span>${t}</span></label>`).join('')}<button class="msgact" data-pimp>Übernehmen →</button></div>`:'<small style="opacity:.6">Nichts zum Übernehmen gefunden.</small>')}
+function photoImport(r,keys){const out=[],has=k=>keys.has(k);let id=now();
+ (r.exams||[]).forEach((x,i)=>{if(has('e'+i)&&okD(x.date)){const s=subjFor(x.subject);S.school.exams.push({id:id++,subj:s.id,date:x.date,type:ET.includes(x.examType)?x.examType:'Test',title:String(x.text||'').slice(0,100),graded:false});out.push(1)}});
+ (r.grades||[]).forEach((x,i)=>{if(has('g'+i))out.push(...doActs([{type:'grade',subject:x.subject,grade:x.grade,pct:x.pct,examType:x.examType,date:x.date}]))});
+ (r.todos||[]).forEach((x,i)=>{if(has('t'+i)&&x.text){S.todos.unshift({id:id++,t:String(x.text).slice(0,300),d:false,p:false,due:okD(x.date)?x.date:'',list:''});out.push(1)}});
+ if(has('l0'))(r.lessons||[]).forEach(x=>{if(!x.subject||!(x.day>=1&&x.day<=6))return;const s=subjFor(x.subject),d=Math.round(x.day)-1,f=/^\d\d:\d\d$/.test(x.from)?x.from:'';if(!S.school.lessons.some(l=>l.subj===s.id&&l.day===d&&l.from===f)){S.school.lessons.push({id:id++,subj:s.id,day:d,from:f,to:/^\d\d:\d\d$/.test(x.to)?x.to:'',room:String(x.room||'').slice(0,20)});out.push(1)}});
+ save();try{render()}catch(e){}return out.length}
+// Berichtsheft-Woche als Kontext für die KI
+function bhCtx(m){const pn=id=>(S.projects.find(p=>p.id===id)||{}).name;return[0,1,2,3,4].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),e=d.getTime()+D,ab=S.abs[k];
+ const es=S.entries.filter(x=>dk(x.s)===k).map(x=>[pn(x.proj),x.note].filter(Boolean).join(': ')).filter(Boolean),ns=S.notes.filter(n=>n.at>=d.getTime()-12*36e5&&n.at<e).map(n=>(n.title||'')+' '+n.body.slice(0,300).replace(/\s+/g,' '));
+ const ls=S.school.lessons.filter(l=>l.day===i).map(l=>(subj(l.subj)||{}).name).filter(Boolean),ex=S.school.exams.filter(x=>x.date===k).map(x=>x.type+' '+((subj(x.subj)||{}).name||'')),gy=S.gym.days[k];
+ return`${k} (${WD[i]}): ${ab?'Abwesenheit '+(TYPES[ab]||ab)+(ab==='schule'&&ls.length?', Fächer '+[...new Set(ls)].join(', '):''):'Arbeit '+F(work(k))+' Std.'}${es.length?'; Einträge: '+es.join(' | '):''}${ns.length?'; Notizen: '+ns.join(' | '):''}${ex.length?'; Tests: '+ex.join(', '):''}${S.bh[k]?'; schon geschrieben: '+S.bh[k]:''}`}).join('\n')+`\nLehrberuf: ${S.profile.beruf||'-'}, Firma: ${S.profile.firma||'-'}`}
+async function bhAI(btn){if(!AU)return toast('Für die KI bitte zuerst anmelden');const m=weekStart(bOff),sn=snap();btn.disabled=true;btn.classList.add('busy');btn.innerHTML='<i class="aispin"></i>KI schreibt …';
+ try{const r=await aiCall('bh',{ctx:bhCtx(m)});let n=0;Object.entries(r.days||{}).forEach(([k,v])=>{const d=(new Date(k+'T12:00')-m)/D;if(okD(k)&&d>=0&&d<5&&!S.bh[k]&&String(v).trim()){S.bh[k]=String(v).trim().slice(0,600);n++}});
+  if(n){save();bhSheet(bOff);toast(n+(n>1?' Tage':' Tag')+' ausgefüllt',sn)}else{toast('Keine leeren Tage mit genug Infos – schreib Notizen oder Projekte dazu');btn.disabled=false;btn.classList.remove('busy');btn.innerHTML='✨ Mit KI ausfüllen'}}
+ catch(e){toast(e.message==='login'?'Bitte neu anmelden':'KI: '+e.message);btn.disabled=false;btn.classList.remove('busy');btn.innerHTML='✨ Mit KI ausfüllen'}}
+// Freunde
+const FRK=KEY+'-fr',frGet=()=>{try{return JSON.parse(localStorage.getItem(FRK))||{}}catch(e){return{}}},frSet=o=>{try{localStorage.setItem(FRK,JSON.stringify({...frGet(),...o}))}catch(e){}};
+const FRC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',frCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(b=>FRC[b%32]).join(''),frName=()=>(S.profile.name||(AU&&AU.name)||'Ich').trim().slice(0,30);
+function frStatus(){const r=run(),p=r&&r.p.find(p=>!p.e);return{st:r?p?'pause':'work':'off',since:r?p?p.s:r.s:Math.max(0,...S.entries.map(e=>e.e||0)),today:work(dk(now())),gym:S.gym.on?gymWeek(0):null,goal:S.gym.goal,wk:dk(weekStart(0))}}
+let frT;function frQ(){if(!AU||!frGet().on)return;clearTimeout(frT);frT=setTimeout(frPush,2500)}
+async function frPush(){const f=frGet();if(!AU||!f.on)return;try{await sbF('/rest/v1/profiles?user_id=eq.'+AU.id,{method:'PATCH',body:JSON.stringify({name:frName(),status:f.share===false?null:frStatus(),updated_at:new Date().toISOString()})})}catch(e){}}
+async function frMe(create){let[p]=await sbF('/rest/v1/profiles?user_id=eq.'+AU.id+'&select=code,name')||[];if(p||!create)return p;
+ for(let i=0;i<4;i++){try{[p]=await sbF('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({user_id:AU.id,name:frName(),code:frCode(),status:frStatus()})});return p}catch(e){if(e.status!==409)throw e}}throw new Error('Bitte nochmal versuchen')}
+async function frList(){const fs=await sbF('/rest/v1/friends?select=b')||[];return fs.length?sbF('/rest/v1/profiles?select=user_id,name,status,updated_at&user_id=in.('+fs.map(f=>f.b).join(',')+')'):[]}
+async function frAdd(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen'),false;
+ try{const r=await sbF('/rest/v1/rpc/add_friend',{method:'POST',body:JSON.stringify({c})});toast((r&&r.name||'Freund')+' hinzugefügt');return true}catch(e){toast(e.message);return false}}
+const frAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
+function frLine(p){const s=p.status,up=Date.parse(p.updated_at)||0,old=Date.now()-up>14*36e5;if(!s)return'<i class="frdot"></i>Status privat';
+ if(!old&&s.st==='work')return`<i class="frdot on"></i>Arbeitet seit ${clk(s.since)} · ${hm(s.today)} Std. heute`;
+ if(!old&&s.st==='pause')return`<i class="frdot pa"></i>Pause seit ${clk(s.since)}`;
+ return`<i class="frdot"></i>${!old&&s.since&&dk(s.since)===dk(now())?'Feierabend seit '+clk(s.since):'Zuletzt aktiv '+frAgo(up)}`}
+async function frSheet(){
+ if(!AU){open(head('Freunde')+`<div class="frhero"><span class="frbig">👋</span><b>Sieh, wann deine Freunde arbeiten</b><span>Für den Freunde-Modus brauchst du ein Konto – deine Freunde auch.</span></div><button class="obb" data-act2="cloud">Mit Google anmelden</button>`,e=>{if(e.target.closest('[data-act2]'))ACT.cloud[1]()});return}
+ open(head('Freunde')+'<div id="frBody"><div class="frload"><i class="aispin"></i></div></div>',async e=>{const t=e.target;
+  if(t.closest('[data-frstart]')){t.closest('button').disabled=true;try{await frMe(true);frSet({on:true,share:true});draw()}catch(err){toast(err.message)}return}
+  if(t.closest('[data-frinv]')){const c=frGet().code,u=location.origin+location.pathname+'?f='+c,tx='Füg mich in der Stempeluhr als Freund hinzu – Code '+c;
+   if(navigator.share)navigator.share({title:'Stempeluhr',text:tx,url:u}).catch(()=>{});else{try{await navigator.clipboard.writeText(tx+'\n'+u);toast('Link kopiert')}catch(err){toast('Code: '+c)}}return}
+  const sh=t.closest('[data-frsh]');if(sh){frSet({share:sh.checked});frPush();return}
+  const x=t.closest('[data-frx]');if(x){if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent='Entfernen?';return}
+   try{await sbF('/rest/v1/rpc/remove_friend',{method:'POST',body:JSON.stringify({other:x.dataset.frx})});toast('Entfernt');draw()}catch(err){toast(err.message)}}});
+ box.onsubmit=async e=>{if(e.target.id!=='frAdd')return;e.preventDefault();const i=$('#frIn');if(await frAdd(i.value)){i.value='';draw()}};
+ const draw=async()=>{const b=$('#frBody');if(!b)return;try{
+  const me=await frMe(false);if(!me){b.innerHTML=`<div class="frhero"><span class="frbig">🤝</span><b>Freunde-Modus</b><span>Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – und wer diese Woche am öftesten im Gym war.</span></div><button class="obb" data-frstart>Freunde-Modus starten</button><p class="hint" style="text-align:center">Freunde sehen deinen Namen, deinen Status, deine Stunden heute und deine Gym-Woche. Sonst nichts.</p>`;return}
+  frSet({on:true,code:me.code});const inv=sessionStorage.getItem('frInv');if(inv){sessionStorage.removeItem('frInv');if(inv!==me.code)await frAdd(inv)}
+  frPush();const L=(await frList()).sort((a,b)=>(b.status?.st==='work')-(a.status?.st==='work')||a.name.localeCompare(b.name)),f=frGet(),wk=dk(weekStart(0));
+  const gym=[{name:'Du',n:S.gym.on?gymWeek(0):null,me:1},...L.map(p=>({name:p.name,n:p.status&&p.status.wk===wk?p.status.gym:null}))].filter(x=>x.n!=null).sort((a,b)=>b.n-a.n);
+  b.innerHTML=`<div class="frme"><small>Dein Freundescode</small><b>${esc(me.code)}</b><button class="obb" data-frinv>Freunde einladen</button></div>
+  <form class="ask" id="frAdd"><input id="frIn" type="text" placeholder="Code eines Freundes" maxlength="7" autocomplete="off" autocapitalize="characters" aria-label="Freundescode"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18"><use href="#i-plus"/></svg></button></form>
+  <div class="slbl">Freunde</div><div class="grp">${L.length?L.map(p=>`<div class="row fr"><span class="frav">${esc((p.name||'?').slice(0,1).toUpperCase())}</span><span class="grow"><b>${esc(p.name)}</b><small>${frLine(p)}</small></span><button class="frx" data-frx="${p.user_id}" aria-label="Entfernen">✕</button></div>`).join(''):'<div class="row"><span class="grow hint" style="margin:0">Noch keine Freunde. Schick deinen Code oder den Einladungslink.</span></div>'}</div>
+  ${gym.length>1?`<div class="slbl">Gym-Challenge diese Woche</div><div class="grp">${gym.map((x,i)=>`<div class="row${x.me?' frmine':''}"><span class="frrank">${['🥇','🥈','🥉'][i]||i+1}</span><span class="grow">${esc(x.name)}</span><span class="rowv">${x.n}×</span></div>`).join('')}</div>`:''}
+  <div class="grp" style="margin-top:22px"><div class="row"><span class="grow">Meinen Status teilen</span><label class="sw"><input type="checkbox" data-frsh ${f.share!==false?'checked':''} aria-label="Status teilen"><i></i></label></div></div><p class="hint">Aktualisiert sich jede Minute, solange diese Seite offen ist.</p>`}
+  catch(err){b.innerHTML='<p class="hint" style="text-align:center">'+esc(err.message==='login'?'Bitte neu anmelden':err.message)+'</p>'}};
+ draw();const iv=setInterval(()=>{if(!$('#frBody'))return clearInterval(iv);if(!document.hidden&&!document.activeElement?.closest?.('#frAdd'))draw()},60e3)}
+(()=>{const m=location.search.match(/[?&]f=([A-Z0-9]{6})\b/i);if(!m)return;history.replaceState(null,'',location.pathname+location.hash);sessionStorage.setItem('frInv',m[1].toUpperCase());setTimeout(frSheet,1200)})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)frQ()});
+$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
@@ -1427,7 +1554,7 @@ sheet.onclick=e=>{if(e.target===sheet)close()};
 // Runterziehen zum Schließen
 {let y0,x0,lk,dy=0,t0,drag=false;
  const canDrag=t=>{if(t.closest('input,textarea,select'))return false;if(t.getBoundingClientRect&&t.closest('.grab,.sh'))return true;for(let n=t;n&&n!==box;n=n.parentElement)if(n.scrollTop>0)return false;return box.scrollTop<=0};
- box.addEventListener('touchstart',e=>{drag=canDrag(e.target)&&!e.target.closest('.aisugg,.fl,.hscroll');y0=e.touches[0].clientY;x0=e.touches[0].clientX;lk=0;dy=0;t0=Date.now()},{passive:true});
+ box.addEventListener('touchstart',e=>{drag=canDrag(e.target)&&!e.target.closest('.aisugg,.fl,.hscroll,.aimic');y0=e.touches[0].clientY;x0=e.touches[0].clientX;lk=0;dy=0;t0=Date.now()},{passive:true});
  box.addEventListener('touchmove',e=>{if(!drag)return;const dx=e.touches[0].clientX-x0;dy=e.touches[0].clientY-y0;if(!lk){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;lk=Math.abs(dx)>Math.abs(dy)?'x':'y'}if(lk==='x'){drag=false;dy=0;return}if(dy<=0){box.style.transform='';return}e.preventDefault();box.style.animation='none';box.style.transition='none';box.style.transform=`translateY(${dy}px)`;sheet.style.background=`rgba(0,0,0,${Math.max(0,.5-dy/900)})`},{passive:false});
  box.addEventListener('touchend',()=>{if(!drag||dy<=0)return;drag=false;const fast=dy/(Date.now()-t0)>.6;box.style.transition='transform .28s cubic-bezier(.2,.9,.3,1)';
   if(dy>130||fast&&dy>40){box.style.transform='translateY(110%)';sheet.style.transition='background .28s';sheet.style.background='rgba(0,0,0,0)';clearTimeout(cT);cT=setTimeout(()=>{sheet.classList.remove('on','closing');box.style.cssText='';sheet.style.cssText='';render()},280)}
@@ -1524,8 +1651,8 @@ function bhSheet(o){bOff=o;const m=weekStart(o),[n]=kw(m),pf=S.profile;
   return`<div class="bhd"><div class="bhh"><b>${d.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'numeric'})}</b><span class="hint" style="margin:0">${ab?esc(TYPES[ab]||ab):x.w?hm(x.w)+' Std.':''}</span></div><textarea class="tx bht" data-bh="${k}" placeholder="Was hast du gemacht?">${esc(S.bh[k]||'')}</textarea></div>`}).join('');
  open(head('Berichtsheft')+`<div class="nav2" style="margin-bottom:14px"><button data-bhw="-1" aria-label="Vorwoche"><svg><use href="#i-left"/></svg></button><button data-bhw="0">KW ${n}</button><button data-bhw="1" aria-label="Nächste Woche"><svg><use href="#i-right"/></svg></button></div>
  <div class="grp" style="margin-bottom:16px"><label class="row"><span class="grow">Lehrberuf</span><input class="tx" data-pf="beruf" value="${esc(pf.beruf||'')}" placeholder="z. B. Informationstechnologie" style="max-width:55%;text-align:right"></label><label class="row"><span class="grow">Lehrjahr</span><input class="tx nm" type="number" min="1" max="4" data-pf="lj" value="${esc(pf.lj||'')}"></label></div>
- ${days}<button class="obb" data-bhpdf>Als PDF sichern</button><p class="hint" style="text-align:center">Im Druckfenster oben auf Teilen tippen → „In Dateien sichern“.</p>`,
- e=>{const w=e.target.closest('[data-bhw]');if(w){const v=+w.dataset.bhw;bhSheet(v?bOff+v:0);return}if(e.target.closest('[data-bhpdf]'))printBH(weekStart(bOff))},null,
+ <button class="aibh" data-bhai>✨ Mit KI ausfüllen</button>${days}<button class="obb" data-bhpdf>Als PDF sichern</button><p class="hint" style="text-align:center">Im Druckfenster oben auf Teilen tippen → „In Dateien sichern“.</p>`,
+ e=>{const w=e.target.closest('[data-bhw]');if(w){const v=+w.dataset.bhw;bhSheet(v?bOff+v:0);return}if(e.target.closest('[data-bhpdf]'))printBH(weekStart(bOff));const ai=e.target.closest('[data-bhai]');if(ai&&!ai.disabled)bhAI(ai)},null,
  e=>{const t=e.target;if(t.dataset.bh){const v=t.value;if(v.trim())S.bh[t.dataset.bh]=v;else delete S.bh[t.dataset.bh];save()}else if(t.dataset.pf){S.profile[t.dataset.pf]=t.value;save()}})}
 function printBH(m){const[n,y]=kw(m),e=new Date(m);e.setDate(m.getDate()+4);const pf=S.profile,f=d=>d.toLocaleDateString('de-AT');let tw=0;
  const rows=[0,1,2,3,4].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),x=day(k),ab=S.abs[k];tw+=x.w;
@@ -1545,8 +1672,8 @@ function rGym(){const g=S.gym,t=dk(now()),m=weekStart(0),d0=new Date(),Y=d0.getF
  <div class="slbl">${d0.toLocaleDateString('de-AT',{month:'long',year:'numeric'})}</div><div class="grp gcal">${cal}</div>
  ${(()=>{const L=Object.keys(g.days).sort().reverse().slice(0,8);return L.length?`<div class="slbl">Letzte Trainings</div><div class="grp glog">${L.map(k=>{const v=g.days[k],d=new Date(k+'T12:00');return`<button class="row" data-gd="${k}"><span class="gdate"><b>${d.getDate()}</b><small>${d.toLocaleDateString('de-AT',{weekday:'short'})}</small></span><span class="grow"><b>${esc(v.t||'Training')}</b><span class="gnote">${esc(v.n||'Keine Notiz')}</span></span><svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></button>`}).join('')}</div>`:''})()}
  <div class="grp" style="margin-top:22px"><div class="row"><span class="grow">Wochen im Ziel</span><span class="rowv">${gymStreak()}</span></div><div class="row"><span class="grow">Trainings ${Y}</span><span class="rowv">${yr}</span></div><label class="row"><span class="grow">Wochenziel</span><select class="sl" data-gg>${[1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===g.goal?'selected':''}>${v}× pro Woche</option>`).join('')}</select></label><label class="row"><span class="grow">Nach Feierabend fragen</span><span class="sw"><input type="checkbox" data-ga ${g.ask?'checked':''}><i></i></span></label></div>
- <p class="hint">Tippe auf einen Tag im Kalender, um ein Training einzutragen oder zu bearbeiten.</p>`}
-$('#pGym').addEventListener('click',e=>{const c=e.target.closest('[data-gd]');if(c)gymEntry(c.dataset.gd)});
+ <button class="obb" data-frgym style="margin-top:18px">🏆 Gym-Challenge mit Freunden</button><p class="hint">Tippe auf einen Tag im Kalender, um ein Training einzutragen oder zu bearbeiten.</p>`}
+$('#pGym').addEventListener('click',e=>{if(e.target.closest('[data-frgym]'))return frSheet();const c=e.target.closest('[data-gd]');if(c)gymEntry(c.dataset.gd)});
 $('#pGym').addEventListener('change',e=>{const t=e.target,g=S.gym;if(t.dataset.gg!=null){g.goal=+t.value;save();rGym()}if(t.hasAttribute('data-ga')){g.ask=t.checked;save()}});
 const GYT=['Push','Pull','Beine','Oberkörper','Ganzkörper','Cardio','Sonstiges'];
 function gymEntry(k,fromAsk){const g=S.gym,v=g.days[k],o=v&&typeof v==='object'?v:{t:'',n:''},d=new Date(k+'T12:00');let typ=o.t;
