@@ -762,6 +762,7 @@ html:not([data-view=start]) .aibtn,html.touring:not([data-view=start]) .aibtn{op
 .uring .p{stroke:url(#ug)}.urow{display:flex;align-items:center;gap:8px}.urow input{flex:1;min-width:0;width:auto!important;max-width:none!important;text-align:center}.urow span{color:var(--sub)}.ulist .row{gap:14px}.ulist .row.past{opacity:.5}.ulist .grow{display:flex;flex-direction:column;min-width:0}.ulist .grow small{font-size:13px;color:var(--sub)}
 .udate{width:42px;height:42px;border-radius:12px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:rgba(10,132,255,.16);color:#64d2ff}.udate b{font-size:17px}.udate small{font-size:10px;margin-top:2px;text-transform:uppercase}
 .ustep{display:flex;align-items:center;gap:4px;border-radius:12px;background:rgba(255,255,255,.07)}.ustep button{width:38px;height:34px;font-size:20px;color:var(--sub)}.ustep b{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+html,body{overflow-x:clip}main{position:relative}.view.peek{display:block!important;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1402,14 +1403,15 @@ $('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp')
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
-function go(v){document.documentElement.dataset.view=v;if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}{const d=TABS.indexOf(v)-TABS.indexOf(view);$('#v-'+v).style.setProperty('--dx',d>0?'34vw':d<0?'-34vw':'0px')}view=v;
+let swiped=false;
+function go(v){document.documentElement.dataset.view=v;const sw=swiped;swiped=false;if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}{const d=TABS.indexOf(v)-TABS.indexOf(view);$('#v-'+v).style.setProperty('--dx',sw?'0px':d>0?'34vw':d<0?'-34vw':'0px')}view=v;
  const ix=TABS.indexOf(v),ind=$('#ind');ind.style.transform=`translateX(${ix*100}%)`;
  document.querySelectorAll('#tabs [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
  $('#top').textContent={start:'Heute',woche:'Woche',monat:'Monat',planer:'Planer',setup:'Einstellungen'}[v];$('#top').classList.remove('on');
  try{history.replaceState(null,'','#'+v)}catch(e){}
  // Erst die Leiste zeichnen lassen, dann den Inhalt bauen – fühlt sich sofort an
  requestAnimationFrame(()=>{const sec=$('#v-'+v);render();document.querySelectorAll('.view').forEach(e=>{e.classList.toggle('on',e===sec);e.classList.remove('a')});window.scrollTo(0,0);
-  void sec.offsetWidth;sec.classList.add('a');clearTimeout(aT);aT=setTimeout(()=>sec.classList.remove('a'),1500);if(v==='start')countUp()})}
+  if(sw){sec.style.animation='none';setTimeout(()=>sec.style.animation='',50)}else{void sec.offsetWidth;sec.classList.add('a')}clearTimeout(aT);aT=setTimeout(()=>sec.classList.remove('a'),1500);if(v==='start')countUp()})}
 
 /* ---------- Sheets ---------- */
 const sheet=$('#sheet'),box=$('#box');
@@ -1855,7 +1857,7 @@ addEventListener('online',sync);
     // Browser-Sitzung loslassen, damit der Code nur in der App weiterlebt
     AU=null;auSave()}})},900)})();setInterval(()=>{if(!document.hidden)sync()},60000);setTimeout(sync,1200);
 $('#repBtn').onclick=()=>openSheet('report');$('#bhBtn').onclick=()=>bhSheet(wOff);$('#mTitle').onclick=()=>{mOff=0;rMonat()};
-swipe($('#days'),()=>{wOff--;rWoche()},()=>{wOff++;rWoche()});swipe($('#calWrap'),()=>{mOff--;rMonat()},()=>{mOff++;rMonat()});
+// Woche/Monat: blättern mit den Pfeilen – Wischen wechselt jetzt die Seite
 $('#aibtn').addEventListener('click',openFaq);
 // Tab-Leiste: gedrückt halten oder ziehen, um durchzuwischen
 {const tb=$('#tabs'),ind=$('#ind');let x0,tm,on=false,ix=-1,skip=false;
@@ -1866,8 +1868,23 @@ $('#aibtn').addEventListener('click',openFaq);
  tb.addEventListener('touchmove',e=>{const x=e.touches[0].clientX;if(!on&&Math.abs(x-x0)>12){clearTimeout(tm);start(x)}if(on){e.preventDefault();show(at(x))}},{passive:false});
  tb.addEventListener('touchend',()=>{clearTimeout(tm);if(!on)return;on=false;skip=true;setTimeout(()=>skip=false,400);tb.classList.remove('scrub');const v=TABS[ix];ind.style.transform=`translateX(${ix*100}%)`;if(v!==view)go(v)});
  tb.addEventListener('click',e=>{if(skip){e.stopPropagation();e.preventDefault()}},true)}
-{let x0,y0,ok;document.addEventListener('touchstart',e=>{const t=e.target;ok=!t.closest('#tabs,#days,#calWrap,.cards,.projs,.fl,.sheet,.tour,input,textarea,select,.hscroll,[data-noswipe]')&&!document.documentElement.classList.contains('touring');x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- document.addEventListener('touchend',e=>{if(!ok||x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.5)return;const i=TABS.indexOf(view)+(dx<0?1:-1);if(i>=0&&i<TABS.length)go(TABS[i])},{passive:true})}
+// Seiten mit dem Finger wechseln: die aktuelle Seite folgt dem Finger, die nächste schaut daneben rein
+{let x0,y0,t0,lk,ok,nv,cur,nb,W,dx=0;const R={start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup};
+ const reset=()=>{aibtn.style.opacity='';[cur,nb].forEach(e=>{if(e){e.style.transition=e.style.transform=e.style.position=e.style.top=e.style.left=e.style.width=e.style.animation=e.style.zIndex='';e.classList.remove('peek')}});cur=nb=nv=null;dx=0};
+ document.addEventListener('touchstart',e=>{const t=e.target;ok=!t.closest('#tabs,.cards,.projs,.fl,.sheet,.tour,input,textarea,select,.hscroll,[data-noswipe]')&&!document.documentElement.classList.contains('touring')&&!sheet.classList.contains('on');x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();lk=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!ok||x0==null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;
+  if(!lk){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lk=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(lk==='x'){cur=$('#v-'+view);W=innerWidth;const i=TABS.indexOf(view)+(mx<0?1:-1);nv=TABS[i]||null;
+    cur.style.animation='none';cur.style.transition='none';
+    if(nv){nb=$('#v-'+nv);try{R[nv]()}catch(x){}nb.classList.add('peek');Object.assign(nb.style,{position:'absolute',top:(cur.offsetTop+scrollY)+'px',left:cur.offsetLeft+'px',width:cur.offsetWidth+'px',animation:'none',transition:'none',zIndex:1})}}}
+  if(lk!=='x')return;e.preventDefault();
+  // Richtung gewechselt? Dann die andere Nachbarseite nehmen
+  const want=TABS[TABS.indexOf(view)+(mx<0?1:-1)]||null;if(want!==nv&&Math.abs(mx)>4){if(nb){nb.classList.remove('peek');nb.removeAttribute('style')}nv=want;nb=null;if(nv){nb=$('#v-'+nv);try{R[nv]()}catch(x){}nb.classList.add('peek');Object.assign(nb.style,{position:'absolute',top:(cur.offsetTop+scrollY)+'px',left:cur.offsetLeft+'px',width:cur.offsetWidth+'px',animation:'none',transition:'none',zIndex:1})}}
+  dx=nv?mx:mx*.25;cur.style.transform=`translate3d(${dx}px,0,0)`;if(nb)nb.style.transform=`translate3d(${dx+(dx<0?W:-W)}px,0,0)`;if(view==='start')aibtn.style.opacity=1-Math.min(1,Math.abs(dx)/120)},{passive:false});
+ document.addEventListener('touchend',()=>{if(!ok||x0==null||lk!=='x'||!cur){x0=null;return}x0=null;const fast=Math.abs(dx)/(Date.now()-t0)>.45,go2=nv&&(Math.abs(dx)>W*.28||fast&&Math.abs(dx)>40),ez='transform .32s cubic-bezier(.25,.9,.3,1)';
+  cur.style.transition=ez;if(nb)nb.style.transition=ez;
+  if(go2){const to=dx<0?-W:W,c=cur,n=nb,v=nv;c.style.transform=`translate3d(${to}px,0,0)`;n.style.transform='translate3d(0,0,0)';
+   setTimeout(()=>{c.classList.remove('on');n.style.position=n.style.top=n.style.left=n.style.width=n.style.transform=n.style.transition='';n.style.zIndex='';swiped=true;go(v);setTimeout(()=>{reset();c.removeAttribute('style')},60)},320)}
+  else{cur.style.transform='translate3d(0,0,0)';if(nb)nb.style.transform=`translate3d(${dx<0?W:-W}px,0,0)`;setTimeout(reset,330)}},{passive:true})}
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
