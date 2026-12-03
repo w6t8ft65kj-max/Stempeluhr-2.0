@@ -43,13 +43,21 @@ Deno.serve(async (req) => {
   parts.push({ text: typeof q === "string" && q.trim() ? q.slice(0, 1000) : mode === "photo" ? "Was steht auf dem Foto?" : mode === "bh" ? "Schreib das Berichtsheft für die Woche." : "" });
   const contents = mode === "photo" || mode === "bh" ? [{ role: "user", parts }] : [...msgs, { role: "user", parts }];
   const gen = mode === "chat" ? { maxOutputTokens: 600 } : { maxOutputTokens: 1500, responseMimeType: "application/json" };
-  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
-    method: "POST",
-    headers: { "x-goog-api-key": Deno.env.get("GEMINI_API_KEY"), "content-type": "application/json" },
-    body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: gen }),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) return json({ error: "Die KI ist gerade nicht erreichbar." + (j?.error?.message ? " (" + j.error.message + ")" : "") }, 502);
+  // Google ist manchmal überlastet (503): kurz warten, dann ein anderes Modell probieren
+  const body = JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: gen });
+  let j = {}, ok = false, busy = false;
+  for (const [i, m] of ["gemini-flash-latest", "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"].entries()) {
+    if (i) await new Promise((res) => setTimeout(res, 700 * i));
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": Deno.env.get("GEMINI_API_KEY"), "content-type": "application/json" }, body });
+    j = await r.json().catch(() => ({}));
+    if (r.ok) { ok = true; break; }
+    busy = r.status === 429 || r.status >= 500;
+    if (!busy) break;
+  }
+  if (!ok) {
+    await sb.from("ai_usage").upsert({ user_id: u.user.id, day, n });
+    return json({ error: busy ? "Die KI ist gerade überlastet. Probier es in einer Minute nochmal." : "Die KI ist gerade nicht erreichbar." }, 502);
+  }
   const txt = (j.candidates?.[0]?.content?.parts || []).map((c) => c.text || "").join("").trim();
   if (mode === "chat") return json({ a: txt || "Dazu fällt mir gerade nichts ein." });
   try { return json({ r: JSON.parse(txt.replace(/^```json\s*|```$/g, "")) }); }
