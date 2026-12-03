@@ -872,6 +872,10 @@ html.upvt::view-transition-new(root){animation:upreveal 1.15s cubic-bezier(.65,0
 @keyframes upreveal{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(120vmax at 50% 50%)}}
 html.wow .aurora{animation:aufade 1.6s ease both}@keyframes aufade{from{opacity:0}}
 html.kb .sheet .box.full{height:calc(100% - 6px);max-height:none;padding-bottom:8px;animation:none}html.kb .sheet .box:not(.full){max-height:calc(100% - 6px)}html.kb .sheet .box .aisugg{display:none}
+
+.aimembtn{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:18px;font-size:17px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.aimembtn b{font-size:13px;color:var(--sub)}
+.aimem{margin-top:10px;padding:10px 12px;border-radius:14px;font-size:14px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(135deg,rgba(94,92,230,.22),rgba(191,90,242,.14));box-shadow:inset 0 0 0 1px rgba(191,90,242,.3)}
+.obl.sure{color:#ff453a}
 </style>
 </head>
 <body>
@@ -1147,7 +1151,7 @@ function rStart(live){
  applyTiles();
  let bn='';if(r&&dk(r.s)!==k)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-bell"/></svg><span class="grow">Seit ${new Date(r.s).toLocaleDateString('de-AT',{weekday:'long'})} ${clk(r.s)} eingestempelt – vergessen auszustempeln?</span><button data-act="fixend">Ende eintragen</button></div>`;
  else if(w>S.maxDay*M)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-warn"/></svg><span class="grow">Über ${F(S.maxDay*M)} heute – Höchstarbeitszeit überschritten.</span></div>`;
- if(!bn&&S.ann!=='72'&&!(S.lastBackup>ANN72))bn=`<div class="banner ann72"><span class="a72">🚀</span><span class="grow"><b>Version 7.2 kommt bald</b><br>Mach vorher ein Backup deiner Daten.</span><button data-act="ann72">Zeig mir wie</button><button data-act="ann72x" aria-label="Ausblenden" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`;
+ if(!bn&&VERSION<'7.2'&&S.ann!=='72'&&!(S.lastBackup>ANN72))bn=`<div class="banner ann72"><span class="a72">🚀</span><span class="grow"><b>Version 7.2 kommt bald</b><br>Mach vorher ein Backup deiner Daten.</span><button data-act="ann72">Zeig mir wie</button><button data-act="ann72x" aria-label="Ausblenden" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`;
  if(!bn&&S.bkEvery){const last=S.lastBackup||S.since,days=Math.floor((now()-last)/D);if((S.entries.length||S.school.grades.length)&&days>=S.bkEvery&&now()>S.bkSnooze)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-box"/></svg><span class="grow">${S.lastBackup?'Letztes Backup vor '+days+' Tagen':'Noch kein Backup'} – jetzt sichern?</span><button data-act="backup">Sichern</button><button data-act="snooze" aria-label="Später erinnern" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`}
  if(!bn&&LM()){const x=nextExam();if(x&&inDays(x.date)<=2){const s=subj(x.subj);bn=`<button class="banner" data-go="planer" data-school style="width:100%;text-align:left"><svg width="22" height="22" style="flex:none"><use href="#i-plan"/></svg><span class="grow"><b>${esc(x.type)} ${relDay(inDays(x.date))}</b> · ${esc(s?s.name:'')}${x.title?' – '+esc(x.title):''}</span></button>`}}
  const ann=true?'':`<div class="banner ann"><button class="grow" data-act="ann" style="display:flex;gap:12px;align-items:center;text-align:left;background:none;padding:0;color:inherit"><span class="annic"><svg width="20" height="20"><use href="#i-spark"/></svg></span><span><b>Das größte Update kommt bald</b><br><span class="hint" style="margin:0">Login, Sync, Mitteilungen und eine KI. Mehr erfahren</span></span></button><button data-act="annx" aria-label="Ausblenden" class="annx">✕</button></div>`;
@@ -1426,7 +1430,7 @@ const FAQ=[
  {q:'Ich habe etwas gelöscht – geht das zurück?',a:'Ja, direkt nach dem Löschen erscheint oben „Rückgängig“. Ein paar Sekunden lang kannst du alles zurückholen.',k:['geloescht','loeschen','rueckgaengig','zurueck','versehentlich','weg'],act:''},
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
-const ACT={aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
+const ACT={mem:['Gedächtnis',()=>memSheet()],aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
  aicam:['Kamera zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiCam')||$('#box [data-act2=cloud]'),false),450)}],
  bhai:['Berichtsheft öffnen',()=>{if(!$('[data-bhai]'))bhSheet(0);setTimeout(()=>pointAt($('[data-bhai]'),false),450)}],
  fr:['Freunde öffnen',()=>{if(!$('#frBody')&&$('#box .sh h3')?.textContent!=='Freunde')frSheet()}],todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
@@ -1487,6 +1491,7 @@ function aiCtx(){const k=dk(now()),r=run(),ws=weekStart(0),we=new Date(ws);we.se
   `Kommende Tests: ${S.school.exams.filter(x=>x.date>=k&&!x.graded).sort((a,b)=>a.date<b.date?-1:1).slice(0,8).map(x=>x.date+' '+sn(x.subj)+' '+x.type+(x.title?' – '+x.title:'')).join('; ')||'-'}`,
   `Letzte Noten: ${S.school.grades.slice(-15).map(g=>g.date+' '+sn(g.subj)+' '+g.type+' Note '+fmtG(gOf(g))+(g.pct!=null?' ('+Math.round(g.pct)+' %)':'')).join('; ')||'-'}`,
   `Offene To-dos: ${S.todos.filter(t=>!t.d).slice(0,25).map(t=>t.t+(t.due?' (bis '+t.due+')':'')).join('; ')||'-'}`,
+  `Gedächtnis (was du dir über den Nutzer gemerkt hast):\n${(S.aimem||[]).map(m=>'- '+m.t).join('\n')||'- noch leer'}`,
   `Notizen: ${S.notes.slice(0,8).map(n=>(n.title||'Ohne Titel')+': '+n.body.slice(0,200).replace(/\s+/g,' ')).join(' | ')||'-'}`].join('\n')}
 const askAI=(q,hist,audio)=>aiCall('act',{q,history:hist.slice(-6),audio});
 function openFaq(){
@@ -1495,7 +1500,7 @@ function openFaq(){
  const answer=i=>{const f=FAQ[i];return`<b>${f.q}</b><span>${f.a}</span>${actBtn(f.act)}`};
  const hist=[],asked=new Set(),follow=()=>{const o=[run()?'Wann hab ich Feierabend?':'Einstempeln',...sug.slice(1)].filter(s=>!asked.has(s)&&!(s==='Einstempeln'&&run())).sort(()=>Math.random()-.5);return o.length?`<div class="sugg" style="margin-top:8px">${o.slice(0,2).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>`:''};
  const ask=q=>{q=q.trim();if(!q)return;asked.add(q);const sg=box.querySelector('.aisugg');if(sg)sg.remove();say('me',esc(q));const t=say('bot typing','<i></i><i></i><i></i>');
-  setTimeout(()=>{t.classList.remove('typing');const da=dataAnswer(q);
+  setTimeout(()=>{t.classList.remove('typing');const da=AU&&/^\s*(merk|vergiss|erinner|du sollst dir)/i.test(q)?null:dataAnswer(q);
    if(da){const[html,a]=da.split('@');t.innerHTML=html+(a?actBtn(a):'')+follow()}
    else{const r=rank(q);
     if(AU){t.classList.add('typing');t.innerHTML='<i></i><i></i><i></i>';
@@ -1505,7 +1510,7 @@ function openFaq(){
     else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts.${AU?' Vielleicht hilft dir eins davon:':' Mit Konto beantwortet dir die KI auch freie Fragen.'}</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
    $('#chat').scrollTop=1e6},500+Math.random()*300)};
  const sug=[run()?'Wann hab ich Feierabend?':'Einstempeln','Wie steht meine Gleitzeit?','Was muss ich noch machen?',...(LM()?['Wann ist mein nächster Test?']:[]),'Wie viel hab ich diese Woche gearbeitet?','Wie viel Urlaub hab ich noch?','Ich hab vergessen zu stempeln'];
- open(`<div class="grab"></div><div class="aihead"><span class="aiav"><svg width="20" height="20"><use href="#i-spark"/></svg></span><div><h3>Assistent</h3><small>${AU?'<i class="aion"></i>KI · kennt deine Zeiten, Noten und To-dos':'Hilfe · für KI-Antworten anmelden'}</small></div></div>
+ open(`<div class="grab"></div><div class="aihead"><span class="aiav"><svg width="20" height="20"><use href="#i-spark"/></svg></span><div class="grow"><h3>Assistent</h3><small>${AU?'<i class="aion"></i>KI · kennt deine Zeiten, Noten und To-dos':'Hilfe · für KI-Antworten anmelden'}</small></div>${AU?`<button class="aimembtn" data-act2="mem" aria-label="Gedächtnis">🧠<b>${(S.aimem||[]).length||''}</b></button>`:''}</div>
  <div class="chat" id="chat"><div class="msg bot"><b>Hallo${S.profile.name?' '+esc(S.profile.name):''}.</b><span>Ich beantworte Fragen zu deinen Zeiten und erledige Dinge für dich – zum Beispiel einstempeln, eine Pause starten oder ein To-do anlegen.</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}</div></div>
  <div class="sugg aisugg">${sug.slice(0,5).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>
  <form class="ask" id="ask">${AU?'<button class="sbtn aitool" type="button" id="aiCam" aria-label="Foto"><svg width="20" height="20"><use href="#i-cam"/></svg></button><input type="file" accept="image/*" id="aiPic" hidden>':''}<input id="askIn" type="text" placeholder="Nachricht an den Assistenten" autocomplete="off" enterkeyhint="send" aria-label="Nachricht"><button class="sbtn aisend" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button>${AU?'<button class="sbtn aitool aimic" type="button" id="aiMic" aria-label="Gedrückt halten zum Sprechen"><svg width="20" height="20"><use href="#i-mic"/></svg></button>':''}</form>`,
@@ -1559,7 +1564,12 @@ function doActs(list){const out=[],t=dk(now());let id=now();
    case'gym':{const k=okD(a.date)?a.date:t;S.gym.days[k]={t:txt||'Training',n:String(a.note||'').slice(0,300)};out.push('💪 Training am '+k+': '+esc(txt||'Training'))}break;
    case'absence':{if(!AIE[a.absType]||!okD(a.date))break;const d=new Date(a.date+'T12:00'),e=okD(a.endDate)?a.endDate:a.date;let n=0;while(dk(d)<=e&&n<31){S.abs[dk(d)]=a.absType;d.setDate(d.getDate()+1);n++}out.push(AIE[a.absType]+' '+esc(TYPES[a.absType]||a.absType)+' eingetragen ('+n+(n>1?' Tage':' Tag')+')')}break}});
  if(out.length){save();try{render()}catch(e){}}return out}
-const AIU=[],actHtml=o=>{const sn=snap(),done=doActs(o.actions);if(done.length)AIU.push(sn);return'<span class="ai">'+esc(o.say||'Erledigt.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+(done.length?`<div class="aidone">${done.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-aiundo="${AIU.length-1}">Rückgängig</button></div>`:'')};
+// Gedächtnis der KI: kurze Fakten, die in jeder Anfrage mitgeschickt werden
+function memApply(o){const M=S.aimem||(S.aimem=[]),out=[],key=t=>t.toLowerCase().replace(/[^a-zäöüß0-9]/g,'');
+ (Array.isArray(o.forget)?o.forget:[]).forEach(f=>{const k=key(String(f));const i=M.findIndex(m=>key(m.t)===k||k&&key(m.t).includes(k));if(i>-1){out.push('🗑️ Vergessen: '+esc(M[i].t));M.splice(i,1)}});
+ (Array.isArray(o.remember)?o.remember:[]).slice(0,5).forEach(r=>{const t=String(r||'').trim().slice(0,200);if(t&&!M.some(m=>key(m.t)===key(t))){M.push({id:now()+M.length,t,at:now()});out.push('🧠 Gemerkt: '+esc(t))}});
+ if(M.length>60)M.splice(0,M.length-60);if(out.length)save();return out}
+const AIU=[],actHtml=o=>{const sn=snap(),done=doActs(o.actions),mem=memApply(o);if(done.length)AIU.push(sn);return'<span class="ai">'+esc(o.say||'Erledigt.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+(mem.length?`<div class="aimem">${mem.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-act2="mem">Gedächtnis ansehen</button></div>`:'')+(done.length?`<div class="aidone">${done.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-aiundo="${AIU.length-1}">Rückgängig</button></div>`:'')};
 // Foto → Vorschau → übernehmen
 function photoHtml(r){const L=[];(r.exams||[]).forEach((x,i)=>okD(x.date)&&L.push(['e',i,`📚 ${esc(x.examType||'Test')} ${esc(x.subject||'')} · ${x.date}${x.text?' – '+esc(x.text):''}`]));
  (r.grades||[]).forEach((x,i)=>(x.grade||x.pct!=null)&&L.push(['g',i,`🎓 ${esc(x.subject||'')} · Note ${x.grade||pctToG(+x.pct)}${x.pct!=null?' ('+Math.round(x.pct)+' %)':''}`]));
@@ -1849,6 +1859,14 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
  root.classList.add('touring');step()}
 // Update-Übergang: erst die alte Optik, dann bricht die neue von der Mitte aus durch
 const newsIn=()=>window.UPG&&!document.documentElement.classList.contains('noanim')?upgradeFx(openNews):(window.UPG=false,applyLook(),openNews());
+function memSheet(){const M=S.aimem||(S.aimem=[]);
+ const draw=()=>`${head('Gedächtnis')}<p class="hint" style="margin:-4px 0 14px">Das merkt sich die KI über dich und nutzt es bei jeder Antwort. Sag einfach „Merk dir, dass …“ oder „Vergiss …“.</p>
+ <form class="ask" id="memAdd"><input id="memIn" type="text" placeholder="Etwas zum Merken hinzufügen" maxlength="200" autocomplete="off"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18"><use href="#i-plus"/></svg></button></form>
+ <div class="grp" style="margin-top:14px">${M.length?[...M].reverse().map(m=>`<div class="row"><span class="grow">${esc(m.t)}<small style="display:block;color:var(--sub);font-size:12px;margin-top:2px">${new Date(m.at).toLocaleDateString('de-AT',{day:'numeric',month:'short'})}</small></span><button class="frx" data-memx="${m.id}" aria-label="Löschen">✕</button></div>`).join(''):'<div class="row"><span class="grow hint" style="margin:0">Noch nichts gemerkt.</span></div>'}</div>
+ ${M.length?'<button class="obl" data-memall style="margin-top:14px;width:100%">Alles vergessen</button>':''}`;
+ open(draw(),e=>{const x=e.target.closest('[data-memx]');if(x){const sn=snap();const i=M.findIndex(m=>m.id===+x.dataset.memx);if(i>-1)M.splice(i,1);save();box.innerHTML=draw();toast('Vergessen',sn);return}
+  const a=e.target.closest('[data-memall]');if(a){if(!a.classList.contains('sure')){a.classList.add('sure');a.textContent='Wirklich alles vergessen?';return}const sn=snap();M.length=0;save();box.innerHTML=draw();toast('Gedächtnis gelöscht',sn)}});
+ box.onsubmit=e=>{if(e.target.id!=='memAdd')return;e.preventDefault();const t=$('#memIn').value.trim().slice(0,200);if(!t)return;M.push({id:now(),t,at:now()});save();box.innerHTML=draw();$('#memIn').focus()}}
 function upgradeFx(then){const h=document.documentElement,fx=document.createElement('div');fx.className='upfx';
  fx.innerHTML=`<div class="upv"><s>${esc(S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
  requestAnimationFrame(()=>requestAnimationFrame(()=>fx.classList.add('up1')));
@@ -1897,6 +1915,7 @@ function clean(d){if(!d||typeof d!=='object'||!Array.isArray(d.entries))throw 0;
  // nur eine laufende Schicht erlaubt
  let open=0;d.entries.sort((a,b)=>a.s-b.s).forEach(e=>{if(e.e==null&&open++)e.e=e.s});
  if(Array.isArray(d.projects))d.projects=d.projects.map(x=>({id:num(x.id),name:String(x.name??'Projekt'),color:/^#[0-9a-f]{3,8}$/i.test(x.color)?x.color:'#8e8e93'}));
+ if(d.aimem!=null)d.aimem=Array.isArray(d.aimem)?d.aimem.filter(m=>m&&typeof m.t==='string'&&m.t.trim()).slice(0,60).map(m=>({id:num(m.id),t:m.t.slice(0,200),at:num(m.at)})):[];
  if(Array.isArray(d.soll))d.soll=d.soll.slice(0,7).map(v=>num(v));
  if(Array.isArray(d.todos))d.todos=d.todos.map(t=>({id:num(t.id),t:String(t.t??''),d:!!t.d,p:!!t.p,due:/^\d{4}-\d\d-\d\d$/.test(t.due)?t.due:'',list:String(t.list??'')}));
  if(Array.isArray(d.notes))d.notes=d.notes.map(n=>({id:num(n.id),title:String(n.title??''),body:String(n.body??''),at:num(n.at),pin:!!n.pin}));
