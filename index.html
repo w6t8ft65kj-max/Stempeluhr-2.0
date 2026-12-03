@@ -842,7 +842,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='7.0';
+const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='7.1';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -1492,6 +1492,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'7.1',d:'3. Dezember 2026',items:[['i-play','Flüssiger','Seiten gleiten beim Wechseln aus der richtigen Richtung, Fenster öffnen und schließen ohne Ruckeln – und es spart Akku.'],['i-logo','Start-Animation repariert','Der Ring zählt beim Öffnen einmal sauber hoch, ohne zurückzuspulen.'],['i-restore','Schutz für deine Daten','Bevor Daten aus dem Konto übernommen werden, macht die App eine Sicherheitskopie. Unter Konto & Sync kannst du den vorherigen Stand wiederherstellen.','cloud']]},
  {v:'7.0',d:'3. Dezember 2026',big:true,items:[['i-restore','Konto & Sync','Melde dich mit Google an. Deine Daten sind dann gesichert und auf all deinen Geräten gleich.','cloud'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist. Einschalten unter Einstellungen.','notify'],['i-spark','Smarte Hilfe mit KI','Wenn du angemeldet bist, beantwortet eine KI deine Fragen und kennt dabei deine Zeiten, Noten und To-dos.','faq'],['i-list','Berichtsheft','Unter Woche schreibst du pro Tag kurz rein, was du gemacht hast. Daraus wird dein Ausbildungsnachweis als PDF.','bh'],['i-list','Lehrlings-Modus','Kein Lehrling? Unter Einstellungen → Extras schaltest du Berufsschule, Noten und Tests einfach aus.','lehr'],['i-gym','Gym-Modus','Im Planer unter Gym: Wochenziel setzen, Trainings eintragen und nach Feierabend fragt dich die App, ob Training ansteht.','gym']]},
  {v:'6.6',d:'2. Dezember 2026',items:[['i-restore','Konto & Sync','Melde dich mit deiner E-Mail an – ohne Passwort, mit Code. Deine Daten sind dann gesichert und auf allen Geräten gleich.','cloud']]},
  {v:'6.5',d:'2. Dezember 2026',items:[['i-scale','Gleitzeit-Rechner','Tipp einen Tag an und die App sagt dir, wann du gehen kannst, um dein Plus abzubauen. Tipp dazu auf deine Gleitzeit-Kachel.','rechner']]},
@@ -1508,10 +1509,10 @@ const CHANGELOG=[
  {v:'5.1',d:'1. Dezember 2026',items:[['i-plan','Berufsschule','Noten, Tests und Schnitt.']]},
  {v:'5.0',d:'1. Dezember 2026',items:[['i-restore','Backup beim Start','Neues Handy? Backup einspielen und weiter geht’s.'],['i-gear','Einstellungen in Kategorien','Übersichtlich wie beim iPhone.']]},
  {v:'4.x',d:'1. Dezember 2026',items:[['i-paint','Schwarz Liquid Glass','Seidiger Hintergrund, Glas-Optik, Onboarding, To-dos, Notizen, Stundenzettel.']]}];
-const NEWS=CHANGELOG[0].items;
+let NEWS=CHANGELOG[0];
 // Führt automatisch nacheinander zu jeder Neuerung
 // Führt nacheinander zu jeder Neuerung. Ein Schritt nach dem anderen, Doppeltipps werden ignoriert.
-function tour(){const steps=CHANGELOG[0].items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.length)return;
+function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.length)return;
  let i=0,busy=false,timers=[];const bar=$('#tour'),root=document.documentElement,later=(f,ms)=>timers.push(setTimeout(f,ms));
  const clear=()=>{timers.forEach(clearTimeout);timers=[]};
  const shut=()=>{if(sheet.classList.contains('on')){clearTimeout(cT);sheet.classList.remove('on','closing')}};
@@ -1532,14 +1533,14 @@ function tour(){const steps=CHANGELOG[0].items.filter(x=>x[3]&&ACT[x[3]]);if(!st
     later(()=>{dot.style.transform=`translate(${cx}px,${cy}px)`;dot.classList.add('rip');el.classList.remove('tpress')},1620);
     later(()=>{then();gd.classList.remove('on')},1800);later(()=>gd.classList.remove('drawn'),2100)},450)},380)};
  const step=()=>{clear();gOff();busy=true;const[ic,t,d,a,k]=steps[i];shut();
-  bar.innerHTML=`<div class="tprog">${steps.map((_,n)=>`<i class="${n<i?'done':n===i?'now':''}"></i>`).join('')}</div><div class="tbody"><span class="tic"><svg><use href="#${ic}"/></svg></span><div class="grow"><small>Neu in ${CHANGELOG[0].v} · ${i+1}/${steps.length}</small><b>${t}</b><span>${d}</span></div></div><div class="tfoot"><button class="tlink" data-tx>Beenden</button><button class="tbtn" data-tn>${i<steps.length-1?'Weiter <svg width="14" height="14"><use href="#i-right"/></svg>':'Fertig 🎉'}</button></div>`;
+  bar.innerHTML=`<div class="tprog">${steps.map((_,n)=>`<i class="${n<i?'done':n===i?'now':''}"></i>`).join('')}</div><div class="tbody"><span class="tic"><svg><use href="#${ic}"/></svg></span><div class="grow"><small>Neu in ${NEWS.v} · ${i+1}/${steps.length}</small><b>${t}</b><span>${d}</span></div></div><div class="tfoot"><button class="tlink" data-tx>Beenden</button><button class="tbtn" data-tn>${i<steps.length-1?'Weiter <svg width="14" height="14"><use href="#i-right"/></svg>':'Fertig 🎉'}</button></div>`;
   bar.classList.remove('on');void bar.offsetWidth;bar.classList.add('on');
   if(a.startsWith('set:'))guide(a,()=>{ACT[a][1]();later(()=>spot(k),420)});else if(a==='types'){if(view!=='setup')go('setup');later(()=>{ACT[a][1]();later(()=>spot(k),420)},300)}
   else{const tgt={woche:'woche',monat:'monat',heute:'woche',schule:'planer',todos:'planer',notizen:'planer'}[a];if(a==='schule')ptab='schule';if(a==='todos')ptab='todo';if(a==='notizen')ptab='notiz';if(tgt)go(tgt);else guide(a,ACT[a][1])}
   later(()=>busy=false,650)};
  bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;if(i<steps.length)step();else{end();setTimeout(celebrate,400)}};
  root.classList.add('touring');step()}
-function openNews(){const c=CHANGELOG[0];
+function openNews(){const c=NEWS=S.seen&&parseFloat(S.seen)<7?CHANGELOG.find(x=>x.v==='7.0'):CHANGELOG[0];
  ob.innerHTML=(c.big?`<div class="card wnc wnbig" style="--c:${Math.min(c.items.length,4)}"><div class="wnhero"><div class="wnglow"></div><div class="wnorb"></div><div class="wnnum">${c.v}</div>${'<i class="wnsp"></i>'.repeat(6)}<div class="wntag">Das größte Update</div></div><h2>Neu in Stempeluhr</h2><div class="wnv">${esc(c.d)}</div>`:`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>`)+`
  <div class="wnl">${c.items.slice(0,4).map(([i,t,d,a],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
  ${c.items.length>4?`<details class="wnmore"><summary>und ${c.items.length-4} weitere Neuerungen</summary><div class="wnl" style="margin-top:14px">${c.items.slice(4).map(([i,t,d])=>`<div class="wni"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></details>`:''}
