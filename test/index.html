@@ -758,6 +758,10 @@ html:not([data-view=start]) .aibtn,html.touring:not([data-view=start]) .aibtn{op
 .aisend{background:conic-gradient(from 210deg,#0a84ff,#5e5ce6,#bf5af2,#ff375f,#ff9f0a,#64d2ff,#0a84ff)!important;color:#fff!important}
 .ask:has(input:placeholder-shown) .aisend{background:rgba(255,255,255,.12)!important;color:var(--sub)!important}
 .msg.typing i{background:linear-gradient(135deg,#0a84ff,#bf5af2)!important}
+
+.uring .p{stroke:url(#ug)}.ulist .row{gap:14px}.ulist .row.past{opacity:.5}.ulist .grow{display:flex;flex-direction:column;min-width:0}.ulist .grow small{font-size:13px;color:var(--sub)}
+.udate{width:42px;height:42px;border-radius:12px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:rgba(10,132,255,.16);color:#64d2ff}.udate b{font-size:17px}.udate small{font-size:10px;margin-top:2px;text-transform:uppercase}
+.ustep{display:flex;align-items:center;gap:4px;border-radius:12px;background:rgba(255,255,255,.07)}.ustep button{width:38px;height:34px;font-size:20px;color:var(--sub)}.ustep b{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1003,7 +1007,7 @@ function earn(k){if(!S.lohn.on||!S.lohn.rate)return 0;const{w,so}=day(k),h=x=>x/
 function range(a,b,fn){const d=new Date(a);let t=0;while(d<=b){t+=fn(dk(d));d.setDate(d.getDate()+1)}return t}
 function saldo(){const first=S.entries.reduce((a,e)=>Math.min(a,e.s),now());const y=new Date();y.setHours(0,0,0,0);y.setDate(y.getDate()-1);
  let t=S.startSaldoH*H+range(fromDk(dk(first)),y,k=>work(k)-soll(k));const k=dk(now()),d=day(k);if(d.es.length&&!run())t+=d.w-d.so;return t}
-function urlaub(){const y=new Date().getFullYear();const used=Object.entries(S.abs).filter(([k,v])=>v==='urlaub'&&k.startsWith(y+'-')).length;return{used,rest:S.urlaubTage-used}}
+function urlaub(){const y=new Date().getFullYear(),t=dk(now()),d=Object.keys(S.abs).filter(k=>S.abs[k]==='urlaub'&&k.startsWith(y+'-')).sort(),taken=d.filter(k=>k<=t).length;return{days:d,used:d.length,taken,planned:d.length-taken,rest:S.urlaubTage-d.length}}
 function weekStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-wdi(d)+off*7);return d}
 function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');if(v)v.content=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim)}
 
@@ -1278,7 +1282,7 @@ function rSetup(){
   ${navR('i-scale','Gleitzeit-Konto',sgnHM(saldo())+' h','data-act="saldo"')}
   ${navR('i-cup','Pausen',S.autoPause.on?'Auto · '+S.autoPause.min+' Min.':'Aus','data-set="pausen"')}
   ${navR('i-cal','Abwesenheiten',(n=>n?n+' eingetragen':'')(Object.values(S.abs).filter(t=>t!=='feiertag').length),'data-set="abw"')}
-  ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-set="urlaub"')}
+  ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-act="urlaub"')}
  </div>
  <div class="sec">Extras</div><div class="grp"><div id="lehrRow">${row('i-list','#ff9f0a','Lehrlings-Modus',`<label class="sw"><input type="checkbox" id="lehrTog" ${LM()?'checked':''} aria-label="Lehrlings-Modus"><i></i></label>`,'Berufsschule, Noten und Tests')}</div>
   ${navR('i-paint','Personalisierung',esc(BG[S.look.bg]||''),'data-set="look"')}
@@ -1412,10 +1416,10 @@ const sheet=$('#sheet'),box=$('#box');
 let cT;const close=()=>{sheet.classList.add('closing');clearTimeout(cT);cT=setTimeout(()=>{sheet.classList.remove('on','closing');render()},240)};
 sheet.onclick=e=>{if(e.target===sheet)close()};
 // Runterziehen zum Schließen
-{let y0,dy=0,t0,drag=false;
+{let y0,x0,lk,dy=0,t0,drag=false;
  const canDrag=t=>{if(t.closest('input,textarea,select'))return false;if(t.getBoundingClientRect&&t.closest('.grab,.sh'))return true;for(let n=t;n&&n!==box;n=n.parentElement)if(n.scrollTop>0)return false;return box.scrollTop<=0};
- box.addEventListener('touchstart',e=>{drag=canDrag(e.target);y0=e.touches[0].clientY;dy=0;t0=Date.now()},{passive:true});
- box.addEventListener('touchmove',e=>{if(!drag)return;dy=e.touches[0].clientY-y0;if(dy<=0){box.style.transform='';return}e.preventDefault();box.style.animation='none';box.style.transition='none';box.style.transform=`translateY(${dy}px)`;sheet.style.background=`rgba(0,0,0,${Math.max(0,.5-dy/900)})`},{passive:false});
+ box.addEventListener('touchstart',e=>{drag=canDrag(e.target)&&!e.target.closest('.aisugg,.fl,.hscroll');y0=e.touches[0].clientY;x0=e.touches[0].clientX;lk=0;dy=0;t0=Date.now()},{passive:true});
+ box.addEventListener('touchmove',e=>{if(!drag)return;const dx=e.touches[0].clientX-x0;dy=e.touches[0].clientY-y0;if(!lk){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;lk=Math.abs(dx)>Math.abs(dy)?'x':'y'}if(lk==='x'){drag=false;dy=0;return}if(dy<=0){box.style.transform='';return}e.preventDefault();box.style.animation='none';box.style.transition='none';box.style.transform=`translateY(${dy}px)`;sheet.style.background=`rgba(0,0,0,${Math.max(0,.5-dy/900)})`},{passive:false});
  box.addEventListener('touchend',()=>{if(!drag||dy<=0)return;drag=false;const fast=dy/(Date.now()-t0)>.6;box.style.transition='transform .28s cubic-bezier(.2,.9,.3,1)';
   if(dy>130||fast&&dy>40){box.style.transform='translateY(110%)';sheet.style.transition='background .28s';sheet.style.background='rgba(0,0,0,0)';clearTimeout(cT);cT=setTimeout(()=>{sheet.classList.remove('on','closing');box.style.cssText='';sheet.style.cssText='';render()},280)}
   else{box.style.transform='';sheet.style.background='';setTimeout(()=>{box.style.transition=''},300)}})}
@@ -1542,6 +1546,24 @@ function gymEntry(k,fromAsk){const g=S.gym,v=g.days[k],o=v&&typeof v==='object'?
   if(e.target.closest('[data-gsave]')){const isNew=!g.days[k];g.days[k]={t:typ,n:$('#gNote').value.trim()};save();close();if(navigator.vibrate)navigator.vibrate(15);setTimeout(()=>{if(isNew&&fromAsk)celebrate();toast(isNew?'Training eingetragen · '+gymWeek(0)+'/'+g.goal+' diese Woche':'Training gespeichert')},350);return}
   if(e.target.closest('[data-gdel]')){delete g.days[k];save();close();toast('Training gelöscht')}})}
 const gymOpen=()=>{close();ptab='gym';view==='planer'?rPlaner():go('planer')};
+// Urlaub: Übersicht, eintragen, Zeiträume
+function urlaubRanges(days){const out=[];for(const k of days){const l=out.at(-1);if(l){let d=fromDk(l.to),ok=true;d.setDate(d.getDate()+1);while(dk(d)<k){const x=dk(d);if(S.soll[wdi(d)]&&S.abs[x]!=='feiertag'){ok=false;break}d.setDate(d.getDate()+1)}if(ok){l.to=k;l.n++;continue}}out.push({from:k,to:k,n:1})}return out}
+function urlaubCount(a,b){let n=0;if(!a||!b||b<a)return 0;for(const d=fromDk(a);dk(d)<=b;d.setDate(d.getDate()+1)){const k=dk(d);if(S.soll[wdi(d)]&&!S.abs[k])n++}return n}
+function urlaubSheet(){const u=urlaub(),tot=S.urlaubTage,pc=tot?Math.max(0,Math.min(1,u.rest/tot)):0,t=dk(now()),Y=new Date().getFullYear();
+ const fd=d=>fromDk(d).toLocaleDateString('de-AT',{day:'numeric',month:'short'}),rg=urlaubRanges(u.days).reverse();
+ open(head('Urlaub')+`<div class="hero" style="padding-bottom:14px"><div class="gring uring"><svg viewBox="0 0 120 120"><defs><linearGradient id="ug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64d2ff"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><circle class="t" cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-pc*100}" style="stroke:url(#ug);opacity:${pc?1:0}"/></svg><div><b>${u.rest}</b><small>${u.rest===1?'Tag übrig':'Tage übrig'}</small></div></div></div>
+ <div class="kgrid"><div><b>${u.taken}</b><span>Genommen</span></div><div><b>${u.planned}</b><span>Geplant</span></div><div><b>${tot}</b><span>Pro Jahr</span></div></div>
+ <div class="slbl">Urlaub eintragen</div><div class="grp"><label class="row"><span class="grow">Von</span><input class="tm" type="date" id="uFrom" value="${t}"></label><label class="row"><span class="grow">Bis</span><input class="tm" type="date" id="uTo" value="${t}"></label></div>
+ <button class="obb" id="uAdd" style="margin-top:12px">${(n=>n?`${n} Urlaubstag${n===1?'':'e'} eintragen`:'Keine Arbeitstage gewählt')(urlaubCount(t,t))}</button>
+ <div class="slbl">Dein Urlaub ${Y}</div>${rg.length?`<div class="grp ulist">${rg.map(r=>`<div class="row${r.to<t?' past':''}"><span class="udate"><b>${fromDk(r.from).getDate()}</b><small>${fromDk(r.from).toLocaleDateString('de-AT',{month:'short'})}</small></span><span class="grow"><b>${r.from===r.to?fd(r.from):fd(r.from)+' – '+fd(r.to)}</b><small>${r.n} ${r.n===1?'Tag':'Tage'}${r.to<t?' · vorbei':r.from<=t?' · läuft gerade':' · in '+inDays(r.from)+' Tagen'}</small></span><button class="kx" data-udel="${r.from}|${r.to}" aria-label="Urlaub löschen">✕</button></div>`).join('')}</div>`:'<p class="hint" style="text-align:center;padding:8px 0">Noch kein Urlaub eingetragen.</p>'}
+ <div class="grp" style="margin-top:18px"><div class="row"><span class="grow">Urlaubstage pro Jahr</span><span class="ustep"><button data-ut="-1" aria-label="Weniger">−</button><b>${tot}</b><button data-ut="1" aria-label="Mehr">+</button></span></div></div>
+ <p class="hint">Gezählt werden nur Arbeitstage – Wochenenden und Feiertage kosten keinen Urlaub.</p>`,
+ e=>{const tg=e.target,st=box.scrollTop,redo=()=>{urlaubSheet();box.scrollTop=st};
+  const ut=tg.closest('[data-ut]');if(ut){S.urlaubTage=Math.max(0,Math.min(60,S.urlaubTage+ +ut.dataset.ut));save();return redo()}
+  if(tg.closest('#uAdd')){const a=$('#uFrom').value,b=$('#uTo').value;let n=0;if(a&&b&&b>=a)for(const d=fromDk(a);dk(d)<=b;d.setDate(d.getDate()+1)){const k=dk(d);if(S.soll[wdi(d)]&&!S.abs[k]){S.abs[k]='urlaub';n++}}
+   if(!n)return toast('Keine freien Arbeitstage im Zeitraum');save();if(navigator.vibrate)navigator.vibrate(15);toast(`${n} Urlaubstag${n===1?'':'e'} eingetragen 🌴`);return redo()}
+  const dl=tg.closest('[data-udel]');if(dl){const[a,b]=dl.dataset.udel.split('|'),before=snap();for(const d=fromDk(a);dk(d)<=b;d.setDate(d.getDate()+1)){const k=dk(d);if(S.abs[k]==='urlaub')delete S.abs[k]}save();toast('Urlaub gelöscht',before);return redo()}},
+ e=>{if(e.target.id==='uFrom'||e.target.id==='uTo'){if(e.target.id==='uFrom'&&$('#uTo').value<e.target.value)$('#uTo').value=e.target.value;const n=urlaubCount($('#uFrom').value,$('#uTo').value);$('#uAdd').textContent=n?`${n} Urlaubstag${n===1?'':'e'} eintragen`:'Keine Arbeitstage gewählt'}})}
 function gymAsk(){if(sheet.classList.contains('on'))return;const t=dk(now());
  open(`<div class="grab"></div><div class="gask"><div class="hbadge gy"><svg><use href="#i-gym"/></svg></div><h3>Feierabend</h3><p class="hint">Steht heute noch Training an?</p><button class="obb" data-gy>Ja, eintragen</button><button class="obl" data-close>Heute nicht</button></div>`,
  e=>{if(e.target.closest('[data-gy]'))gymEntry(t,true)})}
@@ -1791,6 +1813,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  const d=e.target.closest('[data-day]');if(d)openDay(d.dataset.day);
  const s=e.target.closest('[data-sheet]');if(s&&!sheet.contains(s))openSheet(s.dataset.sheet);
  if(e.target.closest('[data-act=stop]'))stamp();
+ if(e.target.closest('[data-act=urlaub]'))urlaubSheet();
  if(e.target.closest('[data-act=fixend]')){const r=run();if(r)openDay(dk(r.s))}
  if(e.target.closest('[data-act=backup]'))doBackup();
  if(e.target.closest('[data-act=saldo]'))saldoSheet();
