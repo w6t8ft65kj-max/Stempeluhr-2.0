@@ -721,6 +721,15 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 /* Intro erst abspielen, wenn die App fertig geladen ist – sonst ruckelt der Anfang */
 .intro:not(.play) *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.view,.a *,.sheet .box,.intro *{animation-duration:.01ms!important;animation-delay:0s!important}body::before,.bg svg{animation:none!important}}
+
+.kprof{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.kprof img,.kav{width:56px;height:56px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.12)}.kav{display:grid;place-items:center;font-size:24px;font-weight:700;background:linear-gradient(145deg,#5e5ce6,#0a84ff)}
+.kprof b{display:block;font-size:19px}.kprof span{font-size:14px;color:var(--sub)}
+.kst{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14px;color:var(--sub)}
+.kst i{width:9px;height:9px;border-radius:50%;background:#30d158;box-shadow:0 0 8px rgba(48,209,88,.7)}.kst.err i{background:#ff9f0a;box-shadow:0 0 8px rgba(255,159,10,.7)}
+.kst.busy i{width:14px;height:14px;background:none;box-shadow:none;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;animation:kspin .8s linear infinite}@keyframes kspin{to{transform:rotate(360deg)}}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kgrid div{padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.06);text-align:center}.kgrid b{display:block;font-size:22px;font-variant-numeric:tabular-nums;animation:fadeq .4s both}.kgrid span{font-size:12px;color:var(--sub)}
+.kme{font-size:11px;font-weight:600;color:#30d158;background:rgba(48,209,88,.15);padding:2px 8px;border-radius:20px;vertical-align:1px}.kx{width:32px;height:32px;border-radius:50%;color:var(--sub);flex:none}
+.view{animation:vin .42s cubic-bezier(.22,1,.36,1)!important}
 </style>
 </head>
 <body>
@@ -732,7 +741,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 <symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m7.8 9 1.6 1.6L12.2 8M7.8 15l1.6 1.6 2.8-2.6M14.5 9.5h2M14.5 15.5h2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.3 3.6a1.8 1.8 0 0 1 3.4 0l.3.9a1.8 1.8 0 0 0 2.4 1l.9-.4a1.8 1.8 0 0 1 2.4 2.4l-.4.9a1.8 1.8 0 0 0 1 2.4l.9.3a1.8 1.8 0 0 1 0 3.4l-.9.3a1.8 1.8 0 0 0-1 2.4l.4.9a1.8 1.8 0 0 1-2.4 2.4l-.9-.4a1.8 1.8 0 0 0-2.4 1l-.3.9a1.8 1.8 0 0 1-3.4 0l-.3-.9a1.8 1.8 0 0 0-2.4-1l-.9.4a1.8 1.8 0 0 1-2.4-2.4l.4-.9a1.8 1.8 0 0 0-1-2.4l-.9-.3a1.8 1.8 0 0 1 0-3.4l.9-.3a1.8 1.8 0 0 0 1-2.4l-.4-.9a1.8 1.8 0 0 1 2.4-2.4l.9.4a1.8 1.8 0 0 0 2.4-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.2 4.1 5.2 4.9 8.6.9 3.9-1.6 9.4-5.2 9.4-3.5 0-6.2-3-5.6-6.8.3-2 1.4-3.2 2.4-4.2.1 1.6.8 2.7 1.9 3.2-.6-3.8.6-7.6 1.6-10.2z" fill="currentColor"/></symbol><symbol id="i-gym" viewBox="0 0 24 24"><rect x="4.5" y="6" width="4" height="12" rx="1.6" fill="currentColor"/><rect x="15.5" y="6" width="4" height="12" rx="1.6" fill="currentColor"/><rect x="1.5" y="9" width="2.6" height="6" rx="1.1" fill="currentColor"/><rect x="19.9" y="9" width="2.6" height="6" rx="1.1" fill="currentColor"/><rect x="8" y="10.8" width="8" height="2.4" rx="1" fill="currentColor"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.5v4l2.6 1.6M10 3h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 19h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.2 4.1 5.2 4.9 8.6.9 3.9-1.6 9.4-5.2 9.4-3.5 0-6.2-3-5.6-6.8.3-2 1.4-3.2 2.4-4.2.1 1.6.8 2.7 1.9 3.2-.6-3.8.6-7.6 1.6-10.2z" fill="currentColor"/></symbol><symbol id="i-gym" viewBox="0 0 24 24"><rect x="4.5" y="6" width="4" height="12" rx="1.6" fill="currentColor"/><rect x="15.5" y="6" width="4" height="12" rx="1.6" fill="currentColor"/><rect x="1.5" y="9" width="2.6" height="6" rx="1.1" fill="currentColor"/><rect x="19.9" y="9" width="2.6" height="6" rx="1.1" fill="currentColor"/><rect x="8" y="10.8" width="8" height="2.4" rx="1" fill="currentColor"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.5v4l2.6 1.6M10 3h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m3 2.5 6 7.5-6 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
@@ -885,7 +894,7 @@ const save=()=>{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stri
 const SB='https://hjqlldlrcehavdcrsxdu.supabase.co',SBK='sb_publishable_Yn2RoG4-AYTV52ZaUYIPzQ_A5_ntvVm',AK='stempel-auth-test',LOCAL=['seen','ann'];
 let AU=null,syT=0,syBusy=false,syErr='';try{AU=JSON.parse(localStorage.getItem(AK))}catch(e){}
 function auSave(){try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}}
-function setSess(j){AU={...(AU||{}),at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3,id:j.user.id,email:j.user.email};auSave()}
+function setSess(j){AU={...(AU||{}),at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3,id:j.user.id,email:j.user.email,name:j.user.user_metadata?.full_name||j.user.user_metadata?.name||'',pic:j.user.user_metadata?.avatar_url||''};auSave()}
 async function sbF(path,opt={},auth=true){const hd={apikey:SBK,'Content-Type':'application/json',...(opt.headers||{})};
  if(auth){await sbTok();if(!AU)throw new Error('login');hd.Authorization='Bearer '+AU.at}
  const r=await fetch(SB+path,{...opt,headers:hd,cache:'no-store'});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
@@ -902,22 +911,32 @@ const cloud={
  get:async()=>(await sbF('/rest/v1/app_state?select=data&user_id=eq.'+AU.id))[0]||null,
  put:()=>Promise.resolve(),// Testversion: nur lesen, damit die echte App nie überschrieben wird
  _put:()=>sbF('/rest/v1/app_state',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.id,data:S,updated_at:new Date().toISOString()})})};
-const PREV=KEY+'-prev',prevGet=()=>{try{return JSON.parse(localStorage.getItem(PREV))}catch(e){return null}};
-function keepPrev(){if(!S.entries.length&&!S.todos.length&&!S.notes.length)return;try{localStorage.setItem(PREV,JSON.stringify({at:Date.now(),s:S}))}catch(e){}}
+const SNK=KEY+'-snaps';
+const snaps=()=>{let a=[];try{a=JSON.parse(localStorage.getItem(SNK))||[]}catch(e){}try{const o=JSON.parse(localStorage.getItem(KEY+'-prev'));if(o&&o.s&&!a.some(x=>x.at===o.at))a.push(o)}catch(e){}return a.filter(x=>x&&x.s).sort((x,y)=>y.at-x.at)};
+// Sicherheitskopie vor allem, was Daten ersetzt – die letzten 5 bleiben auf diesem Gerät
+function keepPrev(force){if(!S.entries.length&&!S.todos.length&&!S.notes.length)return;let a=snaps();if(!force&&a[0]&&+a[0].s.mod===+S.mod)return;a.unshift({at:Date.now(),s:JSON.parse(JSON.stringify(S))});a=a.slice(0,5);
+ while(a.length){try{localStorage.setItem(SNK,JSON.stringify(a));localStorage.removeItem(KEY+'-prev');return true}catch(e){a.pop()}}return false}
+// Zusammenführen: nichts geht verloren – bei gleichen Einträgen gewinnt dieses Gerät
+const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+function mergeData(a,b){if(Array.isArray(a)&&Array.isArray(b)){if(![...a,...b].every(x=>isObj(x)&&'id' in x))return a;const m=new Map(b.map(x=>[x.id,x]));a.forEach(x=>m.set(x.id,isObj(m.get(x.id))?mergeData(x,m.get(x.id)):x));return[...m.values()]}
+ if(isObj(a)&&isObj(b)){const o={...b};for(const k in a)o[k]=k in b?mergeData(a[k],b[k]):a[k];return o}return a===undefined?b:a}
+const DID=(()=>{try{let d=localStorage.getItem('stempel-dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('stempel-dev',d)}return d}catch(e){return 'x'}})();
+const devName=()=>{const u=navigator.userAgent,t=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'Windows-PC':'Gerät',app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;return t+' · '+(app?'App':/CriOS|Chrome/.test(u)?'Chrome':/Firefox|FxiOS/.test(u)?'Firefox':'Safari')};
 function applyRemote(d){keepPrev();const keep={};LOCAL.forEach(k=>keep[k]=S[k]);S=merge(DEF(),clean(d));Object.assign(S,keep);_ix=null;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyLook();if(!sheet.classList.contains('on'))render()}
 // shortcut: der neuere Stand gewinnt ganz (kein Zusammenführen einzelner Einträge) – reicht, solange man nicht auf zwei Geräten gleichzeitig offline arbeitet
-async function sync(){if(!AU||AU.pick||syBusy)return;if(!navigator.onLine){syErr='Offline – wird nachgeholt';return updSync()}syBusy=true;
+async function sync(){if(!AU||AU.pick||syBusy)return;if(!navigator.onLine){syErr='Offline – wird nachgeholt';return updSync()}syBusy=true;updSync();
  try{const r=await cloud.get(),rm=r?+r.data.mod||0:0,lm=+S.mod||0;
   const re=r&&Array.isArray(r.data.entries)?r.data.entries.length:0,le=S.entries.length;
   if(r&&rm>lm&&le>=3&&re<le*.5){AU.pick=true;auSave();if(!sheet.classList.contains('on'))cloudSheet();return}
   if(r&&rm>lm)applyRemote(r.data);else if(!r||lm>rm)await cloud.put();
   if(AU){AU.last=Date.now();auSave()}syErr=''}catch(e){syErr=e.message==='login'?'Bitte neu anmelden':navigator.onLine?'Sync fehlgeschlagen':'Offline – wird nachgeholt'}
- finally{syBusy=false;updSync()}}
+ finally{syBusy=false;updSync()}
+ if(AU&&!syErr&&!AU.pick){const me=(S.devices||{})[DID];if(!me||Date.now()-me.last>30*M){S.devices={...(S.devices||{}),[DID]:{n:devName(),last:Date.now()}};try{localStorage.setItem(KEY,JSON.stringify(S));await cloud.put()}catch(e){}}}}
 function queueSync(){if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
 const ago=t=>{const m=Math.round((Date.now()-t)/M);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
-const syncLbl=()=>AU&&!AU.pick&&!syErr?'Test: liest nur aus dem Konto':!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
-function updSync(){const el=$('#syncLbl');if(el)el.textContent=syncLbl();const c=$('#cSt');if(c)c.textContent=syncLbl()}
+const syncLbl=()=>syBusy?'Wird synchronisiert …':AU&&!AU.pick&&!syErr?'Test: liest nur aus dem Konto':!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
+function updSync(){const el=$('#syncLbl');if(el)el.textContent=syncLbl();const c=$('#cSt');if(c){c.querySelector('span').textContent=syncLbl();c.className='kst '+(syBusy?'busy':syErr?'err':'ok')}}
 
 const toast=(t,undo)=>{const e=$('#toast');e.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button id="undo">Rückgängig</button>':'');e.classList.toggle('u',!!undo);e.classList.add('on');
  if(undo)$('#undo').onclick=()=>{S=JSON.parse(undo);save();applyLook();e.classList.remove('on','u');if(sheet.classList.contains('on'))close();else render();toast('Wiederhergestellt')};
@@ -1118,14 +1137,26 @@ function notifySheet(){const n=S.notify;
   if(t.closest('[data-ntest]')){try{const r=await sbF('/functions/v1/notify',{method:'POST',body:JSON.stringify({test:true})});toast(r&&r.sent?'Gesendet – kommt gleich':'Kein Gerät angemeldet')}catch(err){toast(err.message)}}},null,async e=>{const t=e.target;
   if(t.dataset.nk){n[t.dataset.nk]=t.checked;save()}
   if(t.hasAttribute('data-non')){const m=$('#nMsg');t.disabled=true;try{if(t.checked){if(!AU)throw new Error('Melde dich zuerst unter Konto & Sync an.');await pushOn();m.textContent='An – du bekommst jetzt Mitteilungen.'}else{await pushOff();m.textContent='Aus.'}}catch(err){t.checked=!t.checked;m.textContent=err.message}t.disabled=false}})}).catch(()=>toast('Mitteilungen gehen hier nicht'))}
-const pickBody=(r,less)=>head('Welche Daten behalten?')+`<p class="hint" style="margin:0 0 14px">${less?'Im Konto sind viel weniger Einträge als auf diesem Gerät. Damit nichts verloren geht, wählst du selbst, welche Daten bleiben – die anderen werden ersetzt.':'In deinem Konto und auf diesem Gerät gibt es schon Daten. Welche willst du behalten? Die anderen werden ersetzt.'}</p>
+const pickBody=(r,less)=>head('Welche Daten behalten?')+`<p class="hint" style="margin:0 0 14px">${less?'Im Konto sind viel weniger Einträge als auf diesem Gerät. Damit nichts verloren geht, entscheidest du selbst.':'In deinem Konto und auf diesem Gerät gibt es schon Daten. Was soll passieren?'}</p>
    <div class="grp"><div class="row"><span class="grow">Im Konto</span><span class="hint" style="margin:0">${(r.data.entries||[]).length} ${(r.data.entries||[]).length===1?'Eintrag':'Einträge'}</span></div><div class="row"><span class="grow">Auf diesem Gerät</span><span class="hint" style="margin:0">${S.entries.length} ${S.entries.length===1?'Eintrag':'Einträge'}</span></div></div>
-   <button class="obb" data-pick="cloud" style="margin:14px 0 10px">Daten aus dem Konto</button><button class="obl" data-pick="here">Daten von diesem Gerät</button>`;
+   <button class="obb" data-pick="merge" style="margin:14px 0 4px">Beides zusammenführen</button><p class="hint" style="text-align:center;margin:0 0 12px">Empfohlen – alle Einträge von beiden Seiten bleiben.</p><button class="obl" data-pick="cloud" style="margin-bottom:10px">Nur Daten aus dem Konto</button><button class="obl" data-pick="here">Nur Daten von diesem Gerät</button>`;
+const devRows=()=>{const d=S.devices||{},ks=Object.keys(d).sort((a,b)=>(b===DID)-(a===DID)||d[b].last-d[a].last);if(!ks.includes(DID))ks.unshift(DID);
+ return ks.map(k=>{const v=d[k]||{n:devName(),last:0},me=k===DID,ic=/iPhone|Android/.test(v.n)?'i-phone':/iPad/.test(v.n)?'i-tablet':'i-laptop';return`<div class="row">${ico(ic,me?'#30d158':'#636366')}<span class="grow">${esc(v.n)}${me?' <span class="kme">Dieses Gerät</span>':''}<small style="display:block;color:var(--sub);font-size:13px">${me?'Jetzt aktiv':'Zuletzt '+ago(v.last)}</small></span>${me?'':`<button class="kx" data-devx="${k}" aria-label="Aus der Liste entfernen">✕</button>`}</div>`}).join('')};
+function kontoStats(){cloud.get().then(r=>{const el=$('#cStats');if(!el)return;const d=r?r.data:{},L=x=>Array.isArray(x)?x.length:x&&typeof x==='object'?Object.keys(x).length:0,sc=d.school||{};
+  el.innerHTML=[[L(d.entries),'Einträge'],[L(d.todos),'To-dos'],[L(d.notes),'Notizen'],[L((d.gym||{}).days),'Trainings'],[L(sc.grades),'Noten'],[L(d.bh),'Berichtstage']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  const m=$('#cMeta');if(m)m.textContent=r?`Zuletzt geändert ${new Date(+d.mod||0).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${Math.max(1,Math.round(JSON.stringify(d).length/1024))} KB`:'Im Konto ist noch nichts gespeichert.';
+  if(r&&isObj(d.devices)){S.devices={...d.devices,...(S.devices||{})};const c=$('#cDev');if(c)c.innerHTML=devRows()}}).catch(()=>{const m=$('#cMeta');if(m)m.textContent=navigator.onLine?'Konto konnte nicht geladen werden.':'Du bist offline.'})}
 function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:false,msg:''};
  setTimeout(()=>{if(AU&&AU.pick)cloud.get().then(r=>{if(r&&AU&&AU.pick&&sheet.classList.contains('on'))box.innerHTML=pickBody(r,(r.data.entries||[]).length<S.entries.length*.5)}).catch(()=>{})},0);
- const body=()=>head('Konto & Sync')+(st.step==='in'?`<div class="kbig" style="font-size:44px;margin:10px 0 6px">☁︎</div><p style="text-align:center;margin:0 0 2px"><b>${esc(AU.email)}</b></p><p class="hint" style="text-align:center;margin:0 0 18px" id="cSt">${syncLbl()}</p>
-   <button class="obb" data-csync style="margin:0 0 10px">Jetzt synchronisieren</button><button class="obl" data-cout>Abmelden</button>${(()=>{const pv=prevGet();return pv&&pv.s?`<div class="grp" style="margin-top:18px"><button class="row" data-prev>${ico('i-restore','#0a84ff')}<span class="grow">Vorherigen Stand wiederherstellen<small style="display:block;color:var(--sub);font-size:13px">${(pv.s.entries||[]).length} Einträge · gesichert ${new Date(pv.at).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></span></button></div>`:''})()}
-   <p class="hint">Deine Daten werden automatisch gesichert, sobald du etwas änderst. Auf einem anderen Gerät meldest du dich einfach mit derselben E-Mail an.</p>`
+ const body=()=>head('Konto & Sync')+(st.step==='in'?`<div class="kprof">${AU.pic?`<img src="${esc(AU.pic)}" alt="" referrerpolicy="no-referrer">`:`<span class="kav">${esc((AU.name||AU.email||'?')[0].toUpperCase())}</span>`}<div><b>${esc(AU.name||'Dein Konto')}</b><span>${esc(AU.email)}</span></div></div>
+   <div class="kst ${syBusy?'busy':syErr?'err':'ok'}" id="cSt"><i></i><span>${syncLbl()}</span></div>
+   <button class="obb" data-csync style="margin:0 0 6px">Jetzt synchronisieren</button>
+   <div class="slbl">Im Konto gespeichert</div><div class="kgrid" id="cStats">${'<div><b>…</b><span>&nbsp;</span></div>'.repeat(6)}</div><p class="hint" id="cMeta" style="margin-top:8px"></p>
+   <div class="slbl">Deine Geräte</div><div class="grp" id="cDev">${devRows()}</div>
+   <div class="slbl">Sicherungen auf diesem Gerät</div><div class="grp">${snaps().map((x,n)=>`<button class="row" data-snap="${n}">${ico('i-restore','#0a84ff')}<span class="grow">${new Date(x.at).toLocaleString('de-AT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}<small style="display:block;color:var(--sub);font-size:13px">${(x.s.entries||[]).length} Einträge · ${(x.s.todos||[]).length} To-dos</small></span><span class="rowv" style="color:#0a84ff">Laden</span></button>`).join('')}<button class="row" data-snapnew>${ico('i-plus','#30d158')}<span class="grow">Jetzt Sicherung erstellen</span></button></div>
+   <p class="hint">Vor jedem Ersetzen macht die App automatisch eine Sicherung. Die letzten 5 bleiben auf diesem Gerät.</p>
+   <div class="grp" style="margin-top:18px"><button class="row" data-cout><span class="grow" style="color:#ff453a;text-align:center">Abmelden</span></button></div>
+   <p class="hint" style="text-align:center">Deine Daten bleiben nach dem Abmelden auf diesem Gerät.</p>`
   :st.step==='mail'?`<p class="hint" style="margin:0 0 14px">Melde dich mit deinem Google-Konto an. Dann sind deine Daten sicher gespeichert und auf all deinen Geräten gleich.</p>
    <button class="obb gbtn" data-google style="margin:0 0 12px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Mit Google anmelden</button>
    <p class="hint" style="margin:0 0 10px">Am iPhone öffnet sich die Anmeldung manchmal in Safari. Dann tippst du dort auf „Code kopieren“ und hier auf:</p>
@@ -1133,7 +1164,7 @@ function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:fal
   :`<p class="hint" style="margin:0 0 14px">Füg hier den Code ein, den du in Safari mit „Code kopieren“ kopiert hast.</p>
    <form id="cF2"><div class="grp"><input class="tx num" id="cCode" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="Code" style="width:100%;max-width:none;text-align:center;font-size:28px;letter-spacing:.3em;padding:14px" aria-label="Code aus der E-Mail"></div>
    <p class="hint" id="fMsg">${esc(st.msg)}</p><button class="obb" type="submit" ${st.busy?'disabled':''}>${st.busy?'Wird geprüft …':'Anmelden'}</button></form><button class="obl" data-cback style="margin-top:10px">Zurück</button>`);
- const draw=()=>{box.innerHTML=body();const f=$('#cMail')||$('#cCode');if(f&&!st.busy)setTimeout(()=>f.focus(),300)};
+ const draw=()=>{box.innerHTML=body();if(st.step==='in'&&AU&&!AU.pick)kontoStats();const f=$('#cMail')||$('#cCode');if(f&&!st.busy)setTimeout(()=>f.focus(),300)};
  const after=async()=>{// erster Abgleich nach dem Login: nie stillschweigend Daten überschreiben
   const r=await cloud.get(),mine=S.entries.length||S.school.grades.length||S.todos.length>3;
   if(r&&mine&&!(+S.mod&&+S.mod===+r.data.mod)){AU.pick=true;auSave();updSync();box.innerHTML=pickBody(r,0);return}
@@ -1143,11 +1174,13 @@ function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:fal
   if(t.closest('[data-google]')){location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
   if(t.closest('[data-chave]')){st.step='code';st.msg='';return draw()}
   if(t.closest('[data-cback]')){st.step='mail';st.msg='';return draw()}
-  if(t.closest('[data-csync]')){await sync();toast(syErr||'Synchronisiert');return}
-  if(t.closest('[data-prev]')){const pv=prevGet();if(!pv||!pv.s)return;const before=snap();keepPrev();S=merge(DEF(),pv.s);S.mod=Date.now();_ix=null;save();applyLook();close();render();toast('Vorheriger Stand wiederhergestellt',before);return}
+  if(t.closest('[data-csync]')){await sync();toast(syErr||'Synchronisiert');kontoStats();return}
+  if(t.closest('[data-snapnew]')){toast(keepPrev(true)?'Sicherung erstellt':'Nicht genug Speicher');return draw()}
+  {const sn=t.closest('[data-snap]');if(sn){const x=snaps()[+sn.dataset.snap];if(!x)return;const before=snap();keepPrev(true);S=merge(DEF(),clean(JSON.parse(JSON.stringify(x.s))));S.mod=Date.now();_ix=null;save();applyLook();close();render();toast('Sicherung geladen',before);return}}
+  {const dx=t.closest('[data-devx]');if(dx){delete S.devices[dx.dataset.devx];save();$('#cDev').innerHTML=devRows();return}}
   if(t.closest('[data-cout]')){await cloud.out();close();render();toast('Abgemeldet – deine Daten bleiben auf diesem Gerät');return}
-  const pk=t.closest('[data-pick]');if(pk){try{if(pk.dataset.pick==='cloud'){const r=await cloud.get();if(r)applyRemote(r.data)}else{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}await cloud.put()}delete AU.pick;AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')}catch(err){toast(err.message)}}});
- if(AU&&AU.pick)after().catch(err=>toast(err.message));
+  const pk=t.closest('[data-pick]');if(pk){try{keepPrev(true);if(pk.dataset.pick==='merge'){const r=await cloud.get();if(r){S=merge(DEF(),clean(mergeData(JSON.parse(JSON.stringify(S)),r.data)));_ix=null}S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}await cloud.put();applyLook();render()}else if(pk.dataset.pick==='cloud'){const r=await cloud.get();if(r)applyRemote(r.data)}else{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}await cloud.put()}delete AU.pick;AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')}catch(err){toast(err.message)}}});
+ if(AU&&AU.pick)after().catch(err=>toast(err.message));else if(AU){if(!('name' in AU))sbF('/auth/v1/user').then(u=>{const m=u.user_metadata||{};AU.name=m.full_name||m.name||'';AU.pic=m.avatar_url||'';auSave();if(st.step==='in'&&$('#cSt'))draw()}).catch(()=>{})}
  box.onsubmit=async e=>{e.preventDefault();if(st.busy)return;
   if(e.target.id==='cF1'){const m=$('#cMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('#fMsg').textContent='Bitte eine gültige E-Mail eingeben.';return}
    st.email=m;st.busy=true;st.msg='';draw();try{await cloud.send(m);st.step='code'}catch(err){st.msg=/rate|seconds/i.test(err.message)?'Bitte kurz warten und nochmal probieren.':navigator.onLine?'Senden hat nicht geklappt: '+err.message:'Du bist offline.'}st.busy=false;draw()}
@@ -1333,7 +1366,7 @@ $('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp')
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
-function go(v){if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}{const d=TABS.indexOf(v)-TABS.indexOf(view);$('#v-'+v).style.setProperty('--dx',d>0?'22px':d<0?'-22px':'0px')}view=v;
+function go(v){if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}{const d=TABS.indexOf(v)-TABS.indexOf(view);$('#v-'+v).style.setProperty('--dx',d>0?'34vw':d<0?'-34vw':'0px')}view=v;
  const ix=TABS.indexOf(v),ind=$('#ind');ind.style.transform=`translateX(${ix*100}%)`;
  document.querySelectorAll('#tabs [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
  $('#top').textContent={start:'Heute',woche:'Woche',monat:'Monat',planer:'Planer',setup:'Einstellungen'}[v];$('#top').classList.remove('on');
@@ -1590,6 +1623,7 @@ function clean(d){if(!d||typeof d!=='object'||!Array.isArray(d.entries))throw 0;
  if(d.absTypeMin&&typeof d.absTypeMin==='object'){const a={};for(const k in d.absTypeMin)if(k in TYPES&&Number.isFinite(+d.absTypeMin[k]))a[k]=Math.min(1440,Math.max(0,+d.absTypeMin[k]));d.absTypeMin=a}else d.absTypeMin={};
  if(d.absMin&&typeof d.absMin==='object'){const a={};for(const k in d.absMin)if(/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isFinite(+d.absMin[k]))a[k]=Math.min(1440,Math.max(0,+d.absMin[k]));d.absMin=a}else d.absMin={};
  if(d.gym&&typeof d.gym==='object'){const g=d.gym,a={};if(g.days&&typeof g.days==='object')for(const k in g.days)if(/^\d{4}-\d\d-\d\d$/.test(k)&&g.days[k]){const v=g.days[k];a[k]=v&&typeof v==='object'?{t:String(v.t??'').slice(0,30),n:String(v.n??'').slice(0,800)}:1}d.gym={on:g.on!==false,ask:g.ask!==false,goal:Math.min(7,Math.max(1,Math.round(num(g.goal,3)))),days:a}}
+ if(isObj(d.devices)){const a={};for(const k in d.devices){const v=d.devices[k];if(/^[a-z0-9]{1,12}$/.test(k)&&isObj(v))a[k]={n:String(v.n??'Gerät').slice(0,40),last:num(v.last)}}d.devices=a}else delete d.devices;
  if(d.bh&&typeof d.bh==='object'){const a={};for(const k in d.bh)if(/^\d{4}-\d\d-\d\d$/.test(k))a[k]=String(d.bh[k]).slice(0,4000);d.bh=a}else d.bh={};
  if(d.abs&&typeof d.abs==='object'){const a={};for(const k in d.abs)if(/^\d{4}-\d\d-\d\d$/.test(k))a[k]=String(d.abs[k]);d.abs=a}
  if(d.school&&typeof d.school==='object'){const s=d.school,arr=x=>Array.isArray(x)?x:[],okD=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:dk(now()),okT=v=>/^\d\d:\d\d$/.test(v)?v:'08:00';
