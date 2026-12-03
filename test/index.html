@@ -850,6 +850,27 @@ html.wow .ib{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 14px -4px color-m
 html.wow .sw input:checked+i{background:linear-gradient(135deg,var(--w1),var(--w2))!important}
 html.wow .sw input:checked+i::after{background:#fff!important}
 html.noanim .aurora i,html.noanim .dial::after,html.noanim .go .main::before,html.noanim .day.is::after{animation:none!important}
+
+/* Update-Übergang */
+.upfx{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;place-items:center}
+.upfx::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.35),rgba(0,0,0,.75));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .5s}
+.upfx.up1::before{opacity:1}.upfx.up2::before{opacity:0;transition:opacity 1.2s .8s}.upfx.up3{opacity:0;transition:opacity .45s}
+.upv{position:relative;filter:drop-shadow(0 4px 24px rgba(0,0,0,.6));display:grid;place-items:center;font:800 88px/1 -apple-system,system-ui,sans-serif;letter-spacing:-.04em;color:#fff}
+.upv s,.upv b{grid-area:1/1;text-decoration:none}.upv small{grid-area:2/1;margin-top:14px;font:600 13px/1 -apple-system,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0;transform:translateY(8px);transition:all .6s .2s}
+.upv s{opacity:0;transform:scale(.9);filter:blur(8px);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.upfx.up1 .upv s{opacity:.9;transform:none;filter:none}.upfx.up1 .upv small{opacity:1;transform:none}
+.upfx.up2 .upv s{opacity:0;transform:scale(1.5);filter:blur(14px);transition:all .7s cubic-bezier(.5,0,.75,0)}
+.upv b{opacity:0;transform:scale(.4);background:linear-gradient(120deg,#fff 20%,#64d2ff,#8b5cf6,#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(139,92,246,.7))}
+.upfx.up2 .upv b{opacity:1;transform:none;transition:opacity .5s .45s,transform .9s .45s cubic-bezier(.2,1.4,.4,1)}
+.upring{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0;
+ box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 6px 1px #64d2ff,0 0 14px 3px rgba(139,92,246,.8)}
+.upfx.up2 .upring{animation:upring 1.15s cubic-bezier(.65,0,.35,1) forwards}
+.upfx.up2 .upv{animation:upvout .5s 1.15s cubic-bezier(.5,0,.75,0) forwards}@keyframes upvout{to{opacity:0;transform:scale(1.25);filter:blur(10px)}}
+@keyframes upring{0%{opacity:1;transform:scale(0)}85%{opacity:.9}100%{opacity:0;transform:scale(60)}}
+html.upvt::view-transition-old(root){animation:none}
+html.upvt::view-transition-new(root){animation:upreveal 1.15s cubic-bezier(.65,0,.35,1) both}
+@keyframes upreveal{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(120vmax at 50% 50%)}}
+html.wow .aurora{animation:aufade 1.6s ease both}@keyframes aufade{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -1098,7 +1119,7 @@ function saldo(){const first=S.entries.reduce((a,e)=>Math.min(a,e.s),now());cons
  let t=S.startSaldoH*H+range(fromDk(dk(first)),y,k=>work(k)-soll(k));const k=dk(now()),d=day(k);if(d.es.length&&!run())t+=d.w-d.so;return t}
 function urlaub(){const y=new Date().getFullYear(),t=dk(now()),d=Object.keys(S.abs).filter(k=>S.abs[k]==='urlaub'&&k.startsWith(y+'-')).sort(),taken=d.filter(k=>k<=t).length;return{days:d,used:d.length,taken,planned:d.length-taken,rest:S.urlaubTage-d.length}}
 function weekStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-wdi(d)+off*7);return d}
-function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');if(v)v.content=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim);if(L.wow==null)L.wow=true;h.classList.toggle('wow',!!L.wow)}
+function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');if(v)v.content=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim);if(L.wow==null)L.wow=true;if(window.UPG==null)window.UPG=!!(S.seen&&S.seen!==VERSION&&parseFloat(S.seen)<7.2);h.classList.toggle('wow',!!L.wow&&!UPG)}
 
 /* ---------- Start ---------- */
 function ringLbl(pc,w,so){const m=S.look.ring;if(m==='rest')return so>w?'noch '+sgnHM(so-w).slice(1):'Soll erreicht';if(m==='end'){const d=day(dk(now()));if(!d.es.length)return Math.round(pc)+' %';const f=run()?now()+(so-w)+pendPause(d):null;return so>w?(f?'bis '+clk(f):Math.round(pc)+' %'):'fertig ✓'}return Math.round(pc)+' %'}
@@ -1785,7 +1806,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
- {v:'7.2',d:'3. Dezember 2026',big:true,tag:'Das KI-Update',items:[['i-mic','Sprach-Assistent','Halt im Assistenten das Mikrofon gedrückt und sag z. B. „Stempel mich ein“ oder „Trag Mathe-Test am Freitag ein“ – die KI erledigt es. Mit Rückgängig-Knopf.','aimic'],['i-cam','Foto statt Abtippen','Fotografier Stundenplan, Testplan oder Notenblatt – die KI erkennt Tests, Noten und Aufgaben und trägt sie für dich ein.','aicam'],['i-spark','KI schreibt dein Berichtsheft','Ein Tipp und die Woche ist ausgefüllt – aus deinen Notizen, Projekten und Schultagen. Was du schon geschrieben hast, bleibt.','bhai'],['i-share','Freunde-Modus','Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – mit Gym-Challenge für die Woche.','fr'],['i-restore','Zuverlässigere KI','Ist die KI gerade überlastet, probiert sie es automatisch nochmal.']]},
+ {v:'7.2',d:'3. Dezember 2026',big:true,tag:'Das KI-Update',items:[['i-paint','Leucht-Effekte','Farbiges Licht im Hintergrund, ein leuchtender Ring mit Farbverlauf und Glas mit Lichtkanten. Abschaltbar unter Personalisierung.','set:look','Leucht-Effekte'],['i-mic','Sprach-Assistent','Halt im Assistenten das Mikrofon gedrückt und sag z. B. „Stempel mich ein“ oder „Trag Mathe-Test am Freitag ein“ – die KI erledigt es. Mit Rückgängig-Knopf.','aimic'],['i-cam','Foto statt Abtippen','Fotografier Stundenplan, Testplan oder Notenblatt – die KI erkennt Tests, Noten und Aufgaben und trägt sie für dich ein.','aicam'],['i-spark','KI schreibt dein Berichtsheft','Ein Tipp und die Woche ist ausgefüllt – aus deinen Notizen, Projekten und Schultagen. Was du schon geschrieben hast, bleibt.','bhai'],['i-share','Freunde-Modus','Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – mit Gym-Challenge für die Woche.','fr'],['i-restore','Zuverlässigere KI','Ist die KI gerade überlastet, probiert sie es automatisch nochmal.']]},
  {v:'7.1',d:'3. Dezember 2026',items:[['i-play','Flüssiger','Seiten gleiten beim Wechseln aus der richtigen Richtung, Fenster öffnen und schließen ohne Ruckeln – und es spart Akku.'],['i-logo','Start-Animation repariert','Der Ring zählt beim Öffnen einmal sauber hoch, ohne zurückzuspulen.'],['i-restore','Schutz für deine Daten','Bevor Daten aus dem Konto übernommen werden, macht die App eine Sicherheitskopie. Unter Konto & Sync kannst du den vorherigen Stand wiederherstellen.','cloud']]},
  {v:'7.0',d:'3. Dezember 2026',big:true,items:[['i-restore','Konto & Sync','Melde dich mit Google an. Deine Daten sind dann gesichert und auf all deinen Geräten gleich.','cloud'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist. Einschalten unter Einstellungen.','notify'],['i-spark','Smarte Hilfe mit KI','Wenn du angemeldet bist, beantwortet eine KI deine Fragen und kennt dabei deine Zeiten, Noten und To-dos.','faq'],['i-list','Berichtsheft','Unter Woche schreibst du pro Tag kurz rein, was du gemacht hast. Daraus wird dein Ausbildungsnachweis als PDF.','bh'],['i-list','Lehrlings-Modus','Kein Lehrling? Unter Einstellungen → Extras schaltest du Berufsschule, Noten und Tests einfach aus.','lehr'],['i-gym','Gym-Modus','Im Planer unter Gym: Wochenziel setzen, Trainings eintragen und nach Feierabend fragt dich die App, ob Training ansteht.','gym']]},
  {v:'6.6',d:'2. Dezember 2026',items:[['i-restore','Konto & Sync','Melde dich mit deiner E-Mail an – ohne Passwort, mit Code. Deine Daten sind dann gesichert und auf allen Geräten gleich.','cloud']]},
@@ -1826,6 +1847,14 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
   later(()=>busy=false,650)};
  bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;if(i<steps.length)step();else{end();setTimeout(celebrate,400)}};
  root.classList.add('touring');step()}
+// Update-Übergang: erst die alte Optik, dann bricht die neue von der Mitte aus durch
+const newsIn=()=>window.UPG&&!document.documentElement.classList.contains('noanim')?upgradeFx(openNews):(window.UPG=false,applyLook(),openNews());
+function upgradeFx(then){const h=document.documentElement,fx=document.createElement('div');fx.className='upfx';
+ fx.innerHTML=`<div class="upv"><s>${esc(S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>fx.classList.add('up1')));
+ setTimeout(()=>{fx.classList.add('up2');const sw=()=>{window.UPG=false;applyLook()};
+  if(document.startViewTransition){h.classList.add('upvt');try{document.startViewTransition(sw).finished.finally(()=>h.classList.remove('upvt'))}catch(e){sw();h.classList.remove('upvt')}}else sw()},1400);
+ setTimeout(()=>{fx.classList.add('up3');setTimeout(()=>{fx.remove();then()},450)},3300)}
 function openNews(){const c=NEWS=S.seen&&parseFloat(S.seen)<7?CHANGELOG.find(x=>x.v==='7.0'):CHANGELOG[0];
  ob.innerHTML=(c.big?`<div class="card wnc wnbig" style="--c:${Math.min(c.items.length,4)}"><div class="wnhero"><div class="wnglow"></div><div class="wnorb"></div><div class="wnnum">${c.v}</div>${'<i class="wnsp"></i>'.repeat(6)}<div class="wntag">${c.tag||'Das größte Update'}</div></div><h2>Neu in Stempeluhr</h2><div class="wnv">${esc(c.d)}</div>`:`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>`)+`
  <div class="wnl">${c.items.slice(0,4).map(([i,t,d,a],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
@@ -2104,7 +2133,7 @@ $('#aibtn').addEventListener('click',openFaq);
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');if(first){go0();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();if(S.seen!==VERSION)setTimeout(openNews,700)});else{go0();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(openNews,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');if(first){go0();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();if(S.seen!==VERSION)setTimeout(newsIn,700)});else{go0();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
