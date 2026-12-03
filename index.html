@@ -2112,23 +2112,6 @@ $('#aibtn').addEventListener('click',openFaq);
  tb.addEventListener('touchmove',e=>{const x=e.touches[0].clientX;if(!on&&Math.abs(x-x0)>12){clearTimeout(tm);start(x)}if(on){e.preventDefault();show(at(x))}},{passive:false});
  tb.addEventListener('touchend',()=>{clearTimeout(tm);if(!on)return;on=false;skip=true;setTimeout(()=>skip=false,400);tb.classList.remove('scrub');const v=TABS[ix];ind.style.transform=`translateX(${ix*100}%)`;if(v!==view)go(v)});
  tb.addEventListener('click',e=>{if(skip){e.stopPropagation();e.preventDefault()}},true)}
-// Seiten mit dem Finger wechseln: die aktuelle Seite folgt dem Finger, die nächste schaut daneben rein
-{let x0,y0,t0,lk,ok,nv,cur,nb,W,dx=0;const R={start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup};
- const reset=()=>{aibtn.style.opacity='';document.documentElement.classList.remove('swiping');[cur,nb].forEach(e=>{if(e){e.style.transition=e.style.transform=e.style.position=e.style.top=e.style.left=e.style.width=e.style.animation=e.style.zIndex='';e.classList.remove('peek')}});cur=nb=nv=null;dx=0};
- document.addEventListener('touchstart',e=>{const t=e.target;ok=!t.closest('#tabs,.cards,.projs,.fl,.sheet,.tour,input,textarea,select,.hscroll,[data-noswipe]')&&!document.documentElement.classList.contains('touring')&&!sheet.classList.contains('on');x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();lk=0},{passive:true});
- document.addEventListener('touchmove',e=>{if(!ok||x0==null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;
-  if(!lk){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lk=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(lk==='x'){cur=$('#v-'+view);W=innerWidth;const i=TABS.indexOf(view)+(mx<0?1:-1);nv=TABS[i]||null;
-    cur.style.transition='none';
-    if(nv){nb=$('#v-'+nv);try{R[nv]()}catch(x){}nb.classList.add('peek');Object.assign(nb.style,{position:'absolute',top:(cur.offsetTop+scrollY)+'px',left:cur.offsetLeft+'px',width:cur.offsetWidth+'px',transition:'none',zIndex:1})}document.documentElement.classList.add('swiping')}}
-  if(lk!=='x')return;e.preventDefault();
-  // Richtung gewechselt? Dann die andere Nachbarseite nehmen
-  const want=TABS[TABS.indexOf(view)+(mx<0?1:-1)]||null;if(want!==nv&&Math.abs(mx)>4){if(nb){nb.classList.remove('peek');nb.removeAttribute('style')}nv=want;nb=null;if(nv){nb=$('#v-'+nv);try{R[nv]()}catch(x){}nb.classList.add('peek');Object.assign(nb.style,{position:'absolute',top:(cur.offsetTop+scrollY)+'px',left:cur.offsetLeft+'px',width:cur.offsetWidth+'px',transition:'none',zIndex:1})}}
-  dx=nv?mx:mx*.25;cur.style.transform=`translate3d(${dx}px,0,0)`;if(nb)nb.style.transform=`translate3d(${dx+(dx<0?W:-W)}px,0,0)`;if(view==='start')aibtn.style.opacity=1-Math.min(1,Math.abs(dx)/120)},{passive:false});
- document.addEventListener('touchend',()=>{if(!ok||x0==null||lk!=='x'||!cur){x0=null;return}x0=null;const fast=Math.abs(dx)/(Date.now()-t0)>.45,go2=nv&&(Math.abs(dx)>W*.28||fast&&Math.abs(dx)>40),ez='transform .32s cubic-bezier(.25,.9,.3,1)';
-  cur.style.transition=ez;if(nb)nb.style.transition=ez;
-  if(go2){const to=dx<0?-W:W,c=cur,n=nb,v=nv;c.style.transform=`translate3d(${to}px,0,0)`;n.style.transform='translate3d(0,0,0)';
-   setTimeout(()=>{swiped=true;go(v);c.removeAttribute('style');n.removeAttribute('style');n.classList.remove('peek');cur=nb=nv=null;dx=0;aibtn.style.opacity='';document.documentElement.classList.remove('swiping')},330)}
-  else{cur.style.transform='translate3d(0,0,0)';if(nb)nb.style.transform=`translate3d(${dx<0?W:-W}px,0,0)`;setTimeout(reset,330)}},{passive:true})}
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
