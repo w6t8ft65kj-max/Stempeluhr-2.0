@@ -254,7 +254,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 @keyframes blink{50%{opacity:.25}}
 .tickin{animation:tick .35s ease-out}
 @keyframes tick{from{opacity:0;transform:translateY(-8px)}}
-.go.run{animation:glow 2.4s ease-in-out infinite}.go.pz{animation:glowv 2.4s ease-in-out infinite}
+.go.run{box-shadow:0 0 0 6px rgba(255,90,82,.12),0 0 34px rgba(255,90,82,.32)}.go.pz{box-shadow:0 0 0 6px rgba(123,77,255,.14),0 0 34px rgba(123,77,255,.36)}
 @keyframes glow{50%{box-shadow:0 0 0 8px rgba(255,90,82,.14),0 0 40px rgba(255,90,82,.35)}}
 @keyframes glowv{50%{box-shadow:0 0 0 8px rgba(123,77,255,.16),0 0 40px rgba(123,77,255,.4)}}
 .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
@@ -272,7 +272,7 @@ html[data-bg=ozean]{background:#02090f}
 html[data-bg=sunset]{background:#0a0610}
 html[data-bg=oled]{background:#000}
 html[data-bg] body{background:transparent}
-body::before{inset:-30%;filter:blur(6px);background:
+body::before{inset:-30%;will-change:transform;background:
  radial-gradient(26% 20% at 20% 16%,color-mix(in srgb,var(--a2) 62%,transparent),transparent 70%),
  radial-gradient(30% 24% at 84% 30%,rgba(98,76,255,.55),transparent 70%),
  radial-gradient(34% 26% at 24% 70%,rgba(20,150,190,.42),transparent 70%),
@@ -385,7 +385,7 @@ html.lock,html.lock body{overflow:hidden}
 .dprog{fill:none;stroke:url(#rg);stroke-width:13;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.2,1),stroke .4s}
 .dknob{fill:#fff;transform-box:view-box;transform-origin:110px 110px;transition:transform 1.2s cubic-bezier(.2,.9,.2,1),opacity .3s;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
 .dial.run .dprog{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--a1) 45%,transparent))}
-.dial.run .dknob{animation:kpulse 1.3s ease-in-out infinite}
+
 @keyframes kpulse{50%{opacity:.55}}
 @keyframes breath{50%{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--a1) 55%,transparent))}}
 @keyframes knob{50%{filter:drop-shadow(0 0 14px #fff)}}
@@ -412,7 +412,7 @@ html.lock,html.lock body{overflow:hidden}
 .ppick{display:flex;align-items:center;gap:8px;margin:6px auto 12px;min-height:40px;padding:0 16px;border-radius:20px;font-size:15px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .ppick[hidden]{display:none}.ppick i{width:10px;height:10px;border-radius:50%}
 .a .dial{animation:dialIn .9s cubic-bezier(.2,.9,.25,1.1) both}
-@keyframes dialIn{from{opacity:0;transform:scale(.82) rotate(-25deg);filter:blur(10px)}}
+
 .a .tiles>*{animation:rise .6s cubic-bezier(.2,.9,.25,1.15) both}
 .a .tiles>*:nth-child(1){animation-delay:.12s}.a .tiles>*:nth-child(2){animation-delay:.18s}.a .tiles>*:nth-child(3){animation-delay:.24s}
 .a .tiles.two>*{animation-delay:.3s}.a .ppick{animation:rise .6s .34s both}
@@ -550,9 +550,9 @@ html.touring main{padding-bottom:230px}
 .iring{width:min(38vw,140px);height:min(38vw,140px);overflow:visible;opacity:0;transform:scale(.8);animation:ipop .7s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes ipop{to{opacity:1;transform:none}}
 .it{fill:none;stroke:rgba(255,255,255,.1);stroke-width:12}
-.ip{fill:none;stroke:url(#ig);stroke-width:12;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:idraw .8s .1s cubic-bezier(.65,0,.35,1) forwards}
-.ih{fill:none;stroke:#f5f5f7;stroke-width:12;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:idraw .45s .75s cubic-bezier(.65,0,.35,1) forwards}
-@keyframes idraw{to{stroke-dashoffset:0}}
+.ip{fill:none;stroke:url(#ig);stroke-width:12;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:idraw .8s .1s cubic-bezier(.65,0,.35,1) forwards,ion .01s .1s forwards}
+.ih{fill:none;stroke:#f5f5f7;stroke-width:12;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:idraw .45s .75s cubic-bezier(.65,0,.35,1) forwards,ion .01s .75s forwards}
+@keyframes idraw{to{stroke-dashoffset:0}}@keyframes ion{to{opacity:1}}
 .iname{font-size:clamp(34px,10vw,44px);font-weight:700;letter-spacing:-.03em;color:#f5f5f7;opacity:0;transform:translateY(12px);animation:iname .6s .85s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes iname{to{opacity:1;transform:none}}
 .ihi,.iskip{display:none}
@@ -627,8 +627,8 @@ html.icolor[data-acc][data-bg] .grp,.ob .card{background:linear-gradient(155deg,
 .dial::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* Bewegung: eine Kurve für alles, nur transform + opacity (läuft auf der GPU) */
 :root{--ez:cubic-bezier(.22,1,.36,1);--sheet:cubic-bezier(.32,.72,0,1)}
-.view{animation:vin .3s ease-out}
-@keyframes vin{from{opacity:0}}
+.view{animation:vin .34s var(--ez)}
+@keyframes vin{from{opacity:0;transform:translate3d(var(--dx,0),0,0)}}
 .a .cards,.a .day,.a .stat,.a .grp,.a .pill,.a .go,.a .prof,.a .projs,.a .tiles>*,.a .lnk,.a .shd{animation:rise .55s var(--ez) both!important}
 .a>*:nth-child(2),.a .day:nth-child(2),.a .stat:nth-child(2),.a .tiles>*:nth-child(2){animation-delay:45ms!important}.a>*:nth-child(3),.a .day:nth-child(3),.a .stat:nth-child(3),.a .tiles>*:nth-child(3){animation-delay:90ms!important}.a>*:nth-child(4),.a .day:nth-child(4),.a .stat:nth-child(4),.a .tiles>*:nth-child(4){animation-delay:135ms!important}.a>*:nth-child(5),.a .day:nth-child(5),.a .stat:nth-child(5),.a .tiles>*:nth-child(5){animation-delay:180ms!important}.a>*:nth-child(6),.a .day:nth-child(6),.a .stat:nth-child(6),.a .tiles>*:nth-child(6){animation-delay:225ms!important}.a>*:nth-child(7),.a .day:nth-child(7),.a .stat:nth-child(7),.a .tiles>*:nth-child(7){animation-delay:270ms!important}.a>*:nth-child(8),.a .day:nth-child(8),.a .stat:nth-child(8),.a .tiles>*:nth-child(8){animation-delay:315ms!important}
 .a .cell{animation:fadeq .35s ease-out both!important;animation-delay:calc(var(--i,0)*6ms)!important}
@@ -714,6 +714,13 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 .npin{font-size:11px;font-weight:600;color:#ff9f0a;background:rgba(255,159,10,.15);padding:2px 8px;border-radius:20px}
 .empty b{display:block;color:#f5f5f7;font-size:17px;margin-bottom:4px}
 #v-planer>div:not([hidden]){animation:pfade .35s cubic-bezier(.2,.8,.2,1)}@keyframes pfade{from{opacity:0;transform:translateY(6px)}}
+
+/* Flüssig: keine Unschärfe hinter Elementen, die sich bewegen */
+.aibtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sheet .box{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,#26262d,#141419)!important;transform:translateZ(0)}
+/* Intro erst abspielen, wenn die App fertig geladen ist – sonst ruckelt der Anfang */
+.intro:not(.play) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.view,.a *,.sheet .box,.intro *{animation-duration:.01ms!important;animation-delay:0s!important}body::before,.bg svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -865,7 +872,7 @@ function seed(){
 const merge=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],b[k]);else if(b[k]!==undefined)a[k]=b[k]}return a};
 let S;
 let first=false;
-try{const raw=localStorage.getItem(KEY);if(raw)S=merge(DEF(),JSON.parse(raw));else{S=DEF();first=true}}catch(e){S=DEF();first=true}
+try{const raw=localStorage.getItem(KEY);if(raw)S=merge(DEF(),JSON.parse(raw));else{S=DEF();first=true}}catch(e){try{localStorage.setItem(KEY+'-bad',localStorage.getItem(KEY))}catch(x){}S=DEF();first=true}
 (()=>{const sc=S.school;if(!sc)return;const ls=sc.subjects.filter(s=>/^IT-Labor [1-3]$/.test(s.name));if(!ls.length)return;
  let it=sc.subjects.find(s=>s.name==='IT-Labor');if(!it){it={id:ls[0].id,name:'IT-Labor',color:ls[0].color,groups:['Gruppe 1','Gruppe 2','Gruppe 3']};sc.subjects.splice(sc.subjects.indexOf(ls[0]),0,it)}else if(!(it.groups||[]).length)it.groups=['Gruppe 1','Gruppe 2','Gruppe 3'];
  ls.forEach(s=>{const gi=+s.name.slice(-1)-1;sc.grades.forEach(g=>{if(g.subj===s.id){g.subj=it.id;g.grp=gi}});sc.exams.forEach(x=>{if(x.subj===s.id)x.subj=it.id})});
@@ -893,18 +900,23 @@ const cloud={
  byRT:async rt=>setSess(await sbF('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:rt})},false)),
  out:async()=>{try{await sbF('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;auSave()},
  get:async()=>(await sbF('/rest/v1/app_state?select=data&user_id=eq.'+AU.id))[0]||null,
- put:()=>sbF('/rest/v1/app_state',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.id,data:S,updated_at:new Date().toISOString()})})};
-function applyRemote(d){const keep={};LOCAL.forEach(k=>keep[k]=S[k]);S=merge(DEF(),clean(d));Object.assign(S,keep);_ix=null;
+ put:()=>Promise.resolve(),// Testversion: nur lesen, damit die echte App nie überschrieben wird
+ _put:()=>sbF('/rest/v1/app_state',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.id,data:S,updated_at:new Date().toISOString()})})};
+const PREV=KEY+'-prev',prevGet=()=>{try{return JSON.parse(localStorage.getItem(PREV))}catch(e){return null}};
+function keepPrev(){if(!S.entries.length&&!S.todos.length&&!S.notes.length)return;try{localStorage.setItem(PREV,JSON.stringify({at:Date.now(),s:S}))}catch(e){}}
+function applyRemote(d){keepPrev();const keep={};LOCAL.forEach(k=>keep[k]=S[k]);S=merge(DEF(),clean(d));Object.assign(S,keep);_ix=null;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyLook();if(!sheet.classList.contains('on'))render()}
 // shortcut: der neuere Stand gewinnt ganz (kein Zusammenführen einzelner Einträge) – reicht, solange man nicht auf zwei Geräten gleichzeitig offline arbeitet
 async function sync(){if(!AU||AU.pick||syBusy)return;if(!navigator.onLine){syErr='Offline – wird nachgeholt';return updSync()}syBusy=true;
  try{const r=await cloud.get(),rm=r?+r.data.mod||0:0,lm=+S.mod||0;
+  const re=r&&Array.isArray(r.data.entries)?r.data.entries.length:0,le=S.entries.length;
+  if(r&&rm>lm&&le>=3&&re<le*.5){AU.pick=true;auSave();if(!sheet.classList.contains('on'))cloudSheet();return}
   if(r&&rm>lm)applyRemote(r.data);else if(!r||lm>rm)await cloud.put();
   if(AU){AU.last=Date.now();auSave()}syErr=''}catch(e){syErr=e.message==='login'?'Bitte neu anmelden':navigator.onLine?'Sync fehlgeschlagen':'Offline – wird nachgeholt'}
  finally{syBusy=false;updSync()}}
 function queueSync(){if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
 const ago=t=>{const m=Math.round((Date.now()-t)/M);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
-const syncLbl=()=>!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
+const syncLbl=()=>AU&&!AU.pick&&!syErr?'Test: liest nur aus dem Konto':!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
 function updSync(){const el=$('#syncLbl');if(el)el.textContent=syncLbl();const c=$('#cSt');if(c)c.textContent=syncLbl()}
 
 const toast=(t,undo)=>{const e=$('#toast');e.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button id="undo">Rückgängig</button>':'');e.classList.toggle('u',!!undo);e.classList.add('on');
@@ -984,9 +996,9 @@ function rStart(live){
  $('#sideBtn').setAttribute('aria-label',r?(paused?'Pause beenden':'Pause starten'):'Zeit nachtragen');
 }
 function countUp(){const k=dk(now()),{w,so}=day(k),pc=so?w/so*100:w?100:0,t0=performance.now();
- if(!S.look.anim)return;counting=true;$('#big').dataset.v='';
+ if(!S.look.anim)return;counting=true;$('#big').dataset.v='';const pr=$('#dprog'),kn=$('#dknob');pr.style.transition=kn.style.transition='none';
  const f=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);$('#big').innerHTML=hm(w*e).replace(':','<span class="colon">:</span>');$('#pct').textContent=p<1?Math.round(pc*e)+' %':ringLbl(pc,w,so);setRing(pc*e);
-  if(p<1)requestAnimationFrame(f);else{counting=false;rStart()}};requestAnimationFrame(f)}
+  if(p<1)requestAnimationFrame(f);else{counting=false;pr.style.transition=kn.style.transition='';rStart()}};requestAnimationFrame(f)}
 
 function stamp(){pulse();const r=run();if(r){const t=Math.max(r.s,rnd(now(),-1));r.p.forEach(p=>p.e??=t);r.e=t;toast('Ausgestempelt · '+F(work(dk(r.s)))+' heute');if(S.gym.on&&S.gym.ask&&!S.gym.days[dk(now())])setTimeout(gymAsk,1300)}
  else{S.entries.push({id:now(),s:rnd(now(),1),e:null,p:[],proj:null,note:''});toast('Eingestempelt um '+clk(rnd(now(),1)))}save();rStart()}
@@ -1106,9 +1118,13 @@ function notifySheet(){const n=S.notify;
   if(t.closest('[data-ntest]')){try{const r=await sbF('/functions/v1/notify',{method:'POST',body:JSON.stringify({test:true})});toast(r&&r.sent?'Gesendet – kommt gleich':'Kein Gerät angemeldet')}catch(err){toast(err.message)}}},null,async e=>{const t=e.target;
   if(t.dataset.nk){n[t.dataset.nk]=t.checked;save()}
   if(t.hasAttribute('data-non')){const m=$('#nMsg');t.disabled=true;try{if(t.checked){if(!AU)throw new Error('Melde dich zuerst unter Konto & Sync an.');await pushOn();m.textContent='An – du bekommst jetzt Mitteilungen.'}else{await pushOff();m.textContent='Aus.'}}catch(err){t.checked=!t.checked;m.textContent=err.message}t.disabled=false}})}).catch(()=>toast('Mitteilungen gehen hier nicht'))}
+const pickBody=(r,less)=>head('Welche Daten behalten?')+`<p class="hint" style="margin:0 0 14px">${less?'Im Konto sind viel weniger Einträge als auf diesem Gerät. Damit nichts verloren geht, wählst du selbst, welche Daten bleiben – die anderen werden ersetzt.':'In deinem Konto und auf diesem Gerät gibt es schon Daten. Welche willst du behalten? Die anderen werden ersetzt.'}</p>
+   <div class="grp"><div class="row"><span class="grow">Im Konto</span><span class="hint" style="margin:0">${(r.data.entries||[]).length} ${(r.data.entries||[]).length===1?'Eintrag':'Einträge'}</span></div><div class="row"><span class="grow">Auf diesem Gerät</span><span class="hint" style="margin:0">${S.entries.length} ${S.entries.length===1?'Eintrag':'Einträge'}</span></div></div>
+   <button class="obb" data-pick="cloud" style="margin:14px 0 10px">Daten aus dem Konto</button><button class="obl" data-pick="here">Daten von diesem Gerät</button>`;
 function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:false,msg:''};
+ setTimeout(()=>{if(AU&&AU.pick)cloud.get().then(r=>{if(r&&AU&&AU.pick&&sheet.classList.contains('on'))box.innerHTML=pickBody(r,(r.data.entries||[]).length<S.entries.length*.5)}).catch(()=>{})},0);
  const body=()=>head('Konto & Sync')+(st.step==='in'?`<div class="kbig" style="font-size:44px;margin:10px 0 6px">☁︎</div><p style="text-align:center;margin:0 0 2px"><b>${esc(AU.email)}</b></p><p class="hint" style="text-align:center;margin:0 0 18px" id="cSt">${syncLbl()}</p>
-   <button class="obb" data-csync style="margin:0 0 10px">Jetzt synchronisieren</button><button class="obl" data-cout>Abmelden</button>
+   <button class="obb" data-csync style="margin:0 0 10px">Jetzt synchronisieren</button><button class="obl" data-cout>Abmelden</button>${(()=>{const pv=prevGet();return pv&&pv.s?`<div class="grp" style="margin-top:18px"><button class="row" data-prev>${ico('i-restore','#0a84ff')}<span class="grow">Vorherigen Stand wiederherstellen<small style="display:block;color:var(--sub);font-size:13px">${(pv.s.entries||[]).length} Einträge · gesichert ${new Date(pv.at).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></span></button></div>`:''})()}
    <p class="hint">Deine Daten werden automatisch gesichert, sobald du etwas änderst. Auf einem anderen Gerät meldest du dich einfach mit derselben E-Mail an.</p>`
   :st.step==='mail'?`<p class="hint" style="margin:0 0 14px">Melde dich mit deinem Google-Konto an. Dann sind deine Daten sicher gespeichert und auf all deinen Geräten gleich.</p>
    <button class="obb gbtn" data-google style="margin:0 0 12px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Mit Google anmelden</button>
@@ -1120,9 +1136,7 @@ function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:fal
  const draw=()=>{box.innerHTML=body();const f=$('#cMail')||$('#cCode');if(f&&!st.busy)setTimeout(()=>f.focus(),300)};
  const after=async()=>{// erster Abgleich nach dem Login: nie stillschweigend Daten überschreiben
   const r=await cloud.get(),mine=S.entries.length||S.school.grades.length||S.todos.length>3;
-  if(r&&mine&&!(+S.mod&&+S.mod===+r.data.mod)){AU.pick=true;auSave();updSync();box.innerHTML=head('Welche Daten behalten?')+`<p class="hint" style="margin:0 0 14px">In deinem Konto und auf diesem Gerät gibt es schon Daten. Welche willst du behalten? Die anderen werden ersetzt.</p>
-   <div class="grp"><div class="row"><span class="grow">Im Konto</span><span class="hint" style="margin:0">${(r.data.entries||[]).length} ${(r.data.entries||[]).length===1?'Eintrag':'Einträge'}</span></div><div class="row"><span class="grow">Auf diesem Gerät</span><span class="hint" style="margin:0">${S.entries.length} ${S.entries.length===1?'Eintrag':'Einträge'}</span></div></div>
-   <button class="obb" data-pick="cloud" style="margin:14px 0 10px">Daten aus dem Konto</button><button class="obl" data-pick="here">Daten von diesem Gerät</button>`;return}
+  if(r&&mine&&!(+S.mod&&+S.mod===+r.data.mod)){AU.pick=true;auSave();updSync();box.innerHTML=pickBody(r,0);return}
   if(r)applyRemote(r.data);else await cloud.put();AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')};
  open(body(),async e=>{const t=e.target;
   // Google: Supabase leitet nach dem Login mit den Tokens im #-Teil zurück, das übernimmt der Link-Handler beim Start
@@ -1130,6 +1144,7 @@ function cloudSheet(){const st={step:AU?'in':'mail',email:AU?.email||'',busy:fal
   if(t.closest('[data-chave]')){st.step='code';st.msg='';return draw()}
   if(t.closest('[data-cback]')){st.step='mail';st.msg='';return draw()}
   if(t.closest('[data-csync]')){await sync();toast(syErr||'Synchronisiert');return}
+  if(t.closest('[data-prev]')){const pv=prevGet();if(!pv||!pv.s)return;const before=snap();keepPrev();S=merge(DEF(),pv.s);S.mod=Date.now();_ix=null;save();applyLook();close();render();toast('Vorheriger Stand wiederhergestellt',before);return}
   if(t.closest('[data-cout]')){await cloud.out();close();render();toast('Abgemeldet – deine Daten bleiben auf diesem Gerät');return}
   const pk=t.closest('[data-pick]');if(pk){try{if(pk.dataset.pick==='cloud'){const r=await cloud.get();if(r)applyRemote(r.data)}else{_ix=null;S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}await cloud.put()}delete AU.pick;AU.last=Date.now();auSave();st.step='in';draw();updSync();toast('Angemeldet')}catch(err){toast(err.message)}}});
  if(AU&&AU.pick)after().catch(err=>toast(err.message));
@@ -1318,7 +1333,7 @@ $('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp')
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
-function go(v){if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}view=v;
+function go(v){if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}{const d=TABS.indexOf(v)-TABS.indexOf(view);$('#v-'+v).style.setProperty('--dx',d>0?'22px':d<0?'-22px':'0px')}view=v;
  const ix=TABS.indexOf(v),ind=$('#ind');ind.style.transform=`translateX(${ix*100}%)`;
  document.querySelectorAll('#tabs [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
  $('#top').textContent={start:'Heute',woche:'Woche',monat:'Monat',planer:'Planer',setup:'Einstellungen'}[v];$('#top').classList.remove('on');
@@ -1541,9 +1556,9 @@ function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===ob
  if(obStep==='r'){ob.innerHTML=`<div class="card"><div class="logo"><svg><use href="#i-restore"/></svg></div><h2>Backup einspielen</h2><p>Füg deinen Backup-Code ein oder wähl die Backup-Datei. Danach sind alle Zeiten, To-dos, Notizen und Einstellungen sofort wieder da.</p><textarea class="io" id="obI" placeholder="Backup-Code hier einfügen…"></textarea><label class="obl" style="display:grid;place-items:center;cursor:pointer"><input type="file" accept=".json,.txt,application/json,text/plain" id="obFile" hidden>Backup-Datei auswählen…</label><p id="obMsg" style="min-height:22px;margin:6px 0 4px"></p><button class="obb" data-obgo>Wiederherstellen</button><button class="obl" data-obback>Zurück</button></div>`;return}
  ob.innerHTML=`<div class="card">${V[obStep]}${st}</div>`}
 function intro(then){const el=$('#intro');if(!el||!S.look.anim){el&&el.classList.remove('on');return then()}
- el.classList.remove('out');el.classList.add('on');let done=false;
+ el.classList.remove('out','play');el.classList.add('on');let done=false;
  const end=()=>{if(done)return;done=true;el.classList.add('out');then();setTimeout(()=>el.classList.remove('on','out'),550)};
- el.onclick=end;setTimeout(end,1750)}
+ el.onclick=end;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('play');setTimeout(end,1750)}))}
 function openOb(){obStep=0;rOb();ob.classList.add('on')}
 const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
 ob.onchange=e=>{if(e.target.id==='obFile')readFile(e.target,x=>{$('#obI').value=x;if(restore(x))obDone('Backup eingespielt – willkommen zurück'+(S.profile.name?', '+S.profile.name:''));else $('#obMsg').textContent='Diese Datei ist kein gültiges Backup.'})};
@@ -1767,7 +1782,7 @@ $('#aibtn').addEventListener('click',openFaq);
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1);go(TABS.includes(h)?h:'start');if(first)intro(openOb);else if(S.look.intro!==false)intro(()=>{if(S.seen!==VERSION)setTimeout(openNews,450)});else{$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(openNews,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');if(first){go0();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();if(S.seen!==VERSION)setTimeout(openNews,700)});else{go0();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(openNews,700)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
