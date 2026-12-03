@@ -730,6 +730,19 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 .kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kgrid div{padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.06);text-align:center}.kgrid b{display:block;font-size:22px;font-variant-numeric:tabular-nums;animation:fadeq .4s both}.kgrid span{font-size:12px;color:var(--sub)}
 .kme{font-size:11px;font-weight:600;color:#30d158;background:rgba(48,209,88,.15);padding:2px 8px;border-radius:20px;vertical-align:1px}.kx{width:32px;height:32px;border-radius:50%;color:var(--sub);flex:none}
 .view{animation:vin .42s cubic-bezier(.22,1,.36,1)!important}
+
+/* Übersichtlicher */
+.sec{font-size:13px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.05em;color:rgba(235,235,245,.6)!important;margin:28px 20px 8px!important;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.bg{opacity:.55}
+.day{padding-top:14px!important;padding-bottom:14px!important}.day b{font-size:19px}.day .d{display:block;margin-top:2px;font-size:14px;color:var(--sub)}.day .ap{color:#b9a6ff}
+.day.we{opacity:.5}.day .r{font-size:17px!important;white-space:nowrap;flex:none}.day .r small{font-size:13px}.day>span:nth-child(2){min-width:0;flex:1}
+.cell em{font-size:10px;letter-spacing:-.01em;opacity:.85}
+
+.mweeks{padding:6px 16px}.mw{display:flex;align-items:center;gap:12px;padding:10px 0}.mw+.mw{box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.mwk{width:52px;flex:none;font-size:14px;font-weight:600;color:var(--sub)}.mwb{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.mwb i{display:block;height:100%;border-radius:4px;background:var(--a1,#fff);transform-origin:left;transform:scaleX(var(--p));animation:mwgrow .7s calc(var(--i)*60ms) cubic-bezier(.2,.8,.2,1) both}
+@keyframes mwgrow{from{transform:scaleX(0)}}.mwv{width:104px;flex:none;text-align:right;font-size:15px;font-weight:600}.mwv small{font-size:12px;color:var(--sub);font-weight:500;margin-left:3px}.mw.fu{opacity:.45}
+html[data-acc=schwarz] .mwb i{background:linear-gradient(90deg,#d8d8de,#fff)}
 </style>
 </head>
 <body>
@@ -810,6 +823,7 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 <div class="mh"><button class="arr" id="mPrev" aria-label="Vormonat"><svg><use href="#i-left"/></svg></button><h1 id="mTitle"></h1><button class="arr" id="mNext" aria-label="Nächster Monat"><svg><use href="#i-right"/></svg></button></div>
 <div class="glass cal" id="calWrap"><div class="g" id="cal"></div></div>
 <div class="tiles" id="mTiles" style="margin-top:12px"></div>
+<div class="slbl" style="margin-top:18px">Wochen</div><div class="grp mweeks" id="mWeeks"></div>
 <button class="pill" id="repBtn" style="width:100%"><svg><use href="#i-table"/></svg>Stundenzettel</button>
 </section>
 
@@ -851,13 +865,15 @@ html.noanim:not(#_) *,html.noanim:not(#_) *::before,html.noanim:not(#_) *::after
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='tag-stempel-v4',M=6e4,H=36e5,D=864e5,VERSION='7.1';
+const KEY='tag-stempel-v4';
+const M=6e4,H=36e5,D=864e5,VERSION='7.1';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const fromDk=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const wdi=d=>(d.getDay()+6)%7;
 const WD=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const TSHORT={urlaub:'Urlaub',krank:'Krank',feiertag:'Frei',schule:'Schule',za:'ZA',sonder:'Frei'};
 const TYPES={urlaub:'Urlaub',krank:'Krankenstand',feiertag:'Feiertag',schule:'Berufsschule',za:'Zeitausgleich',sonder:'Sonderurlaub'};
 const COLORS=['#f5f5f7','#aeaeb2','#636366','#9bc63f','#4aa3ff','#ffa53a','#ff6fa8','#a98bff','#3fd0c9','#ffd54a','#ff6a5f'];
 const ACC={schwarz:'#000',gruen:'#9bc63f',blau:'#4aa3ff',tuerkis:'#3fd0c9',orange:'#ffa53a',gelb:'#ffd54a',rot:'#ff5a52',pink:'#ff6fa8',violett:'#a98bff',gold:'#d4b26a',eigene:''};
@@ -955,8 +971,8 @@ const soll=k=>S.soll[wdi(fromDk(k))]*M;
 // Pause, die die Mindestpause noch automatisch dazurechnen wird
 const pendPause=d=>S.autoPause.on&&!d.auto&&d.p<S.autoPause.min*M&&d.w+(d.so-d.w)>S.autoPause.nach*M?S.autoPause.min*M-d.p:0;
 const absCredit=k=>{if(!S.abs[k])return 0;const s=S.soll[wdi(fromDk(k))],t=S.absTypeMin[S.abs[k]];return(S.absMin[k]??(t!=null&&s?t:s))*M};
-const hm=ms=>{const s=ms<0?'-':'';ms=Math.abs(ms);return s+pad(Math.floor(ms/H))+':'+pad(Math.floor(ms%H/M))};
-function F(ms,sign){const neg=ms<0,s=neg?'-':sign?'+':'';ms=Math.abs(Math.round(ms/M))*M;const h=Math.floor(ms/H),m=Math.floor(ms%H/M);
+const hm=ms=>{const a=Math.floor(Math.abs(ms)/M);return(ms<0&&a?'-':'')+pad(Math.floor(a/60))+':'+pad(a%60)};
+function F(ms,sign){const v=Math.round(ms/M),s=v<0?'-':sign?'+':'';ms=Math.abs(v)*M;const h=Math.floor(ms/H),m=Math.floor(ms%H/M);
  if(S.look.fmt==='dec')return s+(ms/H).toFixed(2).replace('.',',')+' h';
  if(S.look.fmt==='hm')return s+h+':'+pad(m)+' h';
  return s+(h?h+' Std. ':'')+m+' Min.'}
@@ -998,7 +1014,7 @@ function rStart(live){
  if(r&&so&&pc>=100&&S.celebrated!==k){S.celebrated=k;save();if(S.look.party)celebrate();toast('Soll erreicht 💪')}
  if(live)return;
  applyTiles();
- let bn='';if(false)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-bell"/></svg><span class="grow">Seit ${F(now()-r.s)} eingestempelt. Vergessen auszustempeln?</span><button data-act="stop">Stopp</button></div>`;
+ let bn='';if(r&&dk(r.s)!==k)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-bell"/></svg><span class="grow">Seit ${new Date(r.s).toLocaleDateString('de-AT',{weekday:'long'})} ${clk(r.s)} eingestempelt – vergessen auszustempeln?</span><button data-act="fixend">Ende eintragen</button></div>`;
  else if(w>S.maxDay*M)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-warn"/></svg><span class="grow">Über ${F(S.maxDay*M)} heute – Höchstarbeitszeit überschritten.</span></div>`;
  if(!bn&&S.bkEvery){const last=S.lastBackup||S.since,days=Math.floor((now()-last)/D);if((S.entries.length||S.school.grades.length)&&days>=S.bkEvery&&now()>S.bkSnooze)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-box"/></svg><span class="grow">${S.lastBackup?'Letztes Backup vor '+days+' Tagen':'Noch kein Backup'} – jetzt sichern?</span><button data-act="backup">Sichern</button><button data-act="snooze" aria-label="Später erinnern" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`}
  if(!bn&&LM()){const x=nextExam();if(x&&inDays(x.date)<=2){const s=subj(x.subj);bn=`<button class="banner" data-go="planer" data-school style="width:100%;text-align:left"><svg width="22" height="22" style="flex:none"><use href="#i-plan"/></svg><span class="grow"><b>${esc(x.type)} ${relDay(inDays(x.date))}</b> · ${esc(s?s.name:'')}${x.title?' – '+esc(x.title):''}</span></button>`}}
@@ -1017,7 +1033,7 @@ function countUp(){const k=dk(now()),{w,so}=day(k),pc=so?w/so*100:w?100:0,t0=per
  const f=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);$('#big').innerHTML=hm(w*e).replace(':','<span class="colon">:</span>');$('#pct').textContent=p<1?Math.round(pc*e)+' %':ringLbl(pc,w,so);setRing(pc*e);
   if(p<1)requestAnimationFrame(f);else{counting=false;pr.style.transition=kn.style.transition='';rStart()}};requestAnimationFrame(f)}
 
-function stamp(){pulse();const r=run();if(r){const t=Math.max(r.s,rnd(now(),-1));r.p.forEach(p=>p.e??=t);r.e=t;toast('Ausgestempelt · '+F(work(dk(r.s)))+' heute');if(S.gym.on&&S.gym.ask&&!S.gym.days[dk(now())])setTimeout(gymAsk,1300)}
+function stamp(){pulse();const r=run();if(r){const t=Math.max(r.s,rnd(now(),-1));r.p.forEach(p=>p.e??=t);r.e=t;toast('Ausgestempelt · '+F(work(dk(r.s)))+' heute');const gk=dk(now());if(S.gym.on&&S.gym.ask&&!S.gym.days[gk]&&S.gymAsked!==gk&&work(gk)>=soll(gk)-H){S.gymAsked=gk;setTimeout(gymAsk,1300)}}
  else{S.entries.push({id:now(),s:rnd(now(),1),e:null,p:[],proj:null,note:''});toast('Eingestempelt um '+clk(rnd(now(),1)))}save();rStart()}
 
 /* ---------- Woche ---------- */
@@ -1025,7 +1041,7 @@ function rWoche(){
  const m=weekStart(wOff),[n,y]=kw(m),today=dk(now());let tw=0,ts=0;
  $('#days').innerHTML=WD.map((name,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),{w,so,auto}=day(k),we=!S.soll[i]&&!w;tw+=w;ts+=so;if(i>4&&!w&&!S.abs[k])return'';
   const df=w-so,ab=S.abs[k];
-  return`<button class="day${k===today?' is':''}${we?' we':''}" style="--d:${i}" data-day="${k}"><span class="c">${we?'':ring(so?w/so:w?1:0,k===today&&run()?'var(--a1)':'var(--dr)',20,5)}</span><span><b>${name}</b><span class="d num">${d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}</span>${ab?`<br><span class="tag">${esc(TYPES[ab]||ab)} · ${hm(absCredit(k))}</span>`:''}${auto?`<br><span class="tag" style="background:rgba(123,77,255,.25);color:#d2c4ff">+${Math.round(auto/M)} Min. Auto-Pause</span>`:''}</span>${we?'':`<span class="r num">${F(w)}<small class="${df>=0?'plus':'minus'}">${F(df,true)}</small></span>`}</button>`}).join('');
+  return`<button class="day${k===today?' is':''}${we?' we':''}" style="--d:${i}" data-day="${k}"><span class="c">${we?'':ring(so?w/so:w?1:0,k===today&&run()?'var(--a1)':'var(--dr)',20,5)}</span><span><b>${name}</b><span class="d num">${d.toLocaleDateString('de-AT',{day:'numeric',month:'long'})}${ab?` · ${esc(TYPES[ab]||ab)}`:''}${auto?` · <span class="ap">+${Math.round(auto/M)} Min. Pause</span>`:''}</span></span>${we?'':`<span class="r num">${F(w)}<small class="${df>=0?'plus':'minus'}">${F(df,true)}</small></span>`}</button>`}).join('');
  $('#wRing').innerHTML=ring(ts?tw/ts:0,'var(--wr)')+`<span class="num">${ts?Math.round(tw/ts*100):0}%</span>`;
  $('#wTitle').innerHTML=`Woche ${n}<small>${y}</small>`;
  $('#wSum').innerHTML=`<b>${hm(tw)}</b><small class="${tw>=ts?'plus':'minus'}">${sgnHM(tw-ts)} h</small>`;
@@ -1036,19 +1052,19 @@ function rMonat(){
  $('#mTitle').textContent=b.toLocaleDateString('de-AT',{month:'long',year:'numeric'});
  const days=new Date(b.getFullYear(),b.getMonth()+1,0).getDate(),lead=wdi(b),today=dk(now());
  let c=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<div class="wd">${x}</div>`).join('')+'<div class="cell out"></div>'.repeat(lead);
- let tw=0,ts=0,wd=0,eu=0;const weeks={},pj={};
+ let tw=0,ts=0,dif=0;const wk=[];const f0=dk(S.entries.reduce((a,e)=>Math.min(a,e.s),now()));
  for(let i=1;i<=days;i++){const d=new Date(b.getFullYear(),b.getMonth(),i),k=dk(d),{w,so,es}=day(k),fut=k>today,ab=S.abs[k];
-  if(!fut){tw+=w;ts+=so;if(w)wd++;eu+=earn(k)}
-  es.forEach(e=>{const id=e.proj??0;pj[id]=(pj[id]||0)+((e.e??now())-e.s-pMs(e))});
-  const[wn]=kw(d);weeks[wn]=(weeks[wn]||0)+w;
-  const cls=ab?'ab':fut||(!w&&!so)?'':w>=so?'ok':'lo';
-  c+=`<button style="--i:${i}" class="cell ${cls}${k===today?' is':''}" data-day="${k}"><span>${i}</span><em>${ab?esc((TYPES[ab]||ab).slice(0,6)):w?hm(w):''}</em></button>`}
+  {const[wn]=kw(d);let x=wk.find(z=>z.n===wn);if(!x)wk.push(x={n:wn,w:0,so:0,fut:true});if(!fut){x.w+=w;x.fut=false}x.so+=so}
+  if(!fut){tw+=w;ts+=so;if(k>=f0&&(k<today||es.length&&!run()||ab))dif+=w-so}
+  const cls=ab?'ab':fut||(!w&&!so)||(k<f0&&!w)?'':w>=so?'ok':'lo';
+  c+=`<button style="--i:${i}" class="cell ${cls}${k===today?' is':''}" data-day="${k}"><span>${i}</span><em>${ab?esc(TSHORT[ab]||String(TYPES[ab]||ab).slice(0,6)):w?hm(w):''}</em></button>`}
  $('#cal').innerHTML=c;
+ $('#mWeeks').innerHTML=wk.map((x,i)=>{const pc=x.so?Math.min(1,x.w/x.so):x.w?1:0;return`<div class="mw${x.fut?' fu':''}" style="--i:${i}"><span class="mwk">KW ${x.n}</span><span class="mwb"><i style="--p:${pc};${x.w>=x.so&&x.w?'background:#30d158':''}"></i></span><span class="mwv num">${x.fut?'–':hm(x.w)}<small>/ ${hm(x.so)}</small></span></div>`}).join('');
  const sal=saldo();
- $('#mTiles').innerHTML=`<div><b class="num">${hm(tw)}</b><span>Gearbeitet</span></div><div><b class="num ${tw>=ts?'plus':'minus'}">${sgnHM(tw-ts)}</b><span>Differenz</span></div><button data-act="saldo"><b class="num ${sal>=0?'plus':'minus'}">${sgnHM(sal)}</b><span>Gleitzeit</span></button>`;
+ $('#mTiles').innerHTML=`<div><b class="num">${hm(tw)}</b><span>Gearbeitet</span></div><div><b class="num ${dif>=0?'plus':'minus'}">${sgnHM(dif)}</b><span>Differenz</span></div><button data-act="saldo"><b class="num ${sal>=0?'plus':'minus'}">${sgnHM(sal)}</b><span>Gleitzeit</span></button>`;
 }
 /* ---------- Planer ---------- */
-function dueLbl(d){if(!d)return'';const t=dk(now()),tm=dk(now()+D);if(d<t)return['late','Überfällig · '+fromDk(d).toLocaleDateString('de-AT')];if(d===t)return['soon','Heute'];if(d===tm)return['soon','Morgen'];return['',fromDk(d).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})]}
+function dueLbl(d,done){if(!d)return'';if(done)return['',fromDk(d).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})];const t=dk(now()),tm=dk(now()+D);if(d<t)return['late','Überfällig · '+fromDk(d).toLocaleDateString('de-AT')];if(d===t)return['soon','Heute'];if(d===tm)return['soon','Morgen'];return['',fromDk(d).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})]}
 function rPlaner(){
  if(!S.gym.on&&ptab==='gym'||!LM()&&ptab==='schule')ptab='todo';
  {const t=dk(now()),op=S.todos.filter(x=>!x.d),td=op.filter(x=>x.due===t).length,ov=op.filter(x=>x.due&&x.due<t).length,ex=LM()?nextExam():null;
@@ -1056,9 +1072,9 @@ function rPlaner(){
  requestAnimationFrame(()=>{const b=$('#seg [aria-pressed=true]'),i=$('#segInd');if(b&&b.offsetWidth){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`;i.style.opacity=1}});
  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===ptab));
  $('#pTodo').hidden=ptab!=='todo';$('#pNotiz').hidden=ptab!=='notiz';$('#pSchule').hidden=ptab!=='schule';if(ptab==='schule')rSchule();$('[data-p=schule]').hidden=!LM();$('#segGym').hidden=!S.gym.on;$('#pGym').hidden=ptab!=='gym';if(ptab==='gym')rGym();
- $('#lists').innerHTML=['Alle',...S.lists].map(x=>`<button data-lf="${esc(x)}" aria-pressed="${(lf||'Alle')===x}">${esc(x)}</button>`).join('')+`<button data-hd aria-pressed="${S.hideDone}">Erledigte ausblenden</button>`;
+ $('#lists').innerHTML=['Alle',...S.lists].map(x=>`<button data-lf="${esc(x)}" aria-pressed="${(lf||'Alle')===x}">${esc(x)}</button>`).join('')+`<button data-hd aria-pressed="${S.hideDone}">Erledigte aus</button>`;
  const dv=t=>t.due||'9999';const l=[...S.todos].filter(t=>(!lf||lf==='Alle'||t.list===lf)&&!(S.hideDone&&t.d)).sort((a,b)=>(a.d-b.d)||(dv(a)<dv(b)?-1:dv(a)>dv(b)?1:0)||(b.p-a.p));
- $('#todos').innerHTML=l.length?l.map(t=>{const dl=dueLbl(t.due);return`<div class="row ${t.d?'done':''}"><button data-tg="${t.id}" aria-label="${t.d?'Wieder öffnen':'Erledigen'}" style="min-height:44px;display:grid;place-items:center"><span class="chk${t.id===popId?' pop':''}"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg></span></button><button class="grow txt" data-et="${t.id}" style="text-align:left;min-height:44px"><b>${esc(t.t)}${t.list&&(!lf||lf==='Alle')?`<span class="lt" style="--lc:${({Arbeit:'#0a84ff',Schule:'#ff9f0a',Privat:'#30d158'})[t.list]||'#8e8e93'}">${esc(t.list)}</span>`:''}</b>${dl?`<span class="due ${dl[0]}">${dl[1]}</span>`:''}</button><button class="flag ${t.p?'on':''}" data-pr="${t.id}" aria-label="Wichtig">!</button><button class="x" data-dt="${t.id}" aria-label="Löschen"><svg><use href="#i-x"/></svg></button></div>`}).join(''):'<div class="empty">Keine Aufgaben. Stark.</div>';
+ $('#todos').innerHTML=l.length?l.map(t=>{const dl=dueLbl(t.due,t.d);return`<div class="row ${t.d?'done':''}"><button data-tg="${t.id}" aria-label="${t.d?'Wieder öffnen':'Erledigen'}" style="min-height:44px;display:grid;place-items:center"><span class="chk${t.id===popId?' pop':''}"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg></span></button><button class="grow txt" data-et="${t.id}" style="text-align:left;min-height:44px"><b>${esc(t.t)}${t.list&&(!lf||lf==='Alle')?`<span class="lt" style="--lc:${({Arbeit:'#0a84ff',Schule:'#ff9f0a',Privat:'#30d158'})[t.list]||'#8e8e93'}">${esc(t.list)}</span>`:''}</b>${dl?`<span class="due ${dl[0]}">${dl[1]}</span>`:''}</button><button class="flag ${t.p?'on':''}" data-pr="${t.id}" aria-label="Wichtig">!</button><button class="x" data-dt="${t.id}" aria-label="Löschen"><svg><use href="#i-x"/></svg></button></div>`}).join(''):'<div class="empty">Keine Aufgaben. Stark.</div>';
  const n=S.notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at);
  $('#nlist').innerHTML=n.length?n.map(n=>`<button class="row nrow" data-n="${n.id}"><b>${esc(n.title||'Neue Notiz')}${n.pin?'<span class="npin">Angepinnt</span>':''}</b><span>${new Date(n.at).toLocaleDateString('de-AT',{day:'numeric',month:'short'})} · ${esc(n.body.split('\n')[0]||'Kein Text')}</span></button>`).join(''):'<div class="empty"><b>Noch keine Notizen</b>Tippe auf „Neu“, um eine anzulegen.</div>';
 }
@@ -1244,19 +1260,19 @@ function rSetup(){
   ${navR('i-clock','Arbeitszeit',(wk/H).toLocaleString('de-AT')+' h / Woche','data-set="arbeit"')}
   ${navR('i-scale','Gleitzeit-Konto',sgnHM(saldo())+' h','data-act="saldo"')}
   ${navR('i-cup','Pausen',S.autoPause.on?'Auto · '+S.autoPause.min+' Min.':'Aus','data-set="pausen"')}
-  ${navR('i-cal','Abwesenheiten',Object.keys(S.abs).length||'','data-set="abw"')}
+  ${navR('i-cal','Abwesenheiten',(n=>n?n+' eingetragen':'')(Object.values(S.abs).filter(t=>t!=='feiertag').length),'data-set="abw"')}
   ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-set="urlaub"')}
  </div>
  <div class="sec">Extras</div><div class="grp"><div id="lehrRow">${row('i-list','#ff9f0a','Lehrlings-Modus',`<label class="sw"><input type="checkbox" id="lehrTog" ${LM()?'checked':''} aria-label="Lehrlings-Modus"><i></i></label>`,'Berufsschule, Noten und Tests')}</div>
   ${navR('i-paint','Personalisierung',esc(BG[S.look.bg]||''),'data-set="look"')}
  </div>
  <div class="sec">Daten</div><div class="grp">
-  ${navR('i-box','Backup & Export',S.lastBackup?'vor '+Math.floor((now()-S.lastBackup)/D)+' T.':'noch nie','data-set="daten"')}
+  ${navR('i-box','Backup & Export',S.lastBackup?(n=>n<1?'heute':n<2?'gestern':'vor '+n+' Tagen')(Math.floor((now()-S.lastBackup)/D)):'noch nie','data-set="daten"')}
   ${navR('i-share','App mit Freunden teilen','','id="shApp"')}
   ${navR('i-sun','Was ist neu','Version '+VERSION,'id="news"')}
  </div>
  <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>
- <p class="hint">Stempeluhr ${VERSION} · Deine Daten liegen nur auf diesem Gerät.</p>`;
+ <p class="hint">Stempeluhr ${VERSION} · ${AU?'Deine Daten sind in deinem Konto gesichert.':'Deine Daten liegen nur auf diesem Gerät.'}</p>`;
 }
 /* ---------- Smarte Hilfe (offline, ohne KI-Server) ---------- */
 const FAQ=[
@@ -1350,11 +1366,11 @@ function openFaq(){
      askAI(q,hist).then(a=>{hist.push({role:'user',content:q},{role:'assistant',content:a});t.classList.remove('typing');t.innerHTML='<span class="ai">'+esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+follow();$('#chat').scrollTop=1e6})
       .catch(()=>{t.classList.remove('typing');t.innerHTML=r.length&&r[0][0]>=1.8?answer(r[0][1])+follow():`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`});return}
     if(r.length&&r[0][0]>=1.8)t.innerHTML=answer(r[0][1])+follow()+(r[1]&&r[1][0]>=1.8?`<small>Oder meintest du:</small><button class="chip" data-fq="${r[1][1]}">${FAQ[r[1][1]].q}</button>`:'');
-    else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts. Vielleicht hilft dir eins davon:</span>${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
+    else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts.${AU?' Vielleicht hilft dir eins davon:':' Mit Konto beantwortet dir die KI auch freie Fragen.'}</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
    $('#chat').scrollTop=1e6},500+Math.random()*300)};
  const sug=[run()?'Wann hab ich Feierabend?':'Einstempeln','Wie steht meine Gleitzeit?','Was muss ich noch machen?',...(LM()?['Wann ist mein nächster Test?']:[]),'Wie viel hab ich diese Woche gearbeitet?','Wie viel Urlaub hab ich noch?','Ich hab vergessen zu stempeln'];
  open(`<div class="grab"></div><div class="sh"><h3>Hilfe</h3></div>
- <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich was oder sag mir, was ich tun soll – z. B. „einstempeln“, „Pause“ oder „To-do: Router konfigurieren“.${AU?' Ich bin jetzt eine KI und kenne deine Zeiten, Noten und To-dos.':''}</span><div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
+ <div class="chat" id="chat"><div class="msg bot"><b>Hi${S.profile.name?' '+esc(S.profile.name):''}! 👋</b><span>Frag mich was oder sag mir, was ich tun soll – z. B. „einstempeln“, „Pause“ oder „To-do: Router konfigurieren“.${AU?' Ich bin jetzt eine KI und kenne deine Zeiten, Noten und To-dos.':''}</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden, um die KI zu nutzen →</button>'}<div class="sugg">${sug.map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div></div></div>
  <form class="ask" id="ask"><input id="askIn" type="text" placeholder="Frag etwas …" autocomplete="off" enterkeyhint="send" aria-label="Frage"><button class="sbtn" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button></form>`,
  e=>{const t=e.target;const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
   const a=t.closest('[data-act2]');if(a&&ACT[a.dataset.act2])ACT[a.dataset.act2][1]()});
@@ -1398,19 +1414,19 @@ function openDay(k){
   <div class="erow2"><span class="von">Pause</span><div class="step"><button data-pm="-1" data-id="${e.id}" aria-label="1 Minute weniger Pause" ${e.e?'':'disabled'}>−</button><label class="pmin"><input type="number" inputmode="numeric" min="0" data-pi="${e.id}" value="${pm}" aria-label="Pause in Minuten" ${e.e?'':'disabled'}><span>Min.</span></label><button data-pm="1" data-id="${e.id}" aria-label="1 Minute mehr Pause" ${e.e?'':'disabled'}>+</button></div><span class="dur num">${hm(dur)} h</span></div>
   <div class="erow2"><input class="tx" type="text" data-f="note" value="${esc(e.note)}" placeholder="Notiz (optional)" style="flex:1;max-width:none;text-align:left"><button class="x" data-rm="${e.id}" aria-label="Eintrag löschen"><svg><use href="#i-trash"/></svg></button></div></div>`}).join('')+
   `<p class="hint" id="dSum">${sumTxt()}</p>`:'<div class="empty">Keine Einträge an diesem Tag.</div>')+
-  `<div class="grp" style="margin-top:12px"><button class="row" id="addE">${ico('i-plus','#0a84ff')}<span class="grow">${onDay(k).length?'Weiteren Eintrag hinzufügen':'Standardtag eintragen'}<small>${onDay(k).length?'':S.tpl.s+' – '+S.tpl.e+' · '+S.tpl.p+' Min. Pause'}</small></span></button>
+  `<div class="grp" style="margin-top:12px">${onDay(k).some(x=>!x.e)?'':`<button class="row" id="addE">${ico('i-plus','#0a84ff')}<span class="grow">${onDay(k).length?'Weiteren Eintrag hinzufügen':'Standardtag eintragen'}<small>${onDay(k).length?'':S.tpl.s+' – '+S.tpl.e+' · '+S.tpl.p+' Min. Pause'}</small></span></button>`}
   <label class="row">${ico('i-leaf','#34c759')}<span class="grow">Abwesenheit</span><select class="sl" id="absSel"><option value="">Keine</option>${Object.entries(TYPES).map(([v,l])=>`<option value="${v}" ${S.abs[k]===v?'selected':''}>${l}</option>`).join('')}</select></label>${S.abs[k]?`<label class="row">${ico('i-clock','')}<span class="grow">Zählt als<small>Standard: ${S.absTypeMin[S.abs[k]]!=null?TYPES[S.abs[k]]+' '+hm(S.absTypeMin[S.abs[k]]*M):'dein Soll '+hm(soll(k))}</small></span><input class="tm" type="time" id="absMin" value="${hm(absCredit(k))}"></label>`:''}</div>
   <p class="hint">${S.abs[k]?'Diese Zeit wird als gearbeitet gezählt – z. B. bei Berufsschule die Schulzeit, bei halbem Krankenstand die Hälfte.':'Bei einer Abwesenheit wird der Tag als gearbeitet gezählt – kein Minus.'}</p>`};
  const redraw=()=>{box.innerHTML=html()};
  open(html(),e=>{const pmb=e.target.closest('[data-pm]');if(pmb){const en=S.entries.find(x=>x.id==pmb.dataset.id);if(en&&en.e){const cur=Math.round(pMs(en)/M),m=Math.max(0,Math.min(Math.floor((en.e-en.s)/M),cur+ +pmb.dataset.pm))*M,mid=en.s+(en.e-en.s)/2-m/2;en.p=m?[{s:mid,e:mid+m}]:[];save();const f=box.querySelector(`[data-pi="${en.id}"]`);if(f)f.value=m/M;live()}return}
  const rm=e.target.closest('[data-rm]');if(rm){const sn=snap();S.entries=S.entries.filter(x=>x.id!=rm.dataset.rm);save();redraw();toast('Eintrag gelöscht',sn)}
-  if(e.target.closest('#addE')){const last=onDay(k).at(-1);let s,en,pm;if(last){s=(last.e??now())+30*M;en=s+H;pm=0}else{s=setT(k,S.tpl.s);en=setT(k,S.tpl.e);if(en<=s)en+=D;pm=S.tpl.p*M}const mid=s+(en-s)/2-pm/2;S.entries.push({id:now(),s,e:en,p:pm?[{s:mid,e:mid+pm}]:[],proj:S.curProj||null,note:''});save();redraw();toast(last?'Eintrag hinzugefügt':'Standardtag eingetragen')}},
+  if(e.target.closest('#addE')){const last=onDay(k).at(-1);if(last&&!last.e)return toast('Stempel zuerst aus');let s,en,pm;if(last){s=(last.e??now())+30*M;en=s+H;pm=0}else{s=setT(k,S.tpl.s);en=setT(k,S.tpl.e);if(en<=s)en+=D;pm=S.tpl.p*M}const mid=s+(en-s)/2-pm/2;S.entries.push({id:now(),s,e:en,p:pm?[{s:mid,e:mid+pm}]:[],proj:S.curProj||null,note:''});save();redraw();toast(last?'Eintrag hinzugefügt':'Standardtag eingetragen')}},
  e=>{const t=e.target;if(t.dataset.pi){const en=S.entries.find(x=>x.id==t.dataset.pi);if(en&&en.e){const m=Math.max(0,Math.min(Math.floor((en.e-en.s)/M),Math.round(+t.value||0)))*M,mid=en.s+(en.e-en.s)/2-m/2;en.p=m?[{s:mid,e:mid+m}]:[];t.value=m/M;save();live()}return}
   if(t.id==='absSel'){if(t.value)S.abs[k]=t.value;else{delete S.abs[k];delete S.absMin[k]}save();redraw();return}
   if(t.id==='absMin'){if(t.value){const[hh,mm]=t.value.split(':').map(Number);S.absMin[k]=hh*60+mm;save();live()}return}
   const r=t.closest('[data-e]');if(!r)return;const en=S.entries.find(x=>x.id==r.dataset.e),f=t.dataset.f;
   if(f==='proj')en.proj=+t.value||null;else if(f==='note')en.note=t.value;else{if(!t.value)return;
-   const pm=pMs(en);if(f==='s')en.s=setT(k,t.value);if(f==='e'){en.e=setT(k,t.value);if(en.e<en.s)en.e+=D}
+   const pm=pMs(en);if(f==='s'){const ns=setT(k,t.value);if(en.e?ns>=en.e:ns>now()){t.value=clk(en.s);toast(en.e?'Beginn muss vor dem Ende liegen':'Beginn liegt in der Zukunft');return}en.s=ns}if(f==='e'){en.e=setT(k,t.value);if(en.e<en.s)en.e+=D}
    // Pause bleibt gleich lang und rückt in die Mitte der neuen Zeit
    if(en.e&&pm){const m=Math.min(pm,en.e-en.s),mid=en.s+(en.e-en.s)/2-m/2;en.p=[{s:mid,e:mid+m}]}}
   save();live()});
@@ -1428,7 +1444,7 @@ function openSheet(kind){
   export:()=>head('Export für Backup')+`<textarea class="io" readonly id="cpT">${esc(JSON.stringify(S))}</textarea>`+copyBtn('cpT','Kopier den Text und speicher ihn z. B. in deinen Notizen.'),
   import:()=>head('Backup einspielen')+`<textarea class="io" id="imp" placeholder="Backup-Code hier einfügen…"></textarea><label class="row" style="color:var(--a1);cursor:pointer;margin-top:8px"><input type="file" accept=".json,.txt,application/json,text/plain" data-file="imp" hidden>Backup-Datei auswählen…</label><div class="grp" style="margin-top:12px"><button class="row" id="impGo" style="color:var(--blue)">Wiederherstellen</button></div><p class="hint" id="impMsg">Ersetzt alle aktuellen Daten.</p>`,
   report:()=>{const b=new Date();b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+mOff);return head('Stundenzettel')+`<div style="overflow-x:auto">${report(b)}</div><div class="grp" style="margin-top:14px"><button class="row" data-share="rep" style="color:var(--a1)">${ico('i-box','#0a84ff')}<span class="grow">Teilen / als Datei sichern</span></button><button class="row" data-print style="color:var(--a1)">${ico('i-table','#34c759')}<span class="grow">Drucken / als PDF</span></button></div><p class="hint" id="cpMsg">Ideal für deinen Ausbilder oder die Lohnverrechnung.</p>`},
-  reset:()=>head('App zurücksetzen')+`<p class="hint" style="font-size:16px">Löscht alle Zeiten, To-dos, Notizen und Einstellungen. Danach startet die Einrichtung wie beim ersten Öffnen. Mach vorher ein Backup, wenn du etwas behalten willst.</p><div class="grp"><button class="row danger" id="doReset">${ico('i-trash','#ff453a')}<span class="grow">Alles löschen und neu starten</span></button></div>`,
+  reset:()=>head('App zurücksetzen')+`<p class="hint" style="font-size:16px">Löscht alle Zeiten, To-dos, Notizen und Einstellungen. Danach startet die Einrichtung wie beim ersten Öffnen.${AU?' Du wirst abgemeldet – die Daten in deinem Konto bleiben erhalten.':' Vorher wird automatisch eine Sicherung auf diesem Gerät gemacht.'}</p><div class="grp"><button class="row danger" id="doReset">${ico('i-trash','#ff453a')}<span class="grow">Alles löschen und neu starten</span></button></div>`,
   wipe:()=>head('Zeiten löschen')+`<p class="hint" style="font-size:16px">Wähl aus, was gelöscht wird. Das kann nicht rückgängig gemacht werden.</p><div class="grp"><button class="row danger" data-wipe="time">${ico('i-clock','#ff453a')}Nur Zeiten & Abwesenheiten</button><button class="row danger" data-wipe="all">${ico('i-trash','#ff453a')}Alles inkl. Einstellungen</button></div>`};
  const redraw=()=>{box.innerHTML=V[kind]()};
  open(V[kind](),e=>{const t=e.target;
@@ -1441,10 +1457,10 @@ function openSheet(kind){
   const pc=t.closest('[data-pc]');if(pc){const p=S.projects.find(p=>p.id==pc.closest('[data-pid]').dataset.pid);p.color=COLORS.includes(pc.dataset.pc)?pc.dataset.pc:p.color;save();redraw()}
   const cp=t.closest('[data-copy]');if(cp){if(kind==='export'){S.lastBackup=now();save()}const ta=$('#'+cp.dataset.copy);try{navigator.clipboard.writeText(ta.value).then(()=>$('#cpMsg').textContent='Kopiert ✓',()=>{ta.select();$('#cpMsg').textContent='Text markiert – jetzt kopieren.'})}catch(x){ta.select()}}
   const sh=t.closest('[data-share]');if(sh){if(kind==='export'){S.lastBackup=now();save()}const id=sh.dataset.share;let name,txt,type;if(id==='rep'){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+mOff);name='Stundenzettel-'+b.getFullYear()+'-'+pad(b.getMonth()+1)+'.csv';txt=csvMonth(b);type='text/csv'}else{txt=$('#'+id).value;const isCsv=kind==='csv';name=isCsv?'Arbeitszeiten.csv':'Stempeluhr-Backup-'+dk(now())+'.json';type=isCsv?'text/csv':'application/json'}shareFile(name,txt,type)}
-  if(t.closest('#doReset')){S=DEF();save();applyLook();sheet.classList.remove('on');intro(openOb);return}
+  if(t.closest('#doReset')){keepPrev(true);if(AU)cloud.out();S=DEF();save();applyLook();sheet.classList.remove('on');intro(openOb);return}
   if(t.closest('[data-print]'))printReport();
   if(t.closest('#impGo'))$('#impMsg').textContent=restore($('#imp').value)?'Wiederhergestellt ✓':'Das ist kein gültiges Backup.';
-  const wp=t.closest('[data-wipe]');if(wp){const wsn=snap();if(wp.dataset.wipe==='all'){const p=S.profile;S=DEF();S.profile=p;S.entries=[]}else{S.entries=[];S.abs={};S.absMin={}}save();applyLook();close();toast('Gelöscht',wsn)}
+  const wp=t.closest('[data-wipe]');if(wp){const wsn=snap();keepPrev(true);if(wp.dataset.wipe==='all'){const p=S.profile;S=DEF();S.profile=p;S.entries=[]}else{S.entries=[];S.abs={};S.absMin={}}save();applyLook();close();toast('Gelöscht',wsn)}
  },e=>{const t=e.target;if(t.dataset.at){if(t.value){const[hh,mm]=t.value.split(':').map(Number);S.absTypeMin[t.dataset.at]=hh*60+mm}else delete S.absTypeMin[t.dataset.at];save();const sm=t.closest('.row').querySelector('small');if(sm)sm.textContent=S.absTypeMin[t.dataset.at]!=null?'Zählt immer '+hm(S.absTypeMin[t.dataset.at]*M):'Zählt wie dein Soll';return}if(t.dataset.file){readFile(t,x=>{$('#'+t.dataset.file).value=x;$('#impMsg').textContent=restore(x)?'Wiederhergestellt ✓':'Das ist kein gültiges Backup.'});return}
   if(t.dataset.pn!=null){const p=S.projects.find(p=>p.id==t.closest('[data-pid]').dataset.pid);p.name=t.value.trim()||'Projekt';save()}});
 }
@@ -1492,7 +1508,7 @@ function rGym(){const g=S.gym,t=dk(now()),m=weekStart(0),d0=new Date(),Y=d0.getF
  $('#pGym').innerHTML=`<div class="hero" style="padding-bottom:18px"><div class="gring"><svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cf08a"/><stop offset="1" stop-color="#13a84a"/></linearGradient></defs><circle class="t" cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-pc*100}" style="opacity:${pc?1:0}"/></svg><div><b>${n}/${g.goal}</b><small>diese Woche</small></div></div>
  <button class="gbtn ${g.days[t]?'on':''}" data-gd="${t}"><svg><use href="#${g.days[t]?'i-tick':'i-gym'}"/></svg>${g.days[t]?'Heute: '+esc(g.days[t].t||'Training'):'Training eintragen'}</button></div>
  <div class="gweek">${wk}</div>
- <div class="slbl">${d0.toLocaleDateString('de-AT',{month:'long',year:'numeric'})}</div><div class="gcal">${cal}</div>
+ <div class="slbl">${d0.toLocaleDateString('de-AT',{month:'long',year:'numeric'})}</div><div class="grp gcal">${cal}</div>
  ${(()=>{const L=Object.keys(g.days).sort().reverse().slice(0,8);return L.length?`<div class="slbl">Letzte Trainings</div><div class="grp glog">${L.map(k=>{const v=g.days[k],d=new Date(k+'T12:00');return`<button class="row" data-gd="${k}"><span class="gdate"><b>${d.getDate()}</b><small>${d.toLocaleDateString('de-AT',{weekday:'short'})}</small></span><span class="grow"><b>${esc(v.t||'Training')}</b><span class="gnote">${esc(v.n||'Keine Notiz')}</span></span><svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></button>`}).join('')}</div>`:''})()}
  <div class="grp" style="margin-top:22px"><div class="row"><span class="grow">Wochen im Ziel</span><span class="rowv">${gymStreak()}</span></div><div class="row"><span class="grow">Trainings ${Y}</span><span class="rowv">${yr}</span></div><label class="row"><span class="grow">Wochenziel</span><select class="sl" data-gg>${[1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===g.goal?'selected':''}>${v}× pro Woche</option>`).join('')}</select></label><label class="row"><span class="grow">Nach Feierabend fragen</span><span class="sw"><input type="checkbox" data-ga ${g.ask?'checked':''}><i></i></span></label></div>
  <p class="hint">Tippe auf einen Tag im Kalender, um ein Training einzutragen oder zu bearbeiten.</p>`}
@@ -1634,7 +1650,7 @@ function clean(d){if(!d||typeof d!=='object'||!Array.isArray(d.entries))throw 0;
  if(d.look){if(!(d.look.acc in ACC))d.look.acc='schwarz';if(!(d.look.bg in BG))d.look.bg='schwarz'}
  return d}
 function readFile(inp,cb){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(f)}
-function restore(txt){try{S=merge(DEF(),clean(JSON.parse(String(txt).trim())));S.seen=VERSION;save();applyLook();return true}catch(e){return false}}
+function restore(txt){try{const nx=clean(JSON.parse(String(txt).trim()));keepPrev(true);S=merge(DEF(),nx);S.seen=VERSION;save();applyLook();return true}catch(e){return false}}
 function hol(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;
  const E=new Date(y,mo-1,da),off=n=>{const x=new Date(E);x.setDate(E.getDate()+n);return dk(x)};
  return[`${y}-01-01`,`${y}-01-06`,off(1),`${y}-05-01`,off(39),off(50),off(60),`${y}-08-15`,`${y}-10-26`,`${y}-11-01`,`${y}-12-08`,`${y}-12-25`,`${y}-12-26`]}
@@ -1757,6 +1773,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  const d=e.target.closest('[data-day]');if(d)openDay(d.dataset.day);
  const s=e.target.closest('[data-sheet]');if(s&&!sheet.contains(s))openSheet(s.dataset.sheet);
  if(e.target.closest('[data-act=stop]'))stamp();
+ if(e.target.closest('[data-act=fixend]')){const r=run();if(r)openDay(dk(r.s))}
  if(e.target.closest('[data-act=backup]'))doBackup();
  if(e.target.closest('[data-act=saldo]'))saldoSheet();
  if(e.target.closest('[data-act=cloud]'))cloudSheet();
