@@ -871,6 +871,7 @@ html.upvt::view-transition-old(root){animation:none}
 html.upvt::view-transition-new(root){animation:upreveal 1.15s cubic-bezier(.65,0,.35,1) both}
 @keyframes upreveal{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(120vmax at 50% 50%)}}
 html.wow .aurora{animation:aufade 1.6s ease both}@keyframes aufade{from{opacity:0}}
+html.kb .sheet .box.full{height:calc(100% - 6px);max-height:none;padding-bottom:8px;animation:none}html.kb .sheet .box:not(.full){max-height:calc(100% - 6px)}html.kb .sheet .box .aisugg{display:none}
 </style>
 </head>
 <body>
@@ -2113,6 +2114,8 @@ $('#aibtn').addEventListener('click',openFaq);
  tb.addEventListener('touchmove',e=>{const x=e.touches[0].clientX;if(!on&&Math.abs(x-x0)>12){clearTimeout(tm);start(x)}if(on){e.preventDefault();show(at(x))}},{passive:false});
  tb.addEventListener('touchend',()=>{clearTimeout(tm);if(!on)return;on=false;skip=true;setTimeout(()=>skip=false,400);tb.classList.remove('scrub');const v=TABS[ix];ind.style.transform=`translateX(${ix*100}%)`;if(v!==view)go(v)});
  tb.addEventListener('click',e=>{if(skip){e.stopPropagation();e.preventDefault()}},true)}
+// iPhone-Tastatur: Fenster in den sichtbaren Bereich über der Tastatur setzen, sonst wird das Bild zerteilt
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const kb=innerHeight-vv.height>80,st=sheet.style;document.documentElement.classList.toggle('kb',kb);st.top=kb?vv.offsetTop+'px':'';st.height=kb?vv.height+'px':'';st.bottom=kb?'auto':''};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
