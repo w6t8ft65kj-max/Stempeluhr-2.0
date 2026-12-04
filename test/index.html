@@ -792,8 +792,8 @@ html,body{overflow-x:clip}main{position:relative}.view.peek{display:block!import
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{--w1:#3d7bff;--w2:#8b5cf6;--w3:#ff4fa3;--w4:#22d3ee}
 html:not([data-acc=schwarz]){--w1:var(--a1);--w2:color-mix(in srgb,var(--a1) 55%,#8b5cf6);--w3:color-mix(in srgb,var(--a1) 45%,#ff4fa3);--w4:color-mix(in srgb,var(--a1) 60%,#22d3ee)}
-.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
-html.wow .aurora{display:block}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .9s ease}
+html.wow .aurora{opacity:1}html:not(.wow) .aurora i{animation-play-state:paused}
 .aurora i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;opacity:.26;will-change:transform}
 .aurora i:nth-child(1){background:radial-gradient(circle,var(--w1) 0,transparent 62%);left:-42vmax;top:-38vmax;animation:au1 24s ease-in-out infinite alternate}
 .aurora i:nth-child(2){background:radial-gradient(circle,var(--w2) 0,transparent 62%);right:-48vmax;top:12vh;opacity:.22;animation:au2 28s ease-in-out infinite alternate}
@@ -869,7 +869,6 @@ html.noanim .aurora i,html.noanim .dial::after,html.noanim .go .main::before,htm
 html.upvt::view-transition-old(root){animation:none}
 html.upvt::view-transition-new(root){animation:upreveal 1.15s cubic-bezier(.65,0,.35,1) both}
 @keyframes upreveal{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(120vmax at 50% 50%)}}
-html.wow .aurora{animation:aufade 1.6s ease both}@keyframes aufade{from{opacity:0}}
 html.kb .sheet .box.full{height:calc(100% - 6px);max-height:none;padding-bottom:8px;animation:none}html.kb .sheet .box:not(.full){max-height:calc(100% - 6px)}html.kb .sheet .box .aisugg{display:none}
 
 .aimembtn{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:18px;font-size:17px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.aimembtn b{font-size:13px;color:var(--sub)}
@@ -912,9 +911,6 @@ html.boot .orb i{animation-play-state:paused}
 .dscap.tick b,.dscap.tick span{animation:dstick .5s cubic-bezier(.2,1,.3,1) both}.dscap.tick span{animation-delay:.06s}
 @keyframes dstick{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
 .dsdots{display:flex;gap:6px;justify-content:center;margin-top:8px}.dsdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:all .4s}.dsdots i.on{background:#fff;width:16px}
-html.dsvt::view-transition-old(root){animation:none}
-html.dsvt::view-transition-new(root){animation:dswipe .75s cubic-bezier(.65,0,.35,1) both}
-@keyframes dswipe{from{clip-path:circle(0 at 50% 30%)}to{clip-path:circle(130vmax at 50% 30%)}}
 .dpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dpick button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 8px 12px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .25s,transform .2s}
 .dpick button:active{transform:scale(.96)}.dpick button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 24px -6px rgba(255,255,255,.55)}
@@ -929,6 +925,12 @@ html.fxlock .aibtn,html.fxlock .tabs,html.fxlock main{pointer-events:none!import
 #hello{transition:opacity .35s}html.fxlock #hello,html.fxlock .aibtn{opacity:0!important}
 /* Start: alles kommt gleichzeitig rein, kein Nachzügler beim Start-Knopf */
 #v-start.a>*,#v-start.a .tiles>*,#v-start.a .go,#v-start.a .dial{animation-delay:0s!important}
+.dshow::before{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.dshow::after{content:"";position:absolute;left:50%;top:34%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;opacity:0;pointer-events:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 0 18px 4px var(--fc,#fff),inset 0 0 14px 2px var(--fc,#fff)}
+.dshow.flash::before{animation:dsdip .62s ease-in-out both}.dshow.flash::after{animation:dsring 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dsdip{0%{opacity:0}38%{opacity:.62}100%{opacity:0}}
+@keyframes dsring{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(16)}}
+.dscap{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -1177,7 +1179,7 @@ function saldo(){const first=S.entries.reduce((a,e)=>Math.min(a,e.s),now());cons
  let t=S.startSaldoH*H+range(fromDk(dk(first)),y,k=>work(k)-soll(k));const k=dk(now()),d=day(k);if(d.es.length&&!run())t+=d.w-d.so;return t}
 function urlaub(){const y=new Date().getFullYear(),t=dk(now()),d=Object.keys(S.abs).filter(k=>S.abs[k]==='urlaub'&&k.startsWith(y+'-')).sort(),taken=d.filter(k=>k<=t).length;return{days:d,used:d.length,taken,planned:d.length-taken,rest:S.urlaubTage-d.length}}
 function weekStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-wdi(d)+off*7);return d}
-function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');if(v)v.content=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim);if(L.wow==null)L.wow=true;if(window.UPG==null)window.UPG=!!(S.seen&&S.seen!==VERSION&&parseFloat(S.seen)<7.2);h.classList.toggle('wow',!!L.wow&&!UPG)}
+function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggle('icolor',L.icons==='color');h.classList.toggle('nolbl',!L.labels);h.classList.toggle('sharp',L.corners==='sharp');h.classList.toggle('f-round',L.font==='round');h.classList.toggle('f-mono',L.font==='mono');h.style.setProperty('--rw',{thin:8,n:13,thick:19}[L.ringW]||13);if(/^#[0-9a-f]{6}$/i.test(L.custom||''))h.style.setProperty('--c',L.custom);h.classList.toggle('bigtxt',S.look.size==='l');{const s=S.look.size==='l'?1:.9,v=document.getElementById('vp');const c=`width=device-width,initial-scale=${s},maximum-scale=${s},user-scalable=no,viewport-fit=cover`;if(v&&v.content!==c)v.content=c}h.dataset.acc=S.look.acc;h.dataset.bg=S.look.bg;h.classList.toggle('noanim',!S.look.anim);if(L.wow==null)L.wow=true;if(window.UPG==null)window.UPG=!!(S.seen&&S.seen!==VERSION&&parseFloat(S.seen)<7.2);h.classList.toggle('wow',!!L.wow&&!UPG)}
 
 /* ---------- Start ---------- */
 function ringLbl(pc,w,so){const m=S.look.ring;if(m==='rest')return so>w?'noch '+sgnHM(so-w).slice(1):'Soll erreicht';if(m==='end'){const d=day(dk(now()));if(!d.es.length)return Math.round(pc)+' %';const f=run()?now()+(so-w)+pendPause(d):null;return so>w?(f?'bis '+clk(f):Math.round(pc)+' %'):'fertig ✓'}return Math.round(pc)+' %'}
@@ -1923,10 +1925,10 @@ const DESIGNS=[['Leuchtend','Farblicht & Glow',{wow:true,acc:'schwarz',bg:'schwa
 function designShow(then){const h=document.documentElement;h.classList.add('fxlock');if(h.classList.contains('noanim'))return designPick(then);
  const orig={wow:S.look.wow,acc:S.look.acc,bg:S.look.bg},set=o=>{Object.assign(S.look,o);applyLook()},fx=document.createElement('div');
  fx.className='dshow';fx.innerHTML='<div class="dscap"><small>Neu in 7.3 · Wähl deinen Look</small><b>&nbsp;</b><span>&nbsp;</span><div class="dsdots">'+DESIGNS.map(()=>'<i></i>').join('')+'</div></div>';document.body.appendChild(fx);
- const step=i=>{if(i>=DESIGNS.length){set(orig);fx.classList.add('out');setTimeout(()=>{fx.remove();h.classList.remove('fxlock');designPick(then)},420);return}
+ const step=i=>{if(i>=DESIGNS.length){fx.classList.remove('flash');void fx.offsetWidth;fx.classList.add('flash');setTimeout(()=>set(orig),240);fx.classList.add('out');setTimeout(()=>{fx.remove();h.classList.remove('fxlock');designPick(then)},420);return}
   const[n,sub,o]=DESIGNS[i],go=()=>{set(o);fx.querySelector('b').textContent=n;fx.querySelector('span').textContent=sub;fx.querySelectorAll('.dsdots i').forEach((d,j)=>d.classList.toggle('on',j<=i));const c=fx.querySelector('.dscap');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick')};
-  if(document.startViewTransition){h.classList.add('dsvt');try{document.startViewTransition(go).finished.finally(()=>h.classList.remove('dsvt'))}catch(e){go();h.classList.remove('dsvt')}}else go();
-  setTimeout(()=>step(i+1),1250)};
+  fx.style.setProperty('--fc',o.acc==='schwarz'?(o.wow?'#a78bfa':'#fff'):ACC[o.acc]);fx.classList.remove('flash');void fx.offsetWidth;fx.classList.add('flash');
+  setTimeout(go,i?240:0);setTimeout(()=>step(i+1),1400)};
  requestAnimationFrame(()=>requestAnimationFrame(()=>fx.classList.add('on')));setTimeout(()=>step(0),450)}
 document.addEventListener('keydown',e=>{if(document.documentElement.classList.contains('fxlock')){e.preventDefault();e.stopPropagation()}},true);
 function designPick(then){let sel=DESIGNS.findIndex(d=>d[2].wow===(S.look.wow!==false)&&d[2].acc===S.look.acc&&d[2].bg===S.look.bg),done=false;
