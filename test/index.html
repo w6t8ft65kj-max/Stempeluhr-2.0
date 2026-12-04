@@ -882,6 +882,25 @@ html.boot .dial::after,html.boot .day.is::after,html.boot .go .main::before{opac
 .stil span{font-weight:600;font-size:16px}.stil small{font-size:12px;color:var(--sub)}
 .sp{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px}.sp b{width:44px;height:44px;border-radius:50%;background:#101014}
 .sp-wow{background:conic-gradient(#3d7bff,#8b5cf6,#ff4fa3,#22d3ee,#3d7bff);box-shadow:0 0 18px rgba(139,92,246,.6)}.sp-cl{background:conic-gradient(#fff 0 70%,#3a3a3c 0)}
+
+/* KI-Knopf: Glas-Kugel mit fließendem Farblicht */
+#aibtn.aibtn{width:46px;height:46px;overflow:hidden;isolation:isolate;background:#0b0b12;
+ box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 24px -6px rgba(124,92,255,.55),0 0 30px -8px rgba(255,79,163,.45),0 3px 10px rgba(0,0,0,.5)}
+#aibtn.aibtn::before{content:"";inset:0;z-index:3;border-radius:50%;animation:none;
+ background:radial-gradient(120% 80% at 30% 12%,rgba(255,255,255,.45),rgba(255,255,255,.08) 38%,transparent 55%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -6px 12px rgba(0,0,0,.35)}
+#aibtn.aibtn::after{display:none}
+.orb{position:absolute;inset:0;z-index:0;filter:saturate(1.3)}
+.orb i{position:absolute;width:78%;height:78%;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.orb i:nth-child(1){left:-12%;top:-8%;background:radial-gradient(circle,#2f7bff 0,rgba(47,123,255,0) 68%);animation:orb1 5.5s ease-in-out infinite alternate}
+.orb i:nth-child(2){right:-14%;top:4%;background:radial-gradient(circle,#a855f7 0,rgba(168,85,247,0) 68%);animation:orb2 6.5s ease-in-out infinite alternate}
+.orb i:nth-child(3){left:8%;bottom:-16%;background:radial-gradient(circle,#ff4fa3 0,rgba(255,79,163,0) 68%);animation:orb3 7.5s ease-in-out infinite alternate}
+@keyframes orb1{to{transform:translate(32%,26%) scale(1.15)}}@keyframes orb2{to{transform:translate(-34%,22%) scale(.9)}}@keyframes orb3{to{transform:translate(18%,-34%) scale(1.2)}}
+#aibtn.aibtn svg{position:relative;z-index:2;color:#fff;animation:aitw 4s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+#aibtn.aibtn:active{transform:scale(.86)}
+html:not(.wow) .orb{filter:grayscale(1) brightness(1.15)}
+html:not(.wow) #aibtn.aibtn{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 8px 22px -8px rgba(255,255,255,.3),0 3px 10px rgba(0,0,0,.5)}
+html.noanim .orb i,html.noanim #aibtn.aibtn svg{animation:none}
+html.boot .orb i{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -1001,7 +1020,7 @@ html.boot .dial::after,html.boot .day.is::after,html.boot .go .main::before{opac
 <div class="iname">Stempeluhr</div><div class="ihi">Hallo.</div></div><div class="iskip">Tippen zum Überspringen</div></div>
 <div id="print"></div>
 
-<button class="aibtn" id="aibtn" aria-label="KI-Assistent"><svg width="20" height="20"><use href="#i-spark"/></svg></button>
+<button class="aibtn" id="aibtn" aria-label="KI-Assistent"><span class="orb" aria-hidden="true"><i></i><i></i><i></i></span><svg width="19" height="19"><use href="#i-spark"/></svg></button>
 <script>
 {
 const $=s=>document.querySelector(s);
