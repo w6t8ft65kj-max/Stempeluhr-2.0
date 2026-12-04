@@ -927,6 +927,8 @@ html.dsvt::view-transition-new(root){animation:dswipe .75s cubic-bezier(.65,0,.3
 .dpv[data-w="1"] b{border-color:transparent;background:linear-gradient(#111,#111) padding-box,conic-gradient(var(--c),#8b5cf6,#ff4fa3,var(--c)) border-box;box-shadow:0 0 16px -2px color-mix(in srgb,var(--c) 60%,#8b5cf6)}
 html.fxlock .aibtn,html.fxlock .tabs,html.fxlock main{pointer-events:none!important}
 #hello{transition:opacity .35s}html.fxlock #hello,html.fxlock .aibtn{opacity:0!important}
+/* Start: alles kommt gleichzeitig rein, kein Nachzügler beim Start-Knopf */
+#v-start.a>*,#v-start.a .tiles>*,#v-start.a .go,#v-start.a .dial{animation-delay:0s!important}
 </style>
 </head>
 <body>
