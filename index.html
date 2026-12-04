@@ -792,14 +792,13 @@ html,body{overflow-x:clip}main{position:relative}.view.peek{display:block!import
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{--w1:#3d7bff;--w2:#8b5cf6;--w3:#ff4fa3;--w4:#22d3ee}
 html:not([data-acc=schwarz]){--w1:var(--a1);--w2:color-mix(in srgb,var(--a1) 55%,#8b5cf6);--w3:color-mix(in srgb,var(--a1) 45%,#ff4fa3);--w4:color-mix(in srgb,var(--a1) 60%,#22d3ee)}
-.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none;transition:filter 1.2s ease}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
 html.wow .aurora{display:block}
 .aurora i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;opacity:.26;will-change:transform}
 .aurora i:nth-child(1){background:radial-gradient(circle,var(--w1) 0,transparent 62%);left:-42vmax;top:-38vmax;animation:au1 24s ease-in-out infinite alternate}
 .aurora i:nth-child(2){background:radial-gradient(circle,var(--w2) 0,transparent 62%);right:-48vmax;top:12vh;opacity:.22;animation:au2 28s ease-in-out infinite alternate}
 .aurora i:nth-child(3){background:radial-gradient(circle,var(--w3) 0,transparent 62%);left:-25vmax;bottom:-58vmax;opacity:.16;animation:au3 32s ease-in-out infinite alternate}
 @keyframes au1{to{transform:translate(22vw,12vh) scale(1.12)}}@keyframes au2{to{transform:translate(-18vw,-10vh) scale(.9)}}@keyframes au3{to{transform:translate(16vw,-14vh) scale(1.15)}}
-html.wow[data-view=woche] .aurora{filter:hue-rotate(-35deg)}html.wow[data-view=monat] .aurora{filter:hue-rotate(40deg)}html.wow[data-view=planer] .aurora{filter:hue-rotate(95deg)}html.wow[data-view=setup] .aurora{filter:hue-rotate(-80deg) saturate(.8)}
 html.wow .bg{opacity:.7}
 
 /* Glasrand bekommt farbiges Licht unten rechts */
@@ -809,8 +808,8 @@ html.wow .tiles b{text-shadow:0 0 22px color-mix(in srgb,var(--w2) 55%,transpare
 
 /* Start: farbiger Ring mit Lichthof */
 html.wow .dprog{stroke:url(#wg)}
-html.wow .dial::after{content:"";position:absolute;inset:4%;border-radius:50%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,var(--w1),var(--w2),var(--w3),var(--w4),var(--w1));filter:blur(34px);opacity:.28;animation:wspin 16s linear infinite;transition:opacity .6s}
-html.wow .dial.run::after{opacity:.5}html.wow .dial.pz::after{opacity:.12}
+html.wow .dial::after{content:"";position:absolute;inset:-9%;border-radius:50%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,var(--w1),var(--w2),var(--w3),var(--w4),var(--w1));-webkit-mask:radial-gradient(closest-side,transparent 56%,#000 72%,transparent 100%);mask:radial-gradient(closest-side,transparent 56%,#000 72%,transparent 100%);opacity:.32;animation:wspin 18s linear infinite;transition:opacity .8s;will-change:transform}
+html.wow .dial.run::after{opacity:.55}html.wow .dial.pz::after{opacity:.12}
 html.wow .dial.run .dprog,html.wow .dial.over .dprog{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--w2) 70%,transparent))}
 html.wow .dknob{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px var(--w2))}
 @keyframes wspin{to{transform:rotate(1turn)}}
@@ -828,8 +827,8 @@ html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 18px -2px color-mix(i
 html.wow :is(.view h1,#wTitle){background:linear-gradient(100deg,#fff 30%,color-mix(in srgb,#fff 45%,var(--w2)) 70%,color-mix(in srgb,#fff 40%,var(--w3)));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Woche: heute mit umlaufendem Lichtrand, Ringe im Verlauf */
-html.wow .day.is::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:conic-gradient(from var(--ang),transparent 0 55%,var(--w1) 70%,var(--w3) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wang 4s linear infinite}
-@keyframes wang{to{--ang:1turn}}
+html.wow .day.is::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:linear-gradient(135deg,var(--w1),transparent 38%,transparent 62%,var(--w3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wpulse 2.6s ease-in-out infinite alternate}
+@keyframes wpulse{from{opacity:.35}to{opacity:1}}
 html.wow{--dr:url(#wg);--wr:url(#wg)}
 html.wow .day .c .pg,html.wow #wRing .pg{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--w2) 70%,transparent))}
 
@@ -876,6 +875,55 @@ html.kb .sheet .box.full{height:calc(100% - 6px);max-height:none;padding-bottom:
 .aimembtn{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:18px;font-size:17px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.aimembtn b{font-size:13px;color:var(--sub)}
 .aimem{margin-top:10px;padding:10px 12px;border-radius:14px;font-size:14px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(135deg,rgba(94,92,230,.22),rgba(191,90,242,.14));box-shadow:inset 0 0 0 1px rgba(191,90,242,.3)}
 .obl.sure{color:#ff453a}
+html.boot .dial::after,html.boot .day.is::after,html.boot .go .main::before{opacity:0!important;animation-play-state:paused!important}
+.stil{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stil button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px 12px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .25s,transform .2s}
+.stil button:active{transform:scale(.97)}.stil button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 22px -6px rgba(255,255,255,.5)}
+.stil span{font-weight:600;font-size:16px}.stil small{font-size:12px;color:var(--sub)}
+.sp{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px}.sp b{width:44px;height:44px;border-radius:50%;background:#101014}
+.sp-wow{background:conic-gradient(#3d7bff,#8b5cf6,#ff4fa3,#22d3ee,#3d7bff);box-shadow:0 0 18px rgba(139,92,246,.6)}.sp-cl{background:conic-gradient(#fff 0 70%,#3a3a3c 0)}
+
+/* KI-Knopf: Glas-Kugel mit fließendem Farblicht */
+#aibtn.aibtn{width:46px;height:46px;overflow:hidden;isolation:isolate;background:#0b0b12;
+ box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 24px -6px rgba(124,92,255,.55),0 0 30px -8px rgba(255,79,163,.45),0 3px 10px rgba(0,0,0,.5)}
+#aibtn.aibtn::before{content:"";inset:0;z-index:3;border-radius:50%;animation:none;
+ background:radial-gradient(120% 80% at 30% 12%,rgba(255,255,255,.45),rgba(255,255,255,.08) 38%,transparent 55%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -6px 12px rgba(0,0,0,.35)}
+#aibtn.aibtn::after{display:none}
+.orb{position:absolute;inset:0;z-index:0;filter:saturate(1.3)}
+.orb i{position:absolute;width:78%;height:78%;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.orb i:nth-child(1){left:-12%;top:-8%;background:radial-gradient(circle,#2f7bff 0,rgba(47,123,255,0) 68%);animation:orb1 5.5s ease-in-out infinite alternate}
+.orb i:nth-child(2){right:-14%;top:4%;background:radial-gradient(circle,#a855f7 0,rgba(168,85,247,0) 68%);animation:orb2 6.5s ease-in-out infinite alternate}
+.orb i:nth-child(3){left:8%;bottom:-16%;background:radial-gradient(circle,#ff4fa3 0,rgba(255,79,163,0) 68%);animation:orb3 7.5s ease-in-out infinite alternate}
+@keyframes orb1{to{transform:translate(32%,26%) scale(1.15)}}@keyframes orb2{to{transform:translate(-34%,22%) scale(.9)}}@keyframes orb3{to{transform:translate(18%,-34%) scale(1.2)}}
+#aibtn.aibtn svg{position:relative;z-index:2;color:#fff;animation:aitw 4s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+#aibtn.aibtn:active{transform:scale(.86)}
+html:not(.wow) .orb{filter:grayscale(1) brightness(1.15)}
+html:not(.wow) #aibtn.aibtn{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 8px 22px -8px rgba(255,255,255,.3),0 3px 10px rgba(0,0,0,.5)}
+html.noanim .orb i,html.noanim #aibtn.aibtn svg{animation:none}
+html.boot .orb i{animation-play-state:paused}
+
+/* Design-Show 7.3 */
+.dshow{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 108px);z-index:60;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(20px) scale(.96);transition:opacity .45s,transform .55s cubic-bezier(.2,1.2,.3,1)}
+.dshow.on{opacity:1;transform:none}.dshow.out{opacity:0;transform:translateY(10px) scale(.96)}
+.dscap{min-width:240px;padding:14px 22px 12px;border-radius:24px;text-align:center;display:flex;flex-direction:column;gap:2px;background:rgba(20,20,26,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 50px rgba(0,0,0,.5)}
+.dscap small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+.dscap b{font-size:26px;letter-spacing:-.02em}.dscap span{font-size:14px;color:rgba(255,255,255,.75)}
+.dscap.tick b,.dscap.tick span{animation:dstick .5s cubic-bezier(.2,1,.3,1) both}.dscap.tick span{animation-delay:.06s}
+@keyframes dstick{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
+.dsdots{display:flex;gap:6px;justify-content:center;margin-top:8px}.dsdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:all .4s}.dsdots i.on{background:#fff;width:16px}
+html.dsvt::view-transition-old(root){animation:none}
+html.dsvt::view-transition-new(root){animation:dswipe .75s cubic-bezier(.65,0,.35,1) both}
+@keyframes dswipe{from{clip-path:circle(0 at 50% 30%)}to{clip-path:circle(130vmax at 50% 30%)}}
+.dpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dpick button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 8px 12px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .25s,transform .2s}
+.dpick button:active{transform:scale(.96)}.dpick button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 24px -6px rgba(255,255,255,.55)}
+.dpick span{font-weight:600;font-size:15px}.dpick small{font-size:12px;color:var(--sub);text-align:center}
+.dpick button:last-child:nth-child(odd){grid-column:1/-1}
+.dpv{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;background:radial-gradient(circle at 30% 20%,#34343c,#0c0c10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dpv[data-bgv=nacht]{background:radial-gradient(circle at 30% 20%,#33307a,#0b0b26)}.dpv[data-bgv=ozean]{background:radial-gradient(circle at 30% 20%,#137a8c,#04161f)}
+.dpv[data-bgv=sunset]{background:radial-gradient(circle at 30% 20%,#ff8f4c,#4a1d4a 75%)}.dpv[data-bgv=oled]{background:#000}
+.dpv b{width:46px;height:46px;border-radius:50%;border:5px solid var(--c)}
+.dpv[data-w="1"] b{border-color:transparent;background:linear-gradient(#111,#111) padding-box,conic-gradient(var(--c),#8b5cf6,#ff4fa3,var(--c)) border-box;box-shadow:0 0 16px -2px color-mix(in srgb,var(--c) 60%,#8b5cf6)}
 </style>
 </head>
 <body>
@@ -995,13 +1043,13 @@ html.kb .sheet .box.full{height:calc(100% - 6px);max-height:none;padding-bottom:
 <div class="iname">Stempeluhr</div><div class="ihi">Hallo.</div></div><div class="iskip">Tippen zum Überspringen</div></div>
 <div id="print"></div>
 
-<button class="aibtn" id="aibtn" aria-label="KI-Assistent"><svg width="20" height="20"><use href="#i-spark"/></svg></button>
+<button class="aibtn" id="aibtn" aria-label="KI-Assistent"><span class="orb" aria-hidden="true"><i></i><i></i><i></i></span><svg width="19" height="19"><use href="#i-spark"/></svg></button>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='tag-stempel-v4';
-const M=6e4,H=36e5,D=864e5,VERSION='7.2';
+const M=6e4,H=36e5,D=864e5,VERSION='7.3';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -1237,7 +1285,8 @@ const SET={
  pausen:['Pausen',()=>`<div class="grp">${row('i-cup','','Mindestpause',tog('autoPause.on'),'Kürzere Pausen werden automatisch aufgerundet')}${S.autoPause.on?row('i-cup','','Aufrunden auf',selI('autoPause.min',[15,20,30,45,60].map(m=>[m,m+' Min.'])))+row('i-clock','','Gilt ab',selI('autoPause.nach',[[0,'Immer'],...[4,5,6,7,8].map(x=>[x*60,x+' Std. Arbeit'])])):''}</div><p class="hint">${S.autoPause.on?`Beispiel: Du stempelst nur 30 Min. Pause – die App zählt ${S.autoPause.min} Min.${S.autoPause.nach?' (ab '+S.autoPause.nach/60+' Std. Arbeit)':''}`:'Aus: Es zählt genau die Pause, die du stempelst.'}</p>`],
  urlaub:['Urlaub',()=>{const u=urlaub();return`<div class="grp">${row('i-palm','','Urlaubstage pro Jahr',numI('urlaubTage',0,60,1))}<div class="row"><span class="grow">Genommen ${new Date().getFullYear()}</span><span class="val">${u.used} Tage</span></div><div class="row"><span class="grow">Übrig</span><span class="val">${u.rest} Tage</span></div></div><p class="hint">Urlaub trägst du bei einem Tag unter „Abwesenheit“ ein.</p>`}],
  erinnerung:['Erinnerungen',()=>`<div class="grp">${row('i-bell','','Hinweis bei langem Einstempeln',tog('remind.on'))}${S.remind.on?row('i-clock','','Nach',selI('remind.h',[8,9,10,11,12].map(x=>[x,x+' Std.']))):''}</div><p class="hint">Der Hinweis erscheint in der App, wenn du sie öffnest.</p>`],
- look:['Personalisierung',()=>`<div class="sec" style="margin-top:0">Farbe</div><div class="grp" style="padding:16px"><div class="acc" style="gap:12px">${Object.entries(ACC).filter(([k])=>k!=='eigene').map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:38px;height:38px"></button>`).join('')}<label class="cpick" aria-pressed="${S.look.acc==='eigene'}" style="--c:${S.look.custom}"><input type="color" data-cpick value="${S.look.custom}" aria-label="Eigene Farbe"></label></div><p class="hint" style="margin:10px 0 0">Der Regenbogen-Kreis = deine eigene Farbe.</p></div>
+ look:['Personalisierung',()=>`<div class="sec" style="margin-top:0">Darstellung</div><div class="stil"><button data-stil="wow" aria-pressed="${S.look.wow!==false}"><i class="sp sp-wow"><b></b></i><span>Leuchtend</span><small>Farblicht & Glow</small></button><button data-stil="classic" aria-pressed="${S.look.wow===false}"><i class="sp sp-cl"><b></b></i><span>Klassisch</span><small>Schwarz-Weiß wie früher</small></button></div>
+  <div class="sec">Farbe</div><div class="grp" style="padding:16px"><div class="acc" style="gap:12px">${Object.entries(ACC).filter(([k])=>k!=='eigene').map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:38px;height:38px"></button>`).join('')}<label class="cpick" aria-pressed="${S.look.acc==='eigene'}" style="--c:${S.look.custom}"><input type="color" data-cpick value="${S.look.custom}" aria-label="Eigene Farbe"></label></div><p class="hint" style="margin:10px 0 0">Der Regenbogen-Kreis = deine eigene Farbe.</p></div>
   <div class="sec">Hintergrund</div><div class="grp">${Object.entries(BG).map(([k,l])=>`<button class="row" data-bgk="${k}"><span class="grow">${l}</span>${S.look.bg===k?'<span style="color:var(--a1);font-weight:600">✓</span>':''}</button>`).join('')}</div>
   <div class="sec">Stil</div><div class="grp">${row('i-paint','','Symbole',selI('look.icons',[['mono','Schwarz-Weiß'],['color','Farbig (wie iOS)']]))}${row('i-paint','','Schrift',selI('look.font',[['sys','Standard'],['round','Rund'],['mono','Digital-Uhr']]))}${row('i-paint','','Ecken',selI('look.corners',[['round','Rund'],['sharp','Kantiger']]))}${row('i-clock','','Ring-Dicke',selI('look.ringW',[['thin','Dünn'],['n','Normal'],['thick','Dick']]))}${row('i-list','','Beschriftung in der Tab-Leiste',tog('look.labels'))}</div>
   <div class="sec">Startseite</div><div class="grp">${row('i-sun','','Begrüßung',tog('look.greet'))}${S.look.greet?row('i-sun','','Eigener Text',txtI('look.greetTxt','z. B. Let’s go'),'Leer = Guten Morgen, Mahlzeit …'):''}${row('i-clock','','Im Ring anzeigen',selI('look.ring',[['pct','Prozent'],['rest','Restzeit'],['end','Feierabend']]))}${row('i-spark','','Feier bei 100 %',tog('look.party'))}${row('i-logo','','Intro beim Öffnen',tog('look.intro'))}${row('i-gym','','Gym-Modus',tog('gym.on'))}</div>
@@ -1374,6 +1423,7 @@ function openSet(key){const[title,body]=SET[key];
  const draw=()=>{const y=box.scrollTop;box.innerHTML=head(title)+body();box.scrollTop=y};
  open(head(title)+body(),e=>{const t=e.target;
   const a=t.closest('button[data-acc]');if(a){S.look.acc=a.dataset.acc;save();applyLook();draw();return}
+  const st=t.closest('[data-stil]');if(st){const c=st.dataset.stil==='classic';S.look.wow=!c;if(c)S.look.acc='schwarz';save();applyLook();draw();return}
   const b=t.closest('[data-bgk]');if(b){S.look.bg=b.dataset.bgk;save();applyLook();draw();return}
   const pr=t.closest('[data-pre]');if(pr){const v=pr.dataset.pre;S.soll=v==='iv'?[495,495,495,495,330,0,0]:[+v,+v,+v,+v,+v,0,0];save();draw();toast('Arbeitszeit übernommen');return}
   if(t.closest('[data-nopic]')){delete S.profile.pic;save();draw();return}
@@ -1816,6 +1866,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'7.3',d:'4. Dezember 2026',big:true,tag:'Dein Look',items:[['i-paint','Wähl deinen Look','7 Designs zum Durchprobieren – Leuchtend, Klassisch in Schwarz-Weiß wie früher, Ozean, Sonnenuntergang und mehr.','set:look','Darstellung'],['i-spark','KI mit Gedächtnis','Sag „Merk dir …“ – die KI merkt sich, was dir wichtig ist. Alles einsehbar über 🧠 im Assistenten.','mem'],['i-spark','Neuer KI-Knopf','Eine Glas-Kugel mit fließendem Farblicht.'],['i-play','Flüssiger','Start und Tab-Wechsel laufen ruckelfrei, und die Tastatur zerteilt das Bild nicht mehr.'],['i-list','Aufgeräumt','Das Wischen zwischen den Seiten ist weg – gewechselt wird über die Tab-Leiste.']]},
  {v:'7.2',d:'3. Dezember 2026',big:true,tag:'Das KI-Update',items:[['i-paint','Leucht-Effekte','Farbiges Licht im Hintergrund, ein leuchtender Ring mit Farbverlauf und Glas mit Lichtkanten. Abschaltbar unter Personalisierung.','set:look','Leucht-Effekte'],['i-mic','Sprach-Assistent','Halt im Assistenten das Mikrofon gedrückt und sag z. B. „Stempel mich ein“ oder „Trag Mathe-Test am Freitag ein“ – die KI erledigt es. Mit Rückgängig-Knopf.','aimic'],['i-cam','Foto statt Abtippen','Fotografier Stundenplan, Testplan oder Notenblatt – die KI erkennt Tests, Noten und Aufgaben und trägt sie für dich ein.','aicam'],['i-spark','KI schreibt dein Berichtsheft','Ein Tipp und die Woche ist ausgefüllt – aus deinen Notizen, Projekten und Schultagen. Was du schon geschrieben hast, bleibt.','bhai'],['i-share','Freunde-Modus','Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – mit Gym-Challenge für die Woche.','fr'],['i-restore','Zuverlässigere KI','Ist die KI gerade überlastet, probiert sie es automatisch nochmal.']]},
  {v:'7.1',d:'3. Dezember 2026',items:[['i-play','Flüssiger','Seiten gleiten beim Wechseln aus der richtigen Richtung, Fenster öffnen und schließen ohne Ruckeln – und es spart Akku.'],['i-logo','Start-Animation repariert','Der Ring zählt beim Öffnen einmal sauber hoch, ohne zurückzuspulen.'],['i-restore','Schutz für deine Daten','Bevor Daten aus dem Konto übernommen werden, macht die App eine Sicherheitskopie. Unter Konto & Sync kannst du den vorherigen Stand wiederherstellen.','cloud']]},
  {v:'7.0',d:'3. Dezember 2026',big:true,items:[['i-restore','Konto & Sync','Melde dich mit Google an. Deine Daten sind dann gesichert und auf all deinen Geräten gleich.','cloud'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist. Einschalten unter Einstellungen.','notify'],['i-spark','Smarte Hilfe mit KI','Wenn du angemeldet bist, beantwortet eine KI deine Fragen und kennt dabei deine Zeiten, Noten und To-dos.','faq'],['i-list','Berichtsheft','Unter Woche schreibst du pro Tag kurz rein, was du gemacht hast. Daraus wird dein Ausbildungsnachweis als PDF.','bh'],['i-list','Lehrlings-Modus','Kein Lehrling? Unter Einstellungen → Extras schaltest du Berufsschule, Noten und Tests einfach aus.','lehr'],['i-gym','Gym-Modus','Im Planer unter Gym: Wochenziel setzen, Trainings eintragen und nach Feierabend fragt dich die App, ob Training ansteht.','gym']]},
@@ -1845,7 +1896,7 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
  const spot=k=>{if(!k)return;const r=[...document.querySelectorAll('#box .row')].find(x=>x.textContent.includes(k));if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}};
  const gd=$('#tguide'),dot=gd.querySelector('.tdot'),svg=gd.querySelector('svg'),rc=gd.querySelector('rect');
  const gOff=()=>pointAt.stop();
- const G=a=>a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
+ const G=a=>a==='mem'?['start','#aibtn']:a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
  // Finger fährt hin, Rand wird umkreist, dann automatisch gedrückt
  const guide=(a,then)=>{const g=G(a);if(!g)return then();if(view!==g[0])go(g[0]);
   later(()=>{const el=typeof g[1]==='string'?document.querySelector(g[1]):g[1]();if(!el)return then();pointAt(el,true,then)},view!==g[0]?120:380)};
@@ -1858,7 +1909,23 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
  bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;if(i<steps.length)step();else{end();setTimeout(celebrate,400)}};
  root.classList.add('touring');step()}
 // Update-Übergang: erst die alte Optik, dann bricht die neue von der Mitte aus durch
-const newsIn=()=>window.UPG&&!document.documentElement.classList.contains('noanim')?upgradeFx(openNews):(window.UPG=false,applyLook(),openNews());
+const newsIn=()=>{const pick=S.seen&&parseFloat(S.seen)<7.3?()=>designShow(openNews):openNews;
+ window.UPG&&!document.documentElement.classList.contains('noanim')?upgradeFx(pick):(window.UPG=false,applyLook(),pick())};
+const DESIGNS=[['Leuchtend','Farblicht & Glow',{wow:true,acc:'schwarz',bg:'schwarz'}],['Klassisch','Schwarz-Weiß wie früher',{wow:false,acc:'schwarz',bg:'schwarz'}],['Ozean','Blau & tief',{wow:true,acc:'blau',bg:'ozean'}],['Sonnenuntergang','Warm & golden',{wow:true,acc:'orange',bg:'sunset'}],['Nacht','Violett & ruhig',{wow:true,acc:'violett',bg:'nacht'}],['Türkis','Frisch & klar',{wow:true,acc:'tuerkis',bg:'schwarz'}],['OLED','Tiefschwarz, spart Akku',{wow:false,acc:'schwarz',bg:'oled'}]];
+// Zeigt alle Designs nacheinander live auf der App, danach die Auswahl
+function designShow(then){const h=document.documentElement;if(h.classList.contains('noanim'))return designPick(then);
+ const orig={wow:S.look.wow,acc:S.look.acc,bg:S.look.bg},set=o=>{Object.assign(S.look,o);applyLook()},fx=document.createElement('div');
+ fx.className='dshow';fx.innerHTML='<div class="dscap"><small>Neu in 7.3 · Wähl deinen Look</small><b>&nbsp;</b><span>&nbsp;</span><div class="dsdots">'+DESIGNS.map(()=>'<i></i>').join('')+'</div></div>';document.body.appendChild(fx);
+ const step=i=>{if(i>=DESIGNS.length){set(orig);fx.classList.add('out');setTimeout(()=>{fx.remove();designPick(then)},420);return}
+  const[n,sub,o]=DESIGNS[i],go=()=>{set(o);fx.querySelector('b').textContent=n;fx.querySelector('span').textContent=sub;fx.querySelectorAll('.dsdots i').forEach((d,j)=>d.classList.toggle('on',j<=i));const c=fx.querySelector('.dscap');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick')};
+  if(document.startViewTransition){h.classList.add('dsvt');try{document.startViewTransition(go).finished.finally(()=>h.classList.remove('dsvt'))}catch(e){go();h.classList.remove('dsvt')}}else go();
+  setTimeout(()=>step(i+1),1250)};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>fx.classList.add('on')));setTimeout(()=>step(0),450)}
+function designPick(then){let sel=DESIGNS.findIndex(d=>d[2].wow===(S.look.wow!==false)&&d[2].acc===S.look.acc&&d[2].bg===S.look.bg),done=false;
+ const fin=()=>{if(done)return;done=true;save();close();setTimeout(then,380)};
+ const draw=()=>head('Wähl deinen Look')+`<p class="hint" style="margin:-4px 0 14px">Tipp ein Design an – du siehst es sofort. Ändern kannst du es jederzeit unter Einstellungen → Personalisierung.</p><div class="dpick">${DESIGNS.map(([n,sub,o],i)=>`<button data-dp="${i}" aria-pressed="${i===sel}"><i class="dpv" data-w="${o.wow?1:0}" data-bgv="${o.bg}" style="--c:${o.acc==='schwarz'?'#fff':ACC[o.acc]}"><b></b></i><span>${n}</span><small>${sub}</small></button>`).join('')}</div><button class="obb" data-dpok style="margin-top:18px">${sel<0?'Meins behalten':'Übernehmen'}</button>`;
+ open(draw(),e=>{const b=e.target.closest('[data-dp]');if(b){sel=+b.dataset.dp;Object.assign(S.look,DESIGNS[sel][2]);applyLook();save();const y=box.scrollTop;box.innerHTML=draw();box.scrollTop=y;return}
+  if(e.target.closest('[data-dpok]'))fin()})}
 function memSheet(){const M=S.aimem||(S.aimem=[]);
  const draw=()=>`${head('Gedächtnis')}<p class="hint" style="margin:-4px 0 14px">Das merkt sich die KI über dich und nutzt es bei jeder Antwort. Sag einfach „Merk dir, dass …“ oder „Vergiss …“.</p>
  <form class="ask" id="memAdd"><input id="memIn" type="text" placeholder="Etwas zum Merken hinzufügen" maxlength="200" autocomplete="off"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18"><use href="#i-plus"/></svg></button></form>
@@ -1876,7 +1943,7 @@ function upgradeFx(then){const h=document.documentElement,fx=document.createElem
 function openNews(){const c=NEWS=S.seen&&parseFloat(S.seen)<7?CHANGELOG.find(x=>x.v==='7.0'):CHANGELOG[0];
  ob.innerHTML=(c.big?`<div class="card wnc wnbig" style="--c:${Math.min(c.items.length,4)}"><div class="wnhero"><div class="wnglow"></div><div class="wnorb"></div><div class="wnnum">${c.v}</div>${'<i class="wnsp"></i>'.repeat(6)}<div class="wntag">${c.tag||'Das größte Update'}</div></div><h2>Neu in Stempeluhr</h2><div class="wnv">${esc(c.d)}</div>`:`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>`)+`
  <div class="wnl">${c.items.slice(0,4).map(([i,t,d,a],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
- ${c.items.length>4?`<details class="wnmore"><summary>und ${c.items.length-4} weitere Neuerungen</summary><div class="wnl" style="margin-top:14px">${c.items.slice(4).map(([i,t,d])=>`<div class="wni"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></details>`:''}
+ ${c.items.length>4?`<details class="wnmore"><summary>und ${c.items.length-4} weitere ${c.items.length-4>1?"Neuerungen":"Neuerung"}</summary><div class="wnl" style="margin-top:14px">${c.items.slice(4).map(([i,t,d])=>`<div class="wni"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></details>`:''}
  ${c.items.some(x=>x[3]&&ACT[x[3]])?`<button class="obb" data-wntour>Neuerungen ansehen</button><button class="obl" data-wn>Überspringen</button>`:`<button class="obb" data-wn>Los geht's</button>`}</div>`;ob.classList.add('on');document.documentElement.classList.add('lock');ob.scrollTop=0}
 function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>`;
  const P=[['462','38,5 Std. pro Woche','Mo–Fr 7:42 – typisch für Lehrlinge'],['480','40 Std. pro Woche','Mo–Fr 8:00'],['iv','38,5 Std., Freitag kurz','Mo–Do 8:15, Fr 5:30'],['240','20 Std. Teilzeit','Mo–Fr 4:00']];
@@ -2133,11 +2200,11 @@ $('#aibtn').addEventListener('click',openFaq);
  tb.addEventListener('touchend',()=>{clearTimeout(tm);if(!on)return;on=false;skip=true;setTimeout(()=>skip=false,400);tb.classList.remove('scrub');const v=TABS[ix];ind.style.transform=`translateX(${ix*100}%)`;if(v!==view)go(v)});
  tb.addEventListener('click',e=>{if(skip){e.stopPropagation();e.preventDefault()}},true)}
 // iPhone-Tastatur: Fenster in den sichtbaren Bereich über der Tastatur setzen, sonst wird das Bild zerteilt
-if(window.visualViewport){const vv=visualViewport,fit=()=>{const kb=innerHeight-vv.height>80,st=sheet.style;document.documentElement.classList.toggle('kb',kb);st.top=kb?vv.offsetTop+'px':'';st.height=kb?vv.height+'px':'';st.bottom=kb?'auto':''};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.activeElement,kb=innerHeight-vv.height>80&&!!ae&&ae.matches('input:not([type=color]):not([type=checkbox]):not([type=range]),textarea,[contenteditable=true]'),st=sheet.style;document.documentElement.classList.toggle('kb',kb);st.top=kb?vv.offsetTop+'px':'';st.height=kb?vv.height+'px':'';st.bottom=kb?'auto':''};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');if(first){go0();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();if(S.seen!==VERSION)setTimeout(newsIn,700)});else{go0();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();unboot();if(S.seen!==VERSION)setTimeout(newsIn,700)});else{go0();unboot();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>

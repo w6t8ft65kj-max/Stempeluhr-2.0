@@ -901,6 +901,29 @@ html:not(.wow) .orb{filter:grayscale(1) brightness(1.15)}
 html:not(.wow) #aibtn.aibtn{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 8px 22px -8px rgba(255,255,255,.3),0 3px 10px rgba(0,0,0,.5)}
 html.noanim .orb i,html.noanim #aibtn.aibtn svg{animation:none}
 html.boot .orb i{animation-play-state:paused}
+
+/* Design-Show 7.3 */
+.dshow{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 108px);z-index:60;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(20px) scale(.96);transition:opacity .45s,transform .55s cubic-bezier(.2,1.2,.3,1)}
+.dshow.on{opacity:1;transform:none}.dshow.out{opacity:0;transform:translateY(10px) scale(.96)}
+.dscap{min-width:240px;padding:14px 22px 12px;border-radius:24px;text-align:center;display:flex;flex-direction:column;gap:2px;background:rgba(20,20,26,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 50px rgba(0,0,0,.5)}
+.dscap small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+.dscap b{font-size:26px;letter-spacing:-.02em}.dscap span{font-size:14px;color:rgba(255,255,255,.75)}
+.dscap.tick b,.dscap.tick span{animation:dstick .5s cubic-bezier(.2,1,.3,1) both}.dscap.tick span{animation-delay:.06s}
+@keyframes dstick{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
+.dsdots{display:flex;gap:6px;justify-content:center;margin-top:8px}.dsdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:all .4s}.dsdots i.on{background:#fff;width:16px}
+html.dsvt::view-transition-old(root){animation:none}
+html.dsvt::view-transition-new(root){animation:dswipe .75s cubic-bezier(.65,0,.35,1) both}
+@keyframes dswipe{from{clip-path:circle(0 at 50% 30%)}to{clip-path:circle(130vmax at 50% 30%)}}
+.dpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dpick button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 8px 12px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .25s,transform .2s}
+.dpick button:active{transform:scale(.96)}.dpick button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 24px -6px rgba(255,255,255,.55)}
+.dpick span{font-weight:600;font-size:15px}.dpick small{font-size:12px;color:var(--sub);text-align:center}
+.dpick button:last-child:nth-child(odd){grid-column:1/-1}
+.dpv{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;background:radial-gradient(circle at 30% 20%,#34343c,#0c0c10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dpv[data-bgv=nacht]{background:radial-gradient(circle at 30% 20%,#33307a,#0b0b26)}.dpv[data-bgv=ozean]{background:radial-gradient(circle at 30% 20%,#137a8c,#04161f)}
+.dpv[data-bgv=sunset]{background:radial-gradient(circle at 30% 20%,#ff8f4c,#4a1d4a 75%)}.dpv[data-bgv=oled]{background:#000}
+.dpv b{width:46px;height:46px;border-radius:50%;border:5px solid var(--c)}
+.dpv[data-w="1"] b{border-color:transparent;background:linear-gradient(#111,#111) padding-box,conic-gradient(var(--c),#8b5cf6,#ff4fa3,var(--c)) border-box;box-shadow:0 0 16px -2px color-mix(in srgb,var(--c) 60%,#8b5cf6)}
 </style>
 </head>
 <body>
@@ -1026,7 +1049,7 @@ html.boot .orb i{animation-play-state:paused}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='tag-stempel-test';try{if(!localStorage.getItem(KEY)&&localStorage.getItem('tag-stempel-v4'))localStorage.setItem(KEY,localStorage.getItem('tag-stempel-v4'))}catch(e){}
-const M=6e4,H=36e5,D=864e5,VERSION='7.2';
+const M=6e4,H=36e5,D=864e5,VERSION='7.3';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -1844,6 +1867,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'7.3',d:'4. Dezember 2026',big:true,tag:'Dein Look',items:[['i-paint','Wähl deinen Look','7 Designs zum Durchprobieren – Leuchtend, Klassisch in Schwarz-Weiß wie früher, Ozean, Sonnenuntergang und mehr.','set:look','Darstellung'],['i-spark','KI mit Gedächtnis','Sag „Merk dir …“ – die KI merkt sich, was dir wichtig ist. Alles einsehbar über 🧠 im Assistenten.','mem'],['i-spark','Neuer KI-Knopf','Eine Glas-Kugel mit fließendem Farblicht.'],['i-play','Flüssiger','Start und Tab-Wechsel laufen ruckelfrei, und die Tastatur zerteilt das Bild nicht mehr.'],['i-list','Aufgeräumt','Das Wischen zwischen den Seiten ist weg – gewechselt wird über die Tab-Leiste.']]},
  {v:'7.2',d:'3. Dezember 2026',big:true,tag:'Das KI-Update',items:[['i-paint','Leucht-Effekte','Farbiges Licht im Hintergrund, ein leuchtender Ring mit Farbverlauf und Glas mit Lichtkanten. Abschaltbar unter Personalisierung.','set:look','Leucht-Effekte'],['i-mic','Sprach-Assistent','Halt im Assistenten das Mikrofon gedrückt und sag z. B. „Stempel mich ein“ oder „Trag Mathe-Test am Freitag ein“ – die KI erledigt es. Mit Rückgängig-Knopf.','aimic'],['i-cam','Foto statt Abtippen','Fotografier Stundenplan, Testplan oder Notenblatt – die KI erkennt Tests, Noten und Aufgaben und trägt sie für dich ein.','aicam'],['i-spark','KI schreibt dein Berichtsheft','Ein Tipp und die Woche ist ausgefüllt – aus deinen Notizen, Projekten und Schultagen. Was du schon geschrieben hast, bleibt.','bhai'],['i-share','Freunde-Modus','Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – mit Gym-Challenge für die Woche.','fr'],['i-restore','Zuverlässigere KI','Ist die KI gerade überlastet, probiert sie es automatisch nochmal.']]},
  {v:'7.1',d:'3. Dezember 2026',items:[['i-play','Flüssiger','Seiten gleiten beim Wechseln aus der richtigen Richtung, Fenster öffnen und schließen ohne Ruckeln – und es spart Akku.'],['i-logo','Start-Animation repariert','Der Ring zählt beim Öffnen einmal sauber hoch, ohne zurückzuspulen.'],['i-restore','Schutz für deine Daten','Bevor Daten aus dem Konto übernommen werden, macht die App eine Sicherheitskopie. Unter Konto & Sync kannst du den vorherigen Stand wiederherstellen.','cloud']]},
  {v:'7.0',d:'3. Dezember 2026',big:true,items:[['i-restore','Konto & Sync','Melde dich mit Google an. Deine Daten sind dann gesichert und auf all deinen Geräten gleich.','cloud'],['i-bell','Mitteilungen','Zum Beispiel „Ausstempeln vergessen?“ oder „Morgen Test“, auch wenn die App zu ist. Einschalten unter Einstellungen.','notify'],['i-spark','Smarte Hilfe mit KI','Wenn du angemeldet bist, beantwortet eine KI deine Fragen und kennt dabei deine Zeiten, Noten und To-dos.','faq'],['i-list','Berichtsheft','Unter Woche schreibst du pro Tag kurz rein, was du gemacht hast. Daraus wird dein Ausbildungsnachweis als PDF.','bh'],['i-list','Lehrlings-Modus','Kein Lehrling? Unter Einstellungen → Extras schaltest du Berufsschule, Noten und Tests einfach aus.','lehr'],['i-gym','Gym-Modus','Im Planer unter Gym: Wochenziel setzen, Trainings eintragen und nach Feierabend fragt dich die App, ob Training ansteht.','gym']]},
@@ -1873,7 +1897,7 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
  const spot=k=>{if(!k)return;const r=[...document.querySelectorAll('#box .row')].find(x=>x.textContent.includes(k));if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}};
  const gd=$('#tguide'),dot=gd.querySelector('.tdot'),svg=gd.querySelector('svg'),rc=gd.querySelector('rect');
  const gOff=()=>pointAt.stop();
- const G=a=>a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
+ const G=a=>a==='mem'?['start','#aibtn']:a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
  // Finger fährt hin, Rand wird umkreist, dann automatisch gedrückt
  const guide=(a,then)=>{const g=G(a);if(!g)return then();if(view!==g[0])go(g[0]);
   later(()=>{const el=typeof g[1]==='string'?document.querySelector(g[1]):g[1]();if(!el)return then();pointAt(el,true,then)},view!==g[0]?120:380)};
@@ -1886,7 +1910,23 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
  bar.onclick=e=>{if(e.target.closest('[data-tx]'))return end();if(!e.target.closest('[data-tn]')||busy)return;i++;if(i<steps.length)step();else{end();setTimeout(celebrate,400)}};
  root.classList.add('touring');step()}
 // Update-Übergang: erst die alte Optik, dann bricht die neue von der Mitte aus durch
-const newsIn=()=>window.UPG&&!document.documentElement.classList.contains('noanim')?upgradeFx(openNews):(window.UPG=false,applyLook(),openNews());
+const newsIn=()=>{const pick=S.seen&&parseFloat(S.seen)<7.3?()=>designShow(openNews):openNews;
+ window.UPG&&!document.documentElement.classList.contains('noanim')?upgradeFx(pick):(window.UPG=false,applyLook(),pick())};
+const DESIGNS=[['Leuchtend','Farblicht & Glow',{wow:true,acc:'schwarz',bg:'schwarz'}],['Klassisch','Schwarz-Weiß wie früher',{wow:false,acc:'schwarz',bg:'schwarz'}],['Ozean','Blau & tief',{wow:true,acc:'blau',bg:'ozean'}],['Sonnenuntergang','Warm & golden',{wow:true,acc:'orange',bg:'sunset'}],['Nacht','Violett & ruhig',{wow:true,acc:'violett',bg:'nacht'}],['Türkis','Frisch & klar',{wow:true,acc:'tuerkis',bg:'schwarz'}],['OLED','Tiefschwarz, spart Akku',{wow:false,acc:'schwarz',bg:'oled'}]];
+// Zeigt alle Designs nacheinander live auf der App, danach die Auswahl
+function designShow(then){const h=document.documentElement;if(h.classList.contains('noanim'))return designPick(then);
+ const orig={wow:S.look.wow,acc:S.look.acc,bg:S.look.bg},set=o=>{Object.assign(S.look,o);applyLook()},fx=document.createElement('div');
+ fx.className='dshow';fx.innerHTML='<div class="dscap"><small>Neu in 7.3 · Wähl deinen Look</small><b>&nbsp;</b><span>&nbsp;</span><div class="dsdots">'+DESIGNS.map(()=>'<i></i>').join('')+'</div></div>';document.body.appendChild(fx);
+ const step=i=>{if(i>=DESIGNS.length){set(orig);fx.classList.add('out');setTimeout(()=>{fx.remove();designPick(then)},420);return}
+  const[n,sub,o]=DESIGNS[i],go=()=>{set(o);fx.querySelector('b').textContent=n;fx.querySelector('span').textContent=sub;fx.querySelectorAll('.dsdots i').forEach((d,j)=>d.classList.toggle('on',j<=i));const c=fx.querySelector('.dscap');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick')};
+  if(document.startViewTransition){h.classList.add('dsvt');try{document.startViewTransition(go).finished.finally(()=>h.classList.remove('dsvt'))}catch(e){go();h.classList.remove('dsvt')}}else go();
+  setTimeout(()=>step(i+1),1250)};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>fx.classList.add('on')));setTimeout(()=>step(0),450)}
+function designPick(then){let sel=DESIGNS.findIndex(d=>d[2].wow===(S.look.wow!==false)&&d[2].acc===S.look.acc&&d[2].bg===S.look.bg),done=false;
+ const fin=()=>{if(done)return;done=true;save();close();setTimeout(then,380)};
+ const draw=()=>head('Wähl deinen Look')+`<p class="hint" style="margin:-4px 0 14px">Tipp ein Design an – du siehst es sofort. Ändern kannst du es jederzeit unter Einstellungen → Personalisierung.</p><div class="dpick">${DESIGNS.map(([n,sub,o],i)=>`<button data-dp="${i}" aria-pressed="${i===sel}"><i class="dpv" data-w="${o.wow?1:0}" data-bgv="${o.bg}" style="--c:${o.acc==='schwarz'?'#fff':ACC[o.acc]}"><b></b></i><span>${n}</span><small>${sub}</small></button>`).join('')}</div><button class="obb" data-dpok style="margin-top:18px">${sel<0?'Meins behalten':'Übernehmen'}</button>`;
+ open(draw(),e=>{const b=e.target.closest('[data-dp]');if(b){sel=+b.dataset.dp;Object.assign(S.look,DESIGNS[sel][2]);applyLook();save();const y=box.scrollTop;box.innerHTML=draw();box.scrollTop=y;return}
+  if(e.target.closest('[data-dpok]'))fin()})}
 function memSheet(){const M=S.aimem||(S.aimem=[]);
  const draw=()=>`${head('Gedächtnis')}<p class="hint" style="margin:-4px 0 14px">Das merkt sich die KI über dich und nutzt es bei jeder Antwort. Sag einfach „Merk dir, dass …“ oder „Vergiss …“.</p>
  <form class="ask" id="memAdd"><input id="memIn" type="text" placeholder="Etwas zum Merken hinzufügen" maxlength="200" autocomplete="off"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18"><use href="#i-plus"/></svg></button></form>
@@ -1904,7 +1944,7 @@ function upgradeFx(then){const h=document.documentElement,fx=document.createElem
 function openNews(){const c=NEWS=S.seen&&parseFloat(S.seen)<7?CHANGELOG.find(x=>x.v==='7.0'):CHANGELOG[0];
  ob.innerHTML=(c.big?`<div class="card wnc wnbig" style="--c:${Math.min(c.items.length,4)}"><div class="wnhero"><div class="wnglow"></div><div class="wnorb"></div><div class="wnnum">${c.v}</div>${'<i class="wnsp"></i>'.repeat(6)}<div class="wntag">${c.tag||'Das größte Update'}</div></div><h2>Neu in Stempeluhr</h2><div class="wnv">${esc(c.d)}</div>`:`<div class="card wnc"><div class="wnlogo"><svg><use href="#i-logo"/></svg></div><h2>Neu in Stempeluhr</h2><div class="wnv">Version ${c.v}</div>`)+`
  <div class="wnl">${c.items.slice(0,4).map(([i,t,d,a],n)=>`<div class="wni" style="--n:${n}"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
- ${c.items.length>4?`<details class="wnmore"><summary>und ${c.items.length-4} weitere Neuerungen</summary><div class="wnl" style="margin-top:14px">${c.items.slice(4).map(([i,t,d])=>`<div class="wni"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></details>`:''}
+ ${c.items.length>4?`<details class="wnmore"><summary>und ${c.items.length-4} weitere ${c.items.length-4>1?"Neuerungen":"Neuerung"}</summary><div class="wnl" style="margin-top:14px">${c.items.slice(4).map(([i,t,d])=>`<div class="wni"><span class="wnic"><svg><use href="#${i}"/></svg></span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></details>`:''}
  ${c.items.some(x=>x[3]&&ACT[x[3]])?`<button class="obb" data-wntour>Neuerungen ansehen</button><button class="obl" data-wn>Überspringen</button>`:`<button class="obb" data-wn>Los geht's</button>`}</div>`;ob.classList.add('on');document.documentElement.classList.add('lock');ob.scrollTop=0}
 function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>`;
  const P=[['462','38,5 Std. pro Woche','Mo–Fr 7:42 – typisch für Lehrlinge'],['480','40 Std. pro Woche','Mo–Fr 8:00'],['iv','38,5 Std., Freitag kurz','Mo–Do 8:15, Fr 5:30'],['240','20 Std. Teilzeit','Mo–Fr 4:00']];
@@ -2161,7 +2201,7 @@ $('#aibtn').addEventListener('click',openFaq);
  tb.addEventListener('touchend',()=>{clearTimeout(tm);if(!on)return;on=false;skip=true;setTimeout(()=>skip=false,400);tb.classList.remove('scrub');const v=TABS[ix];ind.style.transform=`translateX(${ix*100}%)`;if(v!==view)go(v)});
  tb.addEventListener('click',e=>{if(skip){e.stopPropagation();e.preventDefault()}},true)}
 // iPhone-Tastatur: Fenster in den sichtbaren Bereich über der Tastatur setzen, sonst wird das Bild zerteilt
-if(window.visualViewport){const vv=visualViewport,fit=()=>{const kb=innerHeight-vv.height>80,st=sheet.style;document.documentElement.classList.toggle('kb',kb);st.top=kb?vv.offsetTop+'px':'';st.height=kb?vv.height+'px':'';st.bottom=kb?'auto':''};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.activeElement,kb=innerHeight-vv.height>80&&!!ae&&ae.matches('input:not([type=color]):not([type=checkbox]):not([type=range]),textarea,[contenteditable=true]'),st=sheet.style;document.documentElement.classList.toggle('kb',kb);st.top=kb?vv.offsetTop+'px':'';st.height=kb?vv.height+'px':'';st.bottom=kb?'auto':''};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
