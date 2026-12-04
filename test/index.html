@@ -792,14 +792,13 @@ html,body{overflow-x:clip}main{position:relative}.view.peek{display:block!import
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{--w1:#3d7bff;--w2:#8b5cf6;--w3:#ff4fa3;--w4:#22d3ee}
 html:not([data-acc=schwarz]){--w1:var(--a1);--w2:color-mix(in srgb,var(--a1) 55%,#8b5cf6);--w3:color-mix(in srgb,var(--a1) 45%,#ff4fa3);--w4:color-mix(in srgb,var(--a1) 60%,#22d3ee)}
-.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none;transition:filter 1.2s ease}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
 html.wow .aurora{display:block}
 .aurora i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;opacity:.26;will-change:transform}
 .aurora i:nth-child(1){background:radial-gradient(circle,var(--w1) 0,transparent 62%);left:-42vmax;top:-38vmax;animation:au1 24s ease-in-out infinite alternate}
 .aurora i:nth-child(2){background:radial-gradient(circle,var(--w2) 0,transparent 62%);right:-48vmax;top:12vh;opacity:.22;animation:au2 28s ease-in-out infinite alternate}
 .aurora i:nth-child(3){background:radial-gradient(circle,var(--w3) 0,transparent 62%);left:-25vmax;bottom:-58vmax;opacity:.16;animation:au3 32s ease-in-out infinite alternate}
 @keyframes au1{to{transform:translate(22vw,12vh) scale(1.12)}}@keyframes au2{to{transform:translate(-18vw,-10vh) scale(.9)}}@keyframes au3{to{transform:translate(16vw,-14vh) scale(1.15)}}
-html.wow[data-view=woche] .aurora{filter:hue-rotate(-35deg)}html.wow[data-view=monat] .aurora{filter:hue-rotate(40deg)}html.wow[data-view=planer] .aurora{filter:hue-rotate(95deg)}html.wow[data-view=setup] .aurora{filter:hue-rotate(-80deg) saturate(.8)}
 html.wow .bg{opacity:.7}
 
 /* Glasrand bekommt farbiges Licht unten rechts */
@@ -809,8 +808,8 @@ html.wow .tiles b{text-shadow:0 0 22px color-mix(in srgb,var(--w2) 55%,transpare
 
 /* Start: farbiger Ring mit Lichthof */
 html.wow .dprog{stroke:url(#wg)}
-html.wow .dial::after{content:"";position:absolute;inset:4%;border-radius:50%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,var(--w1),var(--w2),var(--w3),var(--w4),var(--w1));filter:blur(34px);opacity:.28;animation:wspin 16s linear infinite;transition:opacity .6s}
-html.wow .dial.run::after{opacity:.5}html.wow .dial.pz::after{opacity:.12}
+html.wow .dial::after{content:"";position:absolute;inset:-9%;border-radius:50%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,var(--w1),var(--w2),var(--w3),var(--w4),var(--w1));-webkit-mask:radial-gradient(closest-side,transparent 56%,#000 72%,transparent 100%);mask:radial-gradient(closest-side,transparent 56%,#000 72%,transparent 100%);opacity:.32;animation:wspin 18s linear infinite;transition:opacity .8s;will-change:transform}
+html.wow .dial.run::after{opacity:.55}html.wow .dial.pz::after{opacity:.12}
 html.wow .dial.run .dprog,html.wow .dial.over .dprog{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--w2) 70%,transparent))}
 html.wow .dknob{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px var(--w2))}
 @keyframes wspin{to{transform:rotate(1turn)}}
@@ -828,8 +827,8 @@ html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 18px -2px color-mix(i
 html.wow :is(.view h1,#wTitle){background:linear-gradient(100deg,#fff 30%,color-mix(in srgb,#fff 45%,var(--w2)) 70%,color-mix(in srgb,#fff 40%,var(--w3)));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Woche: heute mit umlaufendem Lichtrand, Ringe im Verlauf */
-html.wow .day.is::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:conic-gradient(from var(--ang),transparent 0 55%,var(--w1) 70%,var(--w3) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wang 4s linear infinite}
-@keyframes wang{to{--ang:1turn}}
+html.wow .day.is::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:linear-gradient(135deg,var(--w1),transparent 38%,transparent 62%,var(--w3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wpulse 2.6s ease-in-out infinite alternate}
+@keyframes wpulse{from{opacity:.35}to{opacity:1}}
 html.wow{--dr:url(#wg);--wr:url(#wg)}
 html.wow .day .c .pg,html.wow #wRing .pg{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--w2) 70%,transparent))}
 
@@ -876,6 +875,13 @@ html.kb .sheet .box.full{height:calc(100% - 6px);max-height:none;padding-bottom:
 .aimembtn{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:18px;font-size:17px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.aimembtn b{font-size:13px;color:var(--sub)}
 .aimem{margin-top:10px;padding:10px 12px;border-radius:14px;font-size:14px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(135deg,rgba(94,92,230,.22),rgba(191,90,242,.14));box-shadow:inset 0 0 0 1px rgba(191,90,242,.3)}
 .obl.sure{color:#ff453a}
+html.boot .dial::after,html.boot .day.is::after,html.boot .go .main::before{opacity:0!important;animation-play-state:paused!important}
+.stil{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stil button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px 12px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .25s,transform .2s}
+.stil button:active{transform:scale(.97)}.stil button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 22px -6px rgba(255,255,255,.5)}
+.stil span{font-weight:600;font-size:16px}.stil small{font-size:12px;color:var(--sub)}
+.sp{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px}.sp b{width:44px;height:44px;border-radius:50%;background:#101014}
+.sp-wow{background:conic-gradient(#3d7bff,#8b5cf6,#ff4fa3,#22d3ee,#3d7bff);box-shadow:0 0 18px rgba(139,92,246,.6)}.sp-cl{background:conic-gradient(#fff 0 70%,#3a3a3c 0)}
 </style>
 </head>
 <body>
@@ -1238,7 +1244,8 @@ const SET={
  pausen:['Pausen',()=>`<div class="grp">${row('i-cup','','Mindestpause',tog('autoPause.on'),'Kürzere Pausen werden automatisch aufgerundet')}${S.autoPause.on?row('i-cup','','Aufrunden auf',selI('autoPause.min',[15,20,30,45,60].map(m=>[m,m+' Min.'])))+row('i-clock','','Gilt ab',selI('autoPause.nach',[[0,'Immer'],...[4,5,6,7,8].map(x=>[x*60,x+' Std. Arbeit'])])):''}</div><p class="hint">${S.autoPause.on?`Beispiel: Du stempelst nur 30 Min. Pause – die App zählt ${S.autoPause.min} Min.${S.autoPause.nach?' (ab '+S.autoPause.nach/60+' Std. Arbeit)':''}`:'Aus: Es zählt genau die Pause, die du stempelst.'}</p>`],
  urlaub:['Urlaub',()=>{const u=urlaub();return`<div class="grp">${row('i-palm','','Urlaubstage pro Jahr',numI('urlaubTage',0,60,1))}<div class="row"><span class="grow">Genommen ${new Date().getFullYear()}</span><span class="val">${u.used} Tage</span></div><div class="row"><span class="grow">Übrig</span><span class="val">${u.rest} Tage</span></div></div><p class="hint">Urlaub trägst du bei einem Tag unter „Abwesenheit“ ein.</p>`}],
  erinnerung:['Erinnerungen',()=>`<div class="grp">${row('i-bell','','Hinweis bei langem Einstempeln',tog('remind.on'))}${S.remind.on?row('i-clock','','Nach',selI('remind.h',[8,9,10,11,12].map(x=>[x,x+' Std.']))):''}</div><p class="hint">Der Hinweis erscheint in der App, wenn du sie öffnest.</p>`],
- look:['Personalisierung',()=>`<div class="sec" style="margin-top:0">Farbe</div><div class="grp" style="padding:16px"><div class="acc" style="gap:12px">${Object.entries(ACC).filter(([k])=>k!=='eigene').map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:38px;height:38px"></button>`).join('')}<label class="cpick" aria-pressed="${S.look.acc==='eigene'}" style="--c:${S.look.custom}"><input type="color" data-cpick value="${S.look.custom}" aria-label="Eigene Farbe"></label></div><p class="hint" style="margin:10px 0 0">Der Regenbogen-Kreis = deine eigene Farbe.</p></div>
+ look:['Personalisierung',()=>`<div class="sec" style="margin-top:0">Darstellung</div><div class="stil"><button data-stil="wow" aria-pressed="${S.look.wow!==false}"><i class="sp sp-wow"><b></b></i><span>Leuchtend</span><small>Farblicht & Glow</small></button><button data-stil="classic" aria-pressed="${S.look.wow===false}"><i class="sp sp-cl"><b></b></i><span>Klassisch</span><small>Schwarz-Weiß wie früher</small></button></div>
+  <div class="sec">Farbe</div><div class="grp" style="padding:16px"><div class="acc" style="gap:12px">${Object.entries(ACC).filter(([k])=>k!=='eigene').map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:38px;height:38px"></button>`).join('')}<label class="cpick" aria-pressed="${S.look.acc==='eigene'}" style="--c:${S.look.custom}"><input type="color" data-cpick value="${S.look.custom}" aria-label="Eigene Farbe"></label></div><p class="hint" style="margin:10px 0 0">Der Regenbogen-Kreis = deine eigene Farbe.</p></div>
   <div class="sec">Hintergrund</div><div class="grp">${Object.entries(BG).map(([k,l])=>`<button class="row" data-bgk="${k}"><span class="grow">${l}</span>${S.look.bg===k?'<span style="color:var(--a1);font-weight:600">✓</span>':''}</button>`).join('')}</div>
   <div class="sec">Stil</div><div class="grp">${row('i-paint','','Symbole',selI('look.icons',[['mono','Schwarz-Weiß'],['color','Farbig (wie iOS)']]))}${row('i-paint','','Schrift',selI('look.font',[['sys','Standard'],['round','Rund'],['mono','Digital-Uhr']]))}${row('i-paint','','Ecken',selI('look.corners',[['round','Rund'],['sharp','Kantiger']]))}${row('i-clock','','Ring-Dicke',selI('look.ringW',[['thin','Dünn'],['n','Normal'],['thick','Dick']]))}${row('i-list','','Beschriftung in der Tab-Leiste',tog('look.labels'))}</div>
   <div class="sec">Startseite</div><div class="grp">${row('i-sun','','Begrüßung',tog('look.greet'))}${S.look.greet?row('i-sun','','Eigener Text',txtI('look.greetTxt','z. B. Let’s go'),'Leer = Guten Morgen, Mahlzeit …'):''}${row('i-clock','','Im Ring anzeigen',selI('look.ring',[['pct','Prozent'],['rest','Restzeit'],['end','Feierabend']]))}${row('i-spark','','Feier bei 100 %',tog('look.party'))}${row('i-logo','','Intro beim Öffnen',tog('look.intro'))}${row('i-gym','','Gym-Modus',tog('gym.on'))}</div>
@@ -1375,6 +1382,7 @@ function openSet(key){const[title,body]=SET[key];
  const draw=()=>{const y=box.scrollTop;box.innerHTML=head(title)+body();box.scrollTop=y};
  open(head(title)+body(),e=>{const t=e.target;
   const a=t.closest('button[data-acc]');if(a){S.look.acc=a.dataset.acc;save();applyLook();draw();return}
+  const st=t.closest('[data-stil]');if(st){const c=st.dataset.stil==='classic';S.look.wow=!c;if(c)S.look.acc='schwarz';save();applyLook();draw();return}
   const b=t.closest('[data-bgk]');if(b){S.look.bg=b.dataset.bgk;save();applyLook();draw();return}
   const pr=t.closest('[data-pre]');if(pr){const v=pr.dataset.pre;S.soll=v==='iv'?[495,495,495,495,330,0,0]:[+v,+v,+v,+v,+v,0,0];save();draw();toast('Arbeitszeit übernommen');return}
   if(t.closest('[data-nopic]')){delete S.profile.pic;save();draw();return}
@@ -2138,7 +2146,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const kb=innerHeight-
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');if(first){go0();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();if(S.seen!==VERSION)setTimeout(newsIn,700)});else{go0();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();unboot();if(S.seen!==VERSION)setTimeout(newsIn,700)});else{go0();unboot();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
