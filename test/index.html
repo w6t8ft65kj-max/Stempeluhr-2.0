@@ -1460,6 +1460,7 @@ function rSetup(){
   ${navR('i-box','Backup & Export',S.lastBackup?(n=>n<1?'heute':n<2?'gestern':'vor '+n+' Tagen')(Math.floor((now()-S.lastBackup)/D)):'noch nie','data-set="daten"')}
   ${navR('i-share','App mit Freunden teilen','','id="shApp"')}
   ${navR('i-sun','Was ist neu','Version '+VERSION,'id="news"')}
+  ${navR('i-play','Update-Animation ansehen','','id="replayFx"')}
  </div>
  <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>
  <p class="hint">Stempeluhr ${VERSION} · ${AU?'Deine Daten sind in deinem Konto gesichert.':'Deine Daten liegen nur auf diesem Gerät.'}</p>`;
@@ -1684,7 +1685,7 @@ async function frSheet(){
  draw();const iv=setInterval(()=>{if(!$('#frBody'))return clearInterval(iv);if(!document.hidden&&!document.activeElement?.closest?.('#frAdd'))draw()},60e3)}
 (()=>{const m=location.search.match(/[?&]f=([A-Z0-9]{6})\b/i);if(!m)return;history.replaceState(null,'',location.pathname+location.hash);sessionStorage.setItem('frInv',m[1].toUpperCase());setTimeout(frSheet,1200)})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)frQ()});
-$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
+$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#replayFx'))return replayFx();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
@@ -1938,8 +1939,10 @@ function memSheet(){const M=S.aimem||(S.aimem=[]);
  open(draw(),e=>{const x=e.target.closest('[data-memx]');if(x){const sn=snap();const i=M.findIndex(m=>m.id===+x.dataset.memx);if(i>-1)M.splice(i,1);save();box.innerHTML=draw();toast('Vergessen',sn);return}
   const a=e.target.closest('[data-memall]');if(a){if(!a.classList.contains('sure')){a.classList.add('sure');a.textContent='Wirklich alles vergessen?';return}const sn=snap();M.length=0;save();box.innerHTML=draw();toast('Gedächtnis gelöscht',sn)}});
  box.onsubmit=e=>{if(e.target.id!=='memAdd')return;e.preventDefault();const t=$('#memIn').value.trim().slice(0,200);if(!t)return;M.push({id:now(),t,at:now()});save();box.innerHTML=draw();$('#memIn').focus()}}
-function upgradeFx(then){const h=document.documentElement;h.classList.add('fxlock');const fx=document.createElement('div');fx.className='upfx';
- fx.innerHTML=`<div class="upv"><s>${esc(S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
+// Ganze Update-Animation nochmal abspielen (alte Optik → Lichtring → Design-Show → Auswahl)
+function replayFx(){if(document.documentElement.classList.contains('noanim'))return toast('Schalte zuerst „Animationen“ in Personalisierung ein');window.UPG=true;applyLook();upgradeFx(()=>designShow(()=>{}),'7.1')}
+function upgradeFx(then,from){const h=document.documentElement;h.classList.add('fxlock');const fx=document.createElement('div');fx.className='upfx';
+ fx.innerHTML=`<div class="upv"><s>${esc(from||S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
  requestAnimationFrame(()=>requestAnimationFrame(()=>fx.classList.add('up1')));
  setTimeout(()=>{fx.classList.add('up2');const sw=()=>{window.UPG=false;applyLook()};
   if(document.startViewTransition){h.classList.add('upvt');try{document.startViewTransition(sw).finished.finally(()=>h.classList.remove('upvt'))}catch(e){sw();h.classList.remove('upvt')}}else sw()},1400);
