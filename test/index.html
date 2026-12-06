@@ -931,6 +931,61 @@ html.fxlock .aibtn,html.fxlock .tabs,html.fxlock main{pointer-events:none!import
 @keyframes dsdip{0%{opacity:0}38%{opacity:.62}100%{opacity:0}}
 @keyframes dsring{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(16)}}
 .dscap{position:relative;z-index:2}
+/* 8.0 */
+.statbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:20px;text-align:left;color:inherit;background:linear-gradient(135deg,rgba(61,123,255,.22),rgba(139,92,246,.2) 55%,rgba(255,79,163,.18));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 10px 30px -14px rgba(139,92,246,.7)}
+.statbtn b{display:block;font-size:16px}.statbtn small{color:var(--sub);font-size:13px}.sbx{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.1);flex:none}
+html:not(.wow) .statbtn{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.wrapcta{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;margin-bottom:14px;background:linear-gradient(120deg,#3d2bd6,#8b2fd8 50%,#e0328c);box-shadow:0 12px 34px -12px rgba(160,60,220,.8);cursor:pointer}
+.wrapcta b{display:block;font-size:17px}.wrapcta small{opacity:.85;font-size:13px}.wcs{font-size:26px}.wrapcta .chev{color:#fff;opacity:.8}
+.tiles.st4{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles.st4>div{padding:14px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px}
+.tiles.st4 b{font-size:22px}.tiles.st4 span{font-size:12px;color:var(--sub)}.tiles.st4 b.plus{color:#30d158}.tiles.st4 b.minus{color:#ff453a}
+.heat{padding:12px 12px 10px}.hmap{display:flex;gap:3px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.hmap::-webkit-scrollbar{display:none}
+.hcol{display:flex;flex-direction:column;gap:3px}.hcol i,.hleg i{width:11px;height:11px;border-radius:3px;background:rgba(255,255,255,.06);flex:none}
+.hcol i.hx{background:none}.hcol i.hf{background:rgba(255,255,255,.025)}
+.h1{background:color-mix(in srgb,var(--w2,#8b5cf6) 30%,transparent)!important}.h2{background:color-mix(in srgb,var(--w2,#8b5cf6) 55%,transparent)!important}.h3{background:var(--w2,#8b5cf6)!important}.h4{background:var(--w3,#ff4fa3)!important;box-shadow:0 0 6px var(--w3,#ff4fa3)}
+html:not(.wow) .h1{background:rgba(255,255,255,.25)!important}html:not(.wow) .h2{background:rgba(255,255,255,.5)!important}html:not(.wow) .h3{background:rgba(255,255,255,.8)!important}html:not(.wow) .h4{background:#fff!important;box-shadow:none}
+.ha-urlaub{background:#30b0c7!important}.ha-krank{background:#ff9f0a!important}.ha-schule{background:#5e5ce6!important}.ha-feiertag,.ha-za,.ha-sonder{background:#636366!important}
+.hleg{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--sub);flex-wrap:wrap;margin-top:6px}.hleg span{margin:0 4px}
+.val.plus{color:#30d158}.val.minus{color:#ff453a}
+.wrapv{position:fixed;inset:0;z-index:80;background:#000;opacity:0;transition:opacity .35s;touch-action:manipulation;-webkit-user-select:none;user-select:none}.wrapv.in{opacity:1}.wrapv.out{opacity:0}
+.wbars{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;gap:4px;z-index:3}.wbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.wbars i b{display:block;height:100%;width:0;background:#fff}.wbars i.done b{width:100%}.wbars i.cur b{animation:wbar 5.2s linear forwards}@keyframes wbar{to{width:100%}}
+.wx{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 22px);z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:16px}
+.wsl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:60px 32px;color:#fff;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .7s cubic-bezier(.2,1,.3,1);pointer-events:none;overflow:hidden;isolation:isolate}
+.wsl.on{opacity:1;transform:none}.wsl::before{content:"";position:absolute;inset:-20%;z-index:-1;animation:wbg 14s ease-in-out infinite alternate}
+.wsl small{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8}.wsl h2{font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:12px 0}.wsl p{font-size:19px;line-height:1.4;opacity:.9;margin-top:14px}
+.wbig{display:block;font-size:78px;line-height:1;letter-spacing:-.04em;margin:14px 0 0;font-variant-numeric:tabular-nums}.wemo{font-size:90px;margin:12px 0 -4px}
+.wsl.on>*{animation:wup .7s cubic-bezier(.2,1,.3,1) both}.wsl.on>*:nth-child(2){animation-delay:.12s}.wsl.on>*:nth-child(3){animation-delay:.24s}.wsl.on>*:nth-child(4){animation-delay:.36s}@keyframes wup{from{opacity:0;transform:translateY(26px)}}
+.w0::before{background:radial-gradient(circle at 20% 20%,#3d7bff,transparent 50%),radial-gradient(circle at 80% 70%,#ff4fa3,transparent 50%),#120a2e}
+.w1::before{background:radial-gradient(circle at 70% 20%,#22d3ee,transparent 55%),radial-gradient(circle at 20% 90%,#3d7bff,transparent 55%),#061a2e}
+.w2::before{background:radial-gradient(circle at 30% 30%,#ff9f0a,transparent 55%),radial-gradient(circle at 80% 80%,#ff375f,transparent 55%),#2a0a12}
+.w3::before{background:radial-gradient(circle at 70% 30%,#8b5cf6,transparent 55%),radial-gradient(circle at 20% 80%,#22d3ee,transparent 55%),#140a30}
+.w4::before{background:radial-gradient(circle at 30% 20%,#30d158,transparent 55%),radial-gradient(circle at 80% 80%,#0a84ff,transparent 55%),#04200f}
+.w5::before{background:radial-gradient(circle at 70% 20%,#ff375f,transparent 55%),radial-gradient(circle at 20% 80%,#ff9f0a,transparent 55%),#2a0610}
+.w6::before{background:radial-gradient(circle at 30% 30%,#5e5ce6,transparent 55%),radial-gradient(circle at 80% 80%,#64d2ff,transparent 55%),#0a0a2e}
+.w7::before{background:radial-gradient(circle at 70% 30%,#ffd60a,transparent 55%),radial-gradient(circle at 20% 80%,#30d158,transparent 55%),#1c1a04}
+.w8::before{background:conic-gradient(from 200deg at 50% 50%,#3d7bff,#8b5cf6,#ff4fa3,#ff9f0a,#3d7bff);filter:saturate(1.1) brightness(.75)}
+@keyframes wbg{to{transform:translate(4%,-3%) scale(1.08) rotate(4deg)}}
+.wsum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.wsum div{padding:16px;border-radius:20px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.wsum b{display:block;font-size:30px;letter-spacing:-.02em}.wsum span{font-size:13px;opacity:.85}
+.wshare{pointer-events:auto;margin-top:26px;height:54px;border-radius:27px;background:#fff;color:#000;font:700 17px/1 inherit;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+html.noanim .wsl::before,html.noanim .wsl.on>*{animation:none}
+.ttdays{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ttdays button{height:46px;border-radius:14px;background:rgba(255,255,255,.06);font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ttdays button i{font-style:normal;font-size:11px;color:var(--sub);min-height:13px}.ttdays button[aria-pressed=true]{background:#fff;color:#000}.ttdays button[aria-pressed=true] i{color:#555}
+.need{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.need div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.need b{font-size:14px}.need .no{opacity:.4}
+.qzbtn{background:linear-gradient(135deg,#5e5ce6,#bf5af2)!important;color:#fff!important}
+.qzbar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.qzbar i{display:block;height:100%;background:linear-gradient(90deg,#3d7bff,#bf5af2);border-radius:3px;transition:width .5s}
+.qzq{font-size:21px;line-height:1.3;margin:4px 0 16px}.qzo{display:flex;flex-direction:column;gap:10px}
+.qzo button{text-align:left;padding:15px 16px;border-radius:16px;font-size:16px;line-height:1.3;color:inherit;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background .25s,box-shadow .25s,transform .15s}
+.qzo button:active{transform:scale(.98)}.qzo.done button{pointer-events:none;opacity:.55}
+.qzo button.ok{opacity:1;background:rgba(48,209,88,.22);box-shadow:inset 0 0 0 2px #30d158}.qzo button.bad{opacity:1;background:rgba(255,69,58,.2);box-shadow:inset 0 0 0 2px #ff453a;animation:qshake .35s}
+@keyframes qshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qzex{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.4;background:rgba(255,255,255,.06)}.qzex.ok b{color:#30d158}.qzex.bad b{color:#ff453a}
+.coach{padding:4px 2px}.coachtx{margin:0;padding:14px 16px;font-size:16px;line-height:1.5}
+.banner.wrb{background:linear-gradient(120deg,rgba(61,43,214,.35),rgba(224,50,140,.3))}
+.aimembtn.on{background:rgba(48,209,88,.2)}
+.wrapcta .chev{width:14px;height:14px;flex:none}.lnk{flex-wrap:wrap}.lnk button{white-space:nowrap}#qzT{width:100%!important;max-width:none!important;text-align:left!important;font-size:16px}
 </style>
 </head>
 <body>
@@ -1014,6 +1069,7 @@ html.fxlock .aibtn,html.fxlock .tabs,html.fxlock main{pointer-events:none!import
 <div class="tiles" id="mTiles" style="margin-top:12px"></div>
 <div class="slbl" style="margin-top:18px">Wochen</div><div class="grp mweeks" id="mWeeks"></div>
 <button class="pill" id="repBtn" style="width:100%"><svg><use href="#i-table"/></svg>Stundenzettel</button>
+<button class="statbtn" id="statBtn"><span class="sbx">✨</span><span class="grow"><b>Statistik & Jahresrückblick</b><small>Heatmap, Prognose, Rekorde</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
 </section>
 
 <section class="view" id="v-planer">
@@ -1056,7 +1112,7 @@ html.fxlock .aibtn,html.fxlock .tabs,html.fxlock main{pointer-events:none!import
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='tag-stempel-test';try{if(!localStorage.getItem(KEY)&&localStorage.getItem('tag-stempel-v4'))localStorage.setItem(KEY,localStorage.getItem('tag-stempel-v4'))}catch(e){}
-const M=6e4,H=36e5,D=864e5,VERSION='7.3';
+const M=6e4,H=36e5,D=864e5,VERSION='8.0';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -1210,6 +1266,8 @@ function rStart(live){
  if(!bn&&VERSION<'7.2'&&S.ann!=='72'&&!(S.lastBackup>ANN72))bn=`<div class="banner ann72"><span class="a72">🚀</span><span class="grow"><b>Version 7.2 kommt bald</b><br>Mach vorher ein Backup deiner Daten.</span><button data-act="ann72">Zeig mir wie</button><button data-act="ann72x" aria-label="Ausblenden" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`;
  if(!bn&&S.bkEvery){const last=S.lastBackup||S.since,days=Math.floor((now()-last)/D);if((S.entries.length||S.school.grades.length)&&days>=S.bkEvery&&now()>S.bkSnooze)bn=`<div class="banner"><svg width="22" height="22" style="flex:none"><use href="#i-box"/></svg><span class="grow">${S.lastBackup?'Letztes Backup vor '+days+' Tagen':'Noch kein Backup'} – jetzt sichern?</span><button data-act="backup">Sichern</button><button data-act="snooze" aria-label="Später erinnern" style="background:none!important;box-shadow:none!important;color:var(--sub)!important;padding:0 4px">✕</button></div>`}
  if(!bn&&LM()){const x=nextExam();if(x&&inDays(x.date)<=2){const s=subj(x.subj);bn=`<button class="banner" data-go="planer" data-school style="width:100%;text-align:left"><svg width="22" height="22" style="flex:none"><use href="#i-plan"/></svg><span class="grow"><b>${esc(x.type)} ${relDay(inDays(x.date))}</b> · ${esc(s?s.name:'')}${x.title?' – '+esc(x.title):''}</span></button>`}}
+ if(!bn){const nl=nextLesson();if(nl){const s=subj(nl.l.subj);bn=`<button class="banner" data-act="tt" style="width:100%;text-align:left"><span style="font-size:20px;flex:none">📚</span><span class="grow"><b>${nl.now?'Jetzt':'Nächste Stunde'}: ${esc(s?s.name:'?')}</b> · ${nl.now?'bis '+(nl.l.to||'?'):nl.l.from}${nl.l.room?' · Raum '+esc(nl.l.room):''}</span></button>`}}
+ if(!bn){const wd=new Date().getDay(),hr=new Date().getHours(),wk=dk(weekStart(wrWeek()));if((wd===0&&hr>=12||wd===1&&hr<14)&&S.wr!==wk&&S.entries.some(e=>e.s>=+weekStart(wrWeek())))bn=`<button class="banner wrb" data-act="wr" style="width:100%;text-align:left"><span class="annic"><svg width="20" height="20"><use href="#i-spark"/></svg></span><span class="grow"><b>Dein Wochen-Rückblick ist da</b><br><span class="hint" style="margin:0">Stunden, Rekorde und ein Tipp vom Coach</span></span></button>`}
  const ann=true?'':`<div class="banner ann"><button class="grow" data-act="ann" style="display:flex;gap:12px;align-items:center;text-align:left;background:none;padding:0;color:inherit"><span class="annic"><svg width="20" height="20"><use href="#i-spark"/></svg></span><span><b>Das größte Update kommt bald</b><br><span class="hint" style="margin:0">Login, Sync, Mitteilungen und eine KI. Mehr erfahren</span></span></button><button data-act="annx" aria-label="Ausblenden" class="annx">✕</button></div>`;
  $('#banner').innerHTML=ann+bn;
  const m=weekStart(0);let tw=0,ts=0;for(let i=0;i<7;i++){const dd=new Date(m);dd.setDate(m.getDate()+i);const kk=dk(dd);tw+=work(kk);ts+=soll(kk)}
@@ -1489,7 +1547,7 @@ const FAQ=[
  {q:'Ich habe etwas gelöscht – geht das zurück?',a:'Ja, direkt nach dem Löschen erscheint oben „Rückgängig“. Ein paar Sekunden lang kannst du alles zurückholen.',k:['geloescht','loeschen','rueckgaengig','zurueck','versehentlich','weg'],act:''},
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
-const ACT={mem:['Gedächtnis',()=>memSheet()],aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
+const ACT={stat:['Statistik',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('#hmap'),false),450)}],wrap:['Rückblick',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('[data-wrap]'),false),450)}],tt:['Stundenplan',()=>ttSheet()],quiz:['Lern-Quiz',()=>quizSheet()],wr:['Wochen-Rückblick',()=>weekReview()],tts:['Vorlesen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('[data-tts]')||$('#box [data-act2=cloud]'),false),450)}],mem:['Gedächtnis',()=>memSheet()],aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
  aicam:['Kamera zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiCam')||$('#box [data-act2=cloud]'),false),450)}],
  bhai:['Berichtsheft öffnen',()=>{if(!$('[data-bhai]'))bhSheet(0);setTimeout(()=>pointAt($('[data-bhai]'),false),450)}],
  fr:['Freunde öffnen',()=>{if(!$('#frBody')&&$('#box .sh h3')?.textContent!=='Freunde')frSheet()}],todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
@@ -1569,11 +1627,11 @@ function openFaq(){
     else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts.${AU?' Vielleicht hilft dir eins davon:':' Mit Konto beantwortet dir die KI auch freie Fragen.'}</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
    $('#chat').scrollTop=1e6},500+Math.random()*300)};
  const sug=[run()?'Wann hab ich Feierabend?':'Einstempeln','Wie steht meine Gleitzeit?','Was muss ich noch machen?',...(LM()?['Wann ist mein nächster Test?']:[]),'Wie viel hab ich diese Woche gearbeitet?','Wie viel Urlaub hab ich noch?','Ich hab vergessen zu stempeln'];
- open(`<div class="grab"></div><div class="aihead"><span class="aiav"><svg width="20" height="20"><use href="#i-spark"/></svg></span><div class="grow"><h3>Assistent</h3><small>${AU?'<i class="aion"></i>KI · kennt deine Zeiten, Noten und To-dos':'Hilfe · für KI-Antworten anmelden'}</small></div>${AU?`<button class="aimembtn" data-act2="mem" aria-label="Gedächtnis">🧠<b>${(S.aimem||[]).length||''}</b></button>`:''}</div>
+ open(`<div class="grab"></div><div class="aihead"><span class="aiav"><svg width="20" height="20"><use href="#i-spark"/></svg></span><div class="grow"><h3>Assistent</h3><small>${AU?'<i class="aion"></i>KI · kennt deine Zeiten, Noten und To-dos':'Hilfe · für KI-Antworten anmelden'}</small></div>${AU?`<button class="aimembtn${ttsOn()?' on':''}" data-tts aria-label="Vorlesen">${ttsOn()?'🔊':'🔈'}</button><button class="aimembtn" data-act2="mem" aria-label="Gedächtnis">🧠<b>${(S.aimem||[]).length||''}</b></button>`:''}</div>
  <div class="chat" id="chat"><div class="msg bot"><b>Hallo${S.profile.name?' '+esc(S.profile.name):''}.</b><span>Ich beantworte Fragen zu deinen Zeiten und erledige Dinge für dich – zum Beispiel einstempeln, eine Pause starten oder ein To-do anlegen.</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}</div></div>
  <div class="sugg aisugg">${sug.slice(0,5).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>
  <form class="ask" id="ask">${AU?'<button class="sbtn aitool" type="button" id="aiCam" aria-label="Foto"><svg width="20" height="20"><use href="#i-cam"/></svg></button><input type="file" accept="image/*" id="aiPic" hidden>':''}<input id="askIn" type="text" placeholder="Nachricht an den Assistenten" autocomplete="off" enterkeyhint="send" aria-label="Nachricht"><button class="sbtn aisend" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button>${AU?'<button class="sbtn aitool aimic" type="button" id="aiMic" aria-label="Gedrückt halten zum Sprechen"><svg width="20" height="20"><use href="#i-mic"/></svg></button>':''}</form>`,
- e=>{const t=e.target;const u=t.closest('[data-aiundo]');if(u){S=JSON.parse(AIU[+u.dataset.aiundo]);save();applyLook();render();u.parentNode.innerHTML='<div>↩️ Rückgängig gemacht</div>';return}
+ e=>{const t=e.target;if(t.closest('[data-tts]'))return ttsToggle(t.closest('[data-tts]'));const u=t.closest('[data-aiundo]');if(u){S=JSON.parse(AIU[+u.dataset.aiundo]);save();applyLook();render();u.parentNode.innerHTML='<div>↩️ Rückgängig gemacht</div>';return}
   if(t.closest('[data-pimp]')&&pend){const k=new Set([...t.closest('.aipick').querySelectorAll('input:checked')].map(x=>x.dataset.pk)),n=photoImport(pend,k);pend=null;t.closest('.aipick').innerHTML=`<div>✅ ${n} ${n===1?'Eintrag':'Einträge'} übernommen</div>`;return}
   if(t.closest('#aiCam'))return $('#aiPic').click();const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
   const a=t.closest('[data-act2]');if(a&&ACT[a.dataset.act2])ACT[a.dataset.act2][1]()});
@@ -1628,16 +1686,18 @@ function memApply(o){const M=S.aimem||(S.aimem=[]),out=[],key=t=>t.toLowerCase()
  (Array.isArray(o.forget)?o.forget:[]).forEach(f=>{const k=key(String(f));const i=M.findIndex(m=>key(m.t)===k||k&&key(m.t).includes(k));if(i>-1){out.push('🗑️ Vergessen: '+esc(M[i].t));M.splice(i,1)}});
  (Array.isArray(o.remember)?o.remember:[]).slice(0,5).forEach(r=>{const t=String(r||'').trim().slice(0,200);if(t&&!M.some(m=>key(m.t)===key(t))){M.push({id:now()+M.length,t,at:now()});out.push('🧠 Gemerkt: '+esc(t))}});
  if(M.length>60)M.splice(0,M.length-60);if(out.length)save();return out}
-const AIU=[],actHtml=o=>{const sn=snap(),done=doActs(o.actions),mem=memApply(o);if(done.length)AIU.push(sn);return'<span class="ai">'+esc(o.say||'Erledigt.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+(mem.length?`<div class="aimem">${mem.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-act2="mem">Gedächtnis ansehen</button></div>`:'')+(done.length?`<div class="aidone">${done.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-aiundo="${AIU.length-1}">Rückgängig</button></div>`:'')};
+const AIU=[],actHtml=o=>{const sn=snap(),done=doActs(o.actions),mem=memApply(o);ttsSay(o.say);if(done.length)AIU.push(sn);return'<span class="ai">'+esc(o.say||'Erledigt.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+(mem.length?`<div class="aimem">${mem.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-act2="mem">Gedächtnis ansehen</button></div>`:'')+(done.length?`<div class="aidone">${done.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-aiundo="${AIU.length-1}">Rückgängig</button></div>`:'')};
 // Foto → Vorschau → übernehmen
 function photoHtml(r){const L=[];(r.exams||[]).forEach((x,i)=>okD(x.date)&&L.push(['e',i,`📚 ${esc(x.examType||'Test')} ${esc(x.subject||'')} · ${x.date}${x.text?' – '+esc(x.text):''}`]));
  (r.grades||[]).forEach((x,i)=>(x.grade||x.pct!=null)&&L.push(['g',i,`🎓 ${esc(x.subject||'')} · Note ${x.grade||pctToG(+x.pct)}${x.pct!=null?' ('+Math.round(x.pct)+' %)':''}`]));
  (r.todos||[]).forEach((x,i)=>x.text&&L.push(['t',i,`📝 ${esc(x.text)}${okD(x.date)?' · bis '+x.date:''}`]));
+ (r.absences||[]).forEach((x,i)=>okD(x.date)&&AIE[x.absType]&&L.push(['a',i,`${AIE[x.absType]} ${esc(TYPES[x.absType]||x.absType)} · ${x.date}`]));
  const ls=(r.lessons||[]).filter(x=>x.subject&&x.day>=1&&x.day<=6);if(ls.length)L.push(['l',0,`🗓️ Stundenplan: ${ls.length} Stunden, ${new Set(ls.map(x=>x.subject.toLowerCase())).size} Fächer`]);
  return'<span class="ai">'+esc(r.say||'Das hab ich erkannt:')+'</span>'+(L.length?`<div class="aipick">${L.map(([k,i,t])=>`<label><input type="checkbox" checked data-pk="${k}${i}"><span>${t}</span></label>`).join('')}<button class="msgact" data-pimp>Übernehmen →</button></div>`:'<small style="opacity:.6">Nichts zum Übernehmen gefunden.</small>')}
 function photoImport(r,keys){const out=[],has=k=>keys.has(k);let id=now();
  (r.exams||[]).forEach((x,i)=>{if(has('e'+i)&&okD(x.date)){const s=subjFor(x.subject);S.school.exams.push({id:id++,subj:s.id,date:x.date,type:ET.includes(x.examType)?x.examType:'Test',title:String(x.text||'').slice(0,100),graded:false});out.push(1)}});
  (r.grades||[]).forEach((x,i)=>{if(has('g'+i))out.push(...doActs([{type:'grade',subject:x.subject,grade:x.grade,pct:x.pct,examType:x.examType,date:x.date}]))});
+ (r.absences||[]).forEach((x,i)=>{if(has('a'+i)&&okD(x.date)&&AIE[x.absType]){S.abs[x.date]=x.absType;out.push(1)}});
  (r.todos||[]).forEach((x,i)=>{if(has('t'+i)&&x.text){S.todos.unshift({id:id++,t:String(x.text).slice(0,300),d:false,p:false,due:okD(x.date)?x.date:'',list:''});out.push(1)}});
  if(has('l0'))(r.lessons||[]).forEach(x=>{if(!x.subject||!(x.day>=1&&x.day<=6))return;const s=subjFor(x.subject),d=Math.round(x.day)-1,f=/^\d\d:\d\d$/.test(x.from)?x.from:'';if(!S.school.lessons.some(l=>l.subj===s.id&&l.day===d&&l.from===f)){S.school.lessons.push({id:id++,subj:s.id,day:d,from:f,to:/^\d\d:\d\d$/.test(x.to)?x.to:'',room:String(x.room||'').slice(0,20)});out.push(1)}});
  save();try{render()}catch(e){}return out.length}
@@ -1690,6 +1750,136 @@ async function frSheet(){
  draw();const iv=setInterval(()=>{if(!$('#frBody'))return clearInterval(iv);if(!document.hidden&&!document.activeElement?.closest?.('#frAdd'))draw()},60e3)}
 (()=>{const m=location.search.match(/[?&]f=([A-Z0-9]{6})\b/i);if(!m)return;history.replaceState(null,'',location.pathname+location.hash);sessionStorage.setItem('frInv',m[1].toUpperCase());setTimeout(frSheet,1200)})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)frQ()});
+/* ===== 8.0: Statistik, Wrapped, Stundenplan, Notenrechner, Lern-Quiz, Wochen-Rückblick, Vorlesen ===== */
+const minOfDay=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()},hhmm=m=>pad(Math.floor(m/60))+':'+pad(Math.round(m%60));
+function yearStats(y){y=y||new Date().getFullYear();const st={y,h:0,days:0,long:null,early:null,late:null,wd:[0,0,0,0,0,0,0],starts:[],over:0};
+ const end=new Date(Math.min(+new Date(y,11,31),now()));
+ for(const d=new Date(y,0,1);d<=end;d.setDate(d.getDate()+1)){const k=dk(d),x=day(k);st.over+=x.w-x.so;const w=Math.max(0,x.w-x.cr);if(!x.es.length||w<=0)continue;
+  st.h+=w;st.days++;st.wd[wdi(d)]+=w;const s=Math.min(...x.es.map(e=>e.s)),e=Math.max(...x.es.map(e=>e.e||now())),sm=minOfDay(s),em=minOfDay(e);st.starts.push(sm);
+  if(!st.long||w>st.long.w)st.long={k,w};if(!st.early||sm<st.early.m)st.early={k,m:sm};if(!st.late||em>st.late.m)st.late={k,m:em}}
+ st.avgStart=st.starts.length?st.starts.reduce((a,b)=>a+b,0)/st.starts.length:null;st.fav=st.days?st.wd.indexOf(Math.max(...st.wd)):null;
+ st.type=st.avgStart==null?null:st.avgStart<420?['Frühaufsteher','🌅','Du startest im Schnitt vor 7 Uhr.']:st.avgStart<510?['Klassiker','☕','Pünktlich wie ein Uhrwerk.']:['Nachteule','🦉','Du lässt es morgens gemütlich angehen.'];
+ const gk=Object.keys(S.gym.days||{}).filter(k=>k.startsWith(y+'-')),gt={};gk.forEach(k=>{const t=(S.gym.days[k].t||'Training').trim();gt[t]=(gt[t]||0)+1});
+ st.gym=gk.length;st.gymFav=Object.entries(gt).sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
+ const gr=S.school.grades.filter(g=>String(g.date).startsWith(y+'-'));st.grades=gr.length;st.exams=S.school.exams.filter(x=>String(x.date).startsWith(y+'-')&&x.date<=dk(now())).length;
+ const av=S.school.subjects.map(s=>[s,subjAvg(s)]).filter(x=>x[1]).sort((a,b)=>a[1].g-b[1].g);st.best=av[0]||null;
+ st.todos=S.todos.filter(t=>t.d).length;st.notes=S.notes.filter(n=>new Date(n.at).getFullYear()===y).length;st.urlaub=urlaub().taken;return st}
+// Prognose: Gleitzeit am Monatsende mit dem Schnitt der letzten 20 Arbeitstage
+function forecast(){const t=new Date();t.setHours(0,0,0,0);let n=0,sum=0;for(let i=1;i<60&&n<20;i++){const d=new Date(t);d.setDate(t.getDate()-i);const k=dk(d),x=day(k);if(!x.es.length)continue;sum+=x.w-x.so;n++}
+ const avg=n?sum/n:0,last=new Date(t.getFullYear(),t.getMonth()+1,0);let rest=0;for(const d=new Date(t);d<=last;d.setDate(d.getDate()+1)){const k=dk(d);if(soll(k)>0&&!S.abs[k]&&(k!==dk(now())||!day(k).es.length))rest++}
+ return{end:saldo()+avg*rest,avg,rest,month:last.toLocaleDateString('de-AT',{month:'long'})}}
+function heatHTML(y){const j1=new Date(y,0,1),st=new Date(j1);st.setDate(j1.getDate()-wdi(j1));const t=dk(now());let h='';
+ for(let c=0;c<53;c++){h+='<div class="hcol">';for(let r=0;r<7;r++){const d=new Date(st);d.setDate(st.getDate()+c*7+r);const k=dk(d);
+  if(d.getFullYear()!==y){h+='<i class="hx"></i>';continue}if(k>t){h+='<i class="hf"></i>';continue}
+  const x=day(k),w=Math.max(0,x.w-x.cr),so=x.so||8*H,ab=S.abs[k],lv=ab&&!w?'ha-'+ab:w<=0?'':w/so<.5?'h1':w/so<.9?'h2':w/so<1.1?'h3':'h4';
+  h+=`<i class="${lv}" title="${k}"></i>`}h+='</div>'}return h}
+function statSheet(){const y=new Date().getFullYear(),st=yearStats(y),f=forecast(),u=urlaub();
+ const tile=(v,l)=>`<div><b class="num">${v}</b><span>${l}</span></div>`;
+ open(head('Statistik')+`<div class="wrapcta" data-wrap><span class="wcs">✨</span><span class="grow"><b>Dein ${y} – der Rückblick</b><small>Deine Highlights als Story zum Teilen</small></span>${chev}</div>
+ <div class="tiles st4">${tile(Math.round(st.h/H).toLocaleString('de-AT'),'Stunden '+y)}${tile(st.days,'Arbeitstage')}${tile(st.days?hm(st.h/st.days):'–','Ø pro Tag')}${tile(sgnHM(st.over),'Plus/Minus '+y)}</div>
+ <div class="slbl" style="margin-top:18px">Dein Jahr als Heatmap</div><div class="grp heat"><div class="hscroll hmap" id="hmap">${heatHTML(y)}</div><div class="hleg"><span>weniger</span><i></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>mehr</span><i class="ha-urlaub"></i><span>Urlaub</span><i class="ha-schule"></i><span>Schule</span></div></div>
+ <div class="slbl" style="margin-top:18px">Prognose</div><div class="grp">
+ <div class="row"><span class="grow">Gleitzeit Ende ${f.month}<small>bei deinem Schnitt von ${sgnHM(f.avg)} pro Tag · noch ${f.rest} Arbeitstage</small></span><span class="val num ${f.end>=0?'plus':'minus'}">≈ ${sgnHM(f.end)}</span></div>
+ <div class="row"><span class="grow">Urlaub übrig<small>${u.used} von ${S.urlaubTage} Tagen verplant</small></span><span class="val num">${u.rest} Tage</span></div></div>
+ <div class="slbl" style="margin-top:18px">Rekorde</div><div class="grp">
+ ${st.long?`<div class="row"><span class="grow">Längster Tag<small>${fromDk(st.long.k).toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'})}</small></span><span class="val num">${hm(st.long.w)} Std.</span></div>`:''}
+ ${st.early?`<div class="row"><span class="grow">Frühester Start<small>${fromDk(st.early.k).toLocaleDateString('de-AT',{day:'numeric',month:'long'})}</small></span><span class="val num">${hhmm(st.early.m)}</span></div>`:''}
+ ${st.fav!=null?`<div class="row"><span class="grow">Lieblingstag<small>an dem du am meisten arbeitest</small></span><span class="val">${WD[st.fav]}</span></div>`:''}
+ ${st.type?`<div class="row"><span class="grow">Dein Typ<small>${st.type[2]}</small></span><span class="val">${st.type[1]} ${st.type[0]}</span></div>`:''}
+ ${!st.days?'<div class="row"><span class="grow hint" style="margin:0">Noch keine Arbeitstage in diesem Jahr.</span></div>':''}</div>
+ <button class="pill" data-wr style="width:100%;margin-top:16px"><svg><use href="#i-spark"/></svg>Wochen-Rückblick</button>`,
+ e=>{if(e.target.closest('[data-wrap]'))return wrapped();if(e.target.closest('[data-wr]'))return weekReview()});
+ const hmEl=$('#hmap');if(hmEl)requestAnimationFrame(()=>{const c=hmEl.children[Math.min(52,Math.floor((now()-new Date(y,0,1))/(7*D))+1)];if(c)hmEl.scrollLeft=c.offsetLeft-hmEl.clientWidth+40})}
+// Wrapped: Jahresrückblick als Story
+function wrapped(){const st=yearStats(),y=st.y,name=S.profile.name?esc(S.profile.name):'';close();
+ const N=(v,f)=>`<b class="wbig" data-n="${v}" data-f="${f||''}">0</b>`,sl=[];
+ sl.push(['w0',`<small>Stempeluhr · ${y}</small><h2>${name?name+',<br>':''}dein Jahr<br>in Zahlen.</h2><p>Tippen zum Weiterblättern</p>`]);
+ if(st.days){sl.push(['w1',`<small>Du hast gearbeitet</small>${N(Math.round(st.h/H),'Std')}<p>Das sind ${String(Math.round(st.h/D*10)/10).replace('.',',')} ganze Tage am Stück – an ${st.days} Arbeitstagen.</p>`]);
+  sl.push(['w2',`<small>Dein längster Tag</small>${N(Math.round(st.long.w/H*10)/10,'Std')}<p>${fromDk(st.long.k).toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'})}.${st.early?` Und am ${fromDk(st.early.k).toLocaleDateString('de-AT',{day:'numeric',month:'long'})} warst du schon um ${hhmm(st.early.m)} da.`:''}</p>`]);
+  if(st.type)sl.push(['w3',`<small>Dein Arbeits-Typ</small><div class="wemo">${st.type[1]}</div><h2>${st.type[0]}</h2><p>${st.type[2]} Dein Lieblingstag: ${WD[st.fav]}.</p>`]);
+  sl.push(['w4',`<small>Dein Gleitzeit-Saldo ${y}</small><b class="wbig">${sgnHM(st.over)}</b><p>${st.over>=0?'Mehr gearbeitet als nötig – gönn dir mal früher Feierabend.':'Ein bisschen im Minus – das holst du locker auf.'}</p>`])}
+ if(st.gym)sl.push(['w5',`<small>Im Gym</small>${N(st.gym,'×')}<p>${st.gymFav?`Am liebsten: <b>${esc(st.gymFav)}</b>. `:''}Stark geblieben 💪</p>`]);
+ if(st.grades||st.exams)sl.push(['w6',`<small>In der Berufsschule</small>${N(st.exams||st.grades,st.exams?'Tests':'Noten')}<p>${st.best?`Dein bestes Fach: <b>${esc(st.best[0].name)}</b> mit Ø ${fmtG(Math.round(st.best[1].g*10)/10)}.`:'Weiter so!'}</p>`]);
+ if(st.todos||st.notes)sl.push(['w7',`<small>Erledigt</small>${N(st.todos,'To-dos')}<p>Dazu ${st.notes} ${st.notes===1?'Notiz':'Notizen'}${st.urlaub?` und ${st.urlaub} Tage Urlaub`:''}.</p>`]);
+ sl.push(['w8',`<small>Das war dein ${y}</small><div class="wsum">${[[hm(st.h),'Stunden'],[st.days,'Arbeitstage'],[st.gym,'Gym'],[sgnHM(st.over),'Gleitzeit']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><button class="wshare" data-wshare>Teilen</button>`]);
+ const ov=document.createElement('div');ov.className='wrapv';ov.innerHTML=`<div class="wbars">${sl.map(()=>'<i><b></b></i>').join('')}</div><button class="wx" aria-label="Schließen">✕</button>${sl.map(([c,h])=>`<section class="wsl ${c}">${h}</section>`).join('')}`;
+ document.body.appendChild(ov);let i=-1,tm;
+ const count=el=>{const v=+el.dataset.n,f=el.dataset.f,t0=performance.now(),dec=v%1!==0;const fr=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3),x=v*e;el.textContent=(dec?x.toFixed(1).replace('.',','):Math.round(x).toLocaleString('de-AT'))+(f?' '+f:'');if(p<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
+ const show=n=>{if(n<0)n=0;if(n>=sl.length)return end();i=n;clearTimeout(tm);ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===i));
+  ov.querySelectorAll('.wbars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'cur':''});ov.querySelectorAll('.wsl.on [data-n]').forEach(count);if(i<sl.length-1)tm=setTimeout(()=>show(i+1),5200)};
+ const end=()=>{clearTimeout(tm);ov.classList.add('out');setTimeout(()=>ov.remove(),350)};
+ ov.addEventListener('click',e=>{if(e.target.closest('.wx'))return end();if(e.target.closest('[data-wshare]'))return wrapShare(st);show(e.clientX<innerWidth*.3?i-1:i+1)});
+ requestAnimationFrame(()=>{ov.classList.add('in');show(0)})}
+async function wrapShare(st){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1920);
+ g.addColorStop(0,'#1a1250');g.addColorStop(.5,'#5b21b6');g.addColorStop(1,'#db2777');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.fillStyle='#fff';x.textAlign='center';
+ x.font='600 44px -apple-system,system-ui,sans-serif';x.globalAlpha=.75;x.fillText('STEMPELUHR · '+st.y,540,230);x.globalAlpha=1;
+ x.font='800 120px -apple-system,system-ui,sans-serif';x.fillText('Mein Jahr',540,400);
+ [[hm(st.h),'Stunden gearbeitet'],[String(st.days),'Arbeitstage'],[String(st.gym),'Gym-Trainings'],[sgnHM(st.over),'Gleitzeit']].forEach(([v,l],j)=>{const yy=640+j*300;
+  x.font='800 150px -apple-system,system-ui,sans-serif';x.fillText(v,540,yy);x.font='500 48px -apple-system,system-ui,sans-serif';x.globalAlpha=.8;x.fillText(l,540,yy+70);x.globalAlpha=1});
+ if(st.type){x.font='600 54px -apple-system,system-ui,sans-serif';x.fillText(st.type[1]+' '+st.type[0],540,1800)}
+ const b=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([b],'Mein-Jahr-'+st.y+'.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Mein Jahr'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name;a.click();toast('Bild gespeichert')}}
+// Stundenplan
+const DSH=['Mo','Di','Mi','Do','Fr','Sa'];let ttDay=Math.min(4,wdi(new Date()));
+function ttSheet(){const L=S.school.lessons;
+ const draw=()=>{const ls=L.filter(l=>l.day===ttDay).sort((a,b)=>(a.from||'99')<(b.from||'99')?-1:1);
+  return head('Stundenplan')+`<div class="ttdays">${DSH.map((d,i)=>`<button data-td="${i}" aria-pressed="${i===ttDay}">${d}<i>${L.filter(l=>l.day===i).length||''}</i></button>`).join('')}</div>
+  <div class="grp" style="margin-top:12px">${ls.map(l=>{const s=subj(l.subj);return`<button class="row" data-tl="${l.id}">${dot(s?s.color:'#888')}<span class="grow">${esc(s?s.name:'?')}${l.room?`<small>Raum ${esc(l.room)}</small>`:''}</span><span class="val num">${l.from||'–'}${l.to?' – '+l.to:''}</span>${chev}</button>`}).join('')||'<div class="empty">Keine Stunden am '+WD[ttDay]+'</div>'}</div>
+  <button class="obb" data-tadd style="margin-top:14px">Stunde hinzufügen</button><p class="hint">Tipp: Im Assistenten kannst du auch ein Foto vom Stundenplan machen.</p>`};
+ open(draw(),e=>{const t=e.target,d=t.closest('[data-td]');if(d){ttDay=+d.dataset.td;box.innerHTML=draw();return}
+  const l=t.closest('[data-tl]');if(l)return lessonSheet(+l.dataset.tl);if(t.closest('[data-tadd]'))lessonSheet(null)})}
+function lessonSheet(id){const X=S.school.lessons.find(l=>l.id===id);if(!S.school.subjects.length)return toast('Leg zuerst ein Fach an');
+ const d=X?{...X}:{id:now(),subj:S.school.subjects[0].id,day:ttDay,from:'08:00',to:'08:50',room:''};
+ form(X?'Stunde':'Neue Stunde',d,d=>`<div class="grp">${fRow('Fach',`<select class="sl" data-f="subj" data-n>${subjOpts(d.subj)}</select>`)}${fRow('Tag',`<select class="sl" data-f="day" data-n>${DSH.map((x,i)=>`<option value="${i}" ${i===d.day?'selected':''}>${WD[i]}</option>`).join('')}</select>`)}${fRow('Von',`<input class="tm" type="time" data-f="from" value="${d.from}">`)}${fRow('Bis',`<input class="tm" type="time" data-f="to" value="${d.to}">`)}${fRow('Raum',`<input class="tx" type="text" data-f="room" value="${esc(d.room||'')}" placeholder="optional">`)}</div>`,
+ d=>{if(!subj(d.subj))return'Bitte ein Fach wählen.';if(!/^\d\d:\d\d$/.test(d.from))return'Bitte eine Startzeit wählen.';d.room=String(d.room||'').slice(0,20);if(X)Object.assign(X,d);else S.school.lessons.push(d);ttDay=d.day;setTimeout(ttSheet,360)},
+ X&&(()=>{S.school.lessons=S.school.lessons.filter(l=>l.id!==id);setTimeout(ttSheet,360)}))}
+function nextLesson(){const k=dk(now());if(S.abs[k]!=='schule')return null;const c=clk(now()),ls=S.school.lessons.filter(l=>l.day===wdi(new Date())&&l.from).sort((a,b)=>a.from<b.from?-1:1);
+ const cur=ls.find(l=>l.from<=c&&(l.to||l.from)>c),nx=ls.find(l=>l.from>c);return cur?{l:cur,now:true}:nx?{l:nx,now:false}:null}
+// Notenrechner: was brauchst du beim nächsten Test für Ø 1–4?
+function needHTML(gs,sid){const nx=S.school.exams.filter(x=>x.subj===sid&&x.date>=dk(now())).sort((a,b)=>a.date<b.date?-1:1)[0],type=nx?nx.type:'Test',w=gw(type),k=S.school.key,allP=gs.every(x=>x.pct!=null);
+ let W=0,tp=0,tg=0;gs.forEach(x=>{const q=gw(x.type);W+=q;tg+=gOf(x)*q;if(allP)tp+=x.pct*q});
+ const cells=[1,2,3,4].map(g=>{let v,ok;if(allP){const p=((g<4?k[g-1]:k[3]+.5)*(W+w)-tp)/w;ok=p<=100;v=p<=0?'sicher':ok?Math.ceil(p)+' %':'zu spät'}
+  else{const x=((g+.49)*(W+w)-tg)/w;ok=x>=1;v=x>=5?'sicher':ok?'Note '+Math.floor(x):'zu spät'}
+  return`<div class="${ok?'':'no'}"><span class="gb g${g}">${g}</span><b>${v}</b></div>`}).join('');
+ return`<div class="slbl" style="margin-top:16px">Was brauchst du ${nx?'bei '+esc(type)+' '+relDay(inDays(nx.date)).toLowerCase():'beim nächsten Test'}?</div><div class="need">${cells}</div><p class="hint" style="margin-top:6px">Für einen Ø von 1, 2, 3 oder 4${w>1?' · zählt doppelt':''}.</p>`}
+// Lern-Quiz / Prüfungs-Simulator
+function quizSheet(topic){if(!AU)return toast('Für das Quiz bitte zuerst anmelden');let img=null,Q=null,qi=0,score=0;
+ const start=()=>head('Lern-Quiz')+`<div class="frhero" style="padding-top:4px"><span class="frbig">🧠</span><b>Prüfungs-Simulator</b><span>Gib ein Thema ein oder fotografier deine Notizen – die KI macht dir 6 Fragen und gibt dir am Ende eine Note.</span></div>
+  <div class="grp"><label class="row"><input class="tx" id="qzT" type="text" value="${esc(topic||'')}" placeholder="z. B. NWTA – Ohmsches Gesetz" style="width:100%;text-align:left"></label></div>
+  <button class="pill" data-qpic style="width:100%;margin-top:12px">${img?'✅ Foto dabei – anderes wählen':'📷 Notizen fotografieren (optional)'}</button><input type="file" accept="image/*" id="qzPic" hidden>
+  <button class="obb" data-qgo style="margin-top:14px">Quiz starten</button>`;
+ const ques=()=>{const x=Q.questions[qi];return head(esc(Q.title||'Lern-Quiz'))+`<div class="qzbar"><i style="width:${qi/Q.questions.length*100}%"></i></div><p class="hint" style="margin:10px 0 4px">Frage ${qi+1} von ${Q.questions.length}</p><h3 class="qzq">${esc(x.q)}</h3><div class="qzo">${x.options.map((o,j)=>`<button data-qa="${j}">${esc(o)}</button>`).join('')}</div><div id="qzEx"></div>`};
+ const fin=()=>{const p=score/Q.questions.length*100,g=pctToG(p);return head('Ergebnis')+`<div class="frhero"><span class="gb big g${g}" style="margin:0 auto 10px">${g}</span><b>${score} von ${Q.questions.length} richtig · ${Math.round(p)} %</b><span>${g<=2?'Stark! Du bist bereit. 🎉':g<=4?'Gut – schau dir die Fehler nochmal an.':'Da geht noch was – üb nochmal!'}</span></div><button class="obb" data-qagain>Neues Quiz zum Thema</button><button class="pill" data-close style="width:100%;margin-top:10px">Fertig</button>`};
+ const qrun=async()=>{const t=($('#qzT')||{}).value||topic||'';if(!t.trim()&&!img)return toast('Gib ein Thema ein oder mach ein Foto');topic=t;
+  box.innerHTML=head('Lern-Quiz')+'<div class="frload" style="flex-direction:column;gap:14px"><i class="aispin"></i><span class="hint">KI denkt sich Fragen aus …</span></div>';
+  try{const r=await aiCall('quiz',{q:t,image:img});Q={title:String(r.title||t).slice(0,60),questions:(Array.isArray(r.questions)?r.questions:[]).filter(x=>x&&x.q&&Array.isArray(x.options)&&x.options.length>=2&&x.correct>=0&&x.correct<x.options.length).slice(0,10)};
+   if(!Q.questions.length)throw new Error('Keine Fragen bekommen – versuch ein anderes Thema');qi=0;score=0;box.innerHTML=ques()}catch(err){box.innerHTML=start();toast(err.message==='login'?'Bitte neu anmelden':'KI: '+err.message)}};
+ open(start(),async e=>{const t=e.target;
+  if(t.closest('[data-qpic]'))return $('#qzPic').click();if(t.closest('[data-qgo]'))return qrun();if(t.closest('[data-qagain]')){img=null;return qrun()}
+  const a=t.closest('[data-qa]');if(a&&!a.closest('.qzo.done')){const x=Q.questions[qi],j=+a.dataset.qa,ok=j===+x.correct;if(ok)score++;
+   const o=a.closest('.qzo');o.classList.add('done');o.children[+x.correct].classList.add('ok');if(!ok)a.classList.add('bad');if(navigator.vibrate)navigator.vibrate(ok?8:[20,40,20]);
+   $('#qzEx').innerHTML=`<div class="qzex ${ok?'ok':'bad'}"><b>${ok?'Richtig!':'Leider falsch.'}</b> ${esc(x.explain||'')}</div><button class="obb" data-qn style="margin-top:12px">${qi+1<Q.questions.length?'Weiter':'Ergebnis'}</button>`;return}
+  if(t.closest('[data-qn]')){qi++;box.innerHTML=qi<Q.questions.length?ques():fin();box.scrollTop=0}},
+ async e=>{if(e.target.id!=='qzPic')return;const f=e.target.files[0];if(!f)return;try{img={mime:'image/jpeg',data:await shrink(f)};const tv=$('#qzT').value;box.innerHTML=start();$('#qzT').value=tv}catch(err){toast('Das Bild kann ich nicht öffnen')}})}
+// Wochen-Rückblick
+function wrWeek(){return new Date().getDay()===0?0:-1}
+function weekReview(){const off=wrWeek(),m=weekStart(off),key=dk(m);S.wr=key;save();
+ let w=0,so=0,dd=0,best=null,gym=0;for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),x=day(k);w+=x.w;so+=x.so;if(x.es.length){dd++;if(!best||x.w>best.w)best={k,w:x.w}}if(S.gym.days[k])gym++}
+ const end=new Date(m);end.setDate(m.getDate()+6);const kw=key+'…'+dk(end),ex=S.school.exams.filter(x=>x.date>=key&&x.date<=dk(end)).length;
+ const tile=(v,l,c='')=>`<div><b class="num ${c}">${v}</b><span>${l}</span></div>`;
+ open(head('Wochen-Rückblick')+`<p class="hint" style="margin:-4px 0 12px">${m.toLocaleDateString('de-AT',{day:'numeric',month:'long'})} – ${end.toLocaleDateString('de-AT',{day:'numeric',month:'long'})}</p>
+ <div class="tiles st4">${tile(hm(w),'Stunden')}${tile(sgnHM(w-so),'Plus/Minus',w>=so?'plus':'minus')}${tile(dd,'Arbeitstage')}${tile(S.gym.on?gym+'×':ex,S.gym.on?'Gym':'Tests')}</div>
+ ${best?`<div class="grp" style="margin-top:12px"><div class="row"><span class="grow">Stärkster Tag<small>${fromDk(best.k).toLocaleDateString('de-AT',{weekday:'long'})}</small></span><span class="val num">${hm(best.w)} Std.</span></div></div>`:''}
+ <div class="slbl" style="margin-top:18px">Dein Coach</div><div class="grp coach" id="wrAI">${AU?'<div class="frload" style="padding:22px"><i class="aispin"></i></div>':'<div class="row"><span class="grow hint" style="margin:0">Melde dich an, dann gibt dir die KI hier jede Woche einen persönlichen Tipp.</span></div>'}</div>`,()=>{});
+ if(AU)sbF('/functions/v1/ai',{method:'POST',body:JSON.stringify({mode:'chat',ctx:aiCtx(),q:`Schreib mir einen kurzen, persönlichen Wochen-Rückblick (höchstens 4 Sätze) für die Woche ${kw}: ${hm(w)} Std. gearbeitet bei ${hm(so)} Soll, ${dd} Arbeitstage${S.gym.on?', '+gym+'× Gym':''}${ex?', '+ex+' Tests':''}. Lob, was gut lief, und gib genau einen konkreten Tipp für nächste Woche.`})})
+  .then(r=>{const el=$('#wrAI');if(el){el.innerHTML=`<p class="coachtx">${esc(r.a||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`;ttsSay(r.a)}})
+  .catch(err=>{const el=$('#wrAI');if(el)el.innerHTML=`<div class="row"><span class="grow hint" style="margin:0">KI: ${esc(err.message)}</span></div>`})}
+// Vorlesen der KI-Antworten
+const TTSK=KEY+'-tts',ttsOn=()=>{try{return localStorage.getItem(TTSK)==='1'}catch(e){return false}};
+function ttsSay(t){if(!ttsOn()||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\*\*|[#*_`]/g,'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').slice(0,600));u.lang='de-DE';u.rate=1.04;
+ const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)&&/premium|enhanced|anna|petra|helena/i.test(v.name))||speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function ttsToggle(b){const on=!ttsOn();try{localStorage.setItem(TTSK,on?'1':'0')}catch(e){}if(window.speechSynthesis){speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance('Ich lese dir ab jetzt vor.');u.lang='de-DE';speechSynthesis.speak(u)}}
+ if(b){b.textContent=on?'🔊':'🔈';b.classList.toggle('on',on)}toast(on?'Vorlesen an':'Vorlesen aus')}
 $('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#replayFx'))return replayFx();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
@@ -1875,6 +2065,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'8.0',d:'7. Dezember 2026',big:true,tag:'Das große Update',items:[['i-spark','Dein Jahr – der Rückblick','Deine Stunden, Rekorde, Gym und Noten als animierte Story – mit Bild zum Teilen.','wrap'],['i-cal','Statistik & Heatmap','Dein ganzes Jahr auf einen Blick, Rekorde und eine Prognose für deine Gleitzeit am Monatsende.','stat'],['i-plan','Stundenplan','Mit „Jetzt“ und „Nächste Stunde“ auf der Startseite an Schultagen.','tt'],['i-spark','Lern-Quiz','Prüfungs-Simulator: Thema eingeben oder Notizen fotografieren – 6 Fragen und eine Note.','quiz'],['i-list','Notenrechner','Zeigt bei jedem Fach, wie viel % du beim nächsten Test für einen 1er, 2er, 3er oder 4er brauchst.'],['i-sun','Wochen-Rückblick','Sonntags und montags deine Woche in Zahlen und ein Tipp vom KI-Coach.','wr'],['i-play','KI liest vor','Tipp im Assistenten auf 🔈 – die KI spricht ihre Antworten.','tts'],['i-cam','Screenshot vom Chef','Foto oder Screenshot vom Chat oder Dienstplan – Termine, Aufgaben und freie Tage werden eingetragen.']]},
  {v:'7.3',d:'4. Dezember 2026',big:true,tag:'Dein Look',items:[['i-paint','Wähl deinen Look','7 Designs zum Durchprobieren – Leuchtend, Klassisch in Schwarz-Weiß wie früher, Ozean, Sonnenuntergang und mehr.','set:look','Darstellung'],['i-spark','KI mit Gedächtnis','Sag „Merk dir …“ – die KI merkt sich, was dir wichtig ist. Alles einsehbar über 🧠 im Assistenten.','mem'],['i-spark','Neuer KI-Knopf','Eine Glas-Kugel mit fließendem Farblicht.'],['i-play','Flüssiger','Start und Tab-Wechsel laufen ruckelfrei, und die Tastatur zerteilt das Bild nicht mehr.'],['i-list','Aufgeräumt','Das Wischen zwischen den Seiten ist weg – gewechselt wird über die Tab-Leiste.']]},
  {v:'7.2',d:'3. Dezember 2026',big:true,tag:'Das KI-Update',items:[['i-paint','Leucht-Effekte','Farbiges Licht im Hintergrund, ein leuchtender Ring mit Farbverlauf und Glas mit Lichtkanten. Abschaltbar unter Personalisierung.','set:look','Leucht-Effekte'],['i-mic','Sprach-Assistent','Halt im Assistenten das Mikrofon gedrückt und sag z. B. „Stempel mich ein“ oder „Trag Mathe-Test am Freitag ein“ – die KI erledigt es. Mit Rückgängig-Knopf.','aimic'],['i-cam','Foto statt Abtippen','Fotografier Stundenplan, Testplan oder Notenblatt – die KI erkennt Tests, Noten und Aufgaben und trägt sie für dich ein.','aicam'],['i-spark','KI schreibt dein Berichtsheft','Ein Tipp und die Woche ist ausgefüllt – aus deinen Notizen, Projekten und Schultagen. Was du schon geschrieben hast, bleibt.','bhai'],['i-share','Freunde-Modus','Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – mit Gym-Challenge für die Woche.','fr'],['i-restore','Zuverlässigere KI','Ist die KI gerade überlastet, probiert sie es automatisch nochmal.']]},
  {v:'7.1',d:'3. Dezember 2026',items:[['i-play','Flüssiger','Seiten gleiten beim Wechseln aus der richtigen Richtung, Fenster öffnen und schließen ohne Ruckeln – und es spart Akku.'],['i-logo','Start-Animation repariert','Der Ring zählt beim Öffnen einmal sauber hoch, ohne zurückzuspulen.'],['i-restore','Schutz für deine Daten','Bevor Daten aus dem Konto übernommen werden, macht die App eine Sicherheitskopie. Unter Konto & Sync kannst du den vorherigen Stand wiederherstellen.','cloud']]},
@@ -1905,7 +2096,7 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
  const spot=k=>{if(!k)return;const r=[...document.querySelectorAll('#box .row')].find(x=>x.textContent.includes(k));if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}};
  const gd=$('#tguide'),dot=gd.querySelector('.tdot'),svg=gd.querySelector('svg'),rc=gd.querySelector('rect');
  const gOff=()=>pointAt.stop();
- const G=a=>a==='mem'?['start','#aibtn']:a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
+ const G=a=>a==='stat'||a==='wrap'?['monat','#statBtn']:a==='tt'||a==='quiz'?['planer','[data-p=schule]']:a==='tts'?['start','#aibtn']:a==='mem'?['start','#aibtn']:a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
  // Finger fährt hin, Rand wird umkreist, dann automatisch gedrückt
  const guide=(a,then)=>{const g=G(a);if(!g)return then();if(view!==g[0])go(g[0]);
   later(()=>{const el=typeof g[1]==='string'?document.querySelector(g[1]):g[1]();if(!el)return then();pointAt(el,true,then)},view!==g[0]?120:380)};
@@ -2059,7 +2250,7 @@ function rSchule(){
  el.innerHTML=hd('Noten','grade',tot!=null?`<span class="tot">Ø ${fmtG(Math.round(tot*10)/10)}</span>`:'')+
  `<div class="grp">${av.map(([s,a])=>`<button class="row" data-sj="${s.id}">${dot(s.color)}<span class="grow">${esc(s.name)}${s.groups&&s.groups.length?`<small>${s.groups.length} Gruppen</small>`:''}</span>${a&&a.pct!=null?`<span class="val num">${fmtP(a.pct)} %</span>`:''}<span class="gb${a?' g'+Math.round(a.g):''}">${a?fmtG(a.g):'–'}</span></button>`).join('')}</div>`+
  hd('Tests','exam')+(ex.length?`<div class="grp">${ex.map(x=>{const s=subj(x.subj),n=inDays(x.date);return`<button class="row" data-ex="${x.id}">${dot(s?s.color:'#888')}<span class="grow">${esc(s?s.name:'?')} · ${esc(x.type)}${x.title?`<small>${esc(x.title)}</small>`:''}</span><span class="val${n<=2?' soon':''}">${n<0?'Note?':relDay(n)}</span></button>`}).join('')}</div>`:'<p class="hint" style="margin:0 6px">Keine Tests geplant.</p>')+
- `<div class="lnk"><button data-sa="subj">Fächer</button><button data-sa="key">Notenschlüssel</button></div>`}
+ `<div class="lnk"><button data-sa="tt">Stundenplan</button><button data-sa="quiz">Lern-Quiz</button><button data-sa="subj">Fächer</button><button data-sa="key">Notenschlüssel</button></div>`}
 const subjOpts=sel=>S.school.subjects.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('');
 const fhead=t=>`<div class="grab"></div><div class="sh"><button class="link" data-close>Abbrechen</button><h3 style="font-size:18px">${t}</h3><button class="link" data-save style="font-weight:700">Sichern</button></div>`;
 const delRow=on=>on?`<div class="grp" style="margin-top:16px"><button class="row danger" data-del>${ico('i-trash','#ff453a')}<span class="grow">Löschen</span></button></div>`:'';
@@ -2074,10 +2265,10 @@ function form(title,d,body,onSave,onDel,extra){
  e=>{const t=e.target,f=t.dataset.f;if(f&&t.tagName!=='SELECT')d[f]=t.dataset.n!=null?+t.value:t.value})}
 function examSheet(id){const X=S.school.exams.find(x=>x.id===id);
  const d=X?{...X}:{id:now(),subj:S.school.subjects[0]?.id,date:dk(now()+7*D),type:'Test',title:'',graded:false};
- form(X?d.type:'Neuer Test',d,d=>`<div class="grp">${fRow('Fach',`<select class="sl" data-f="subj" data-n>${subjOpts(d.subj)}</select>`)}${fRow('Art',`<select class="sl" data-f="type">${ET.map(x=>`<option ${x===d.type?'selected':''}>${x}</option>`).join('')}</select>`)}${fRow('Datum',`<input class="tm" type="date" data-f="date" value="${d.date}">`)}${fRow('Thema',`<input class="tx" type="text" data-f="title" value="${esc(d.title)}" placeholder="optional">`)}</div>${X&&X.date<=dk(now())&&!X.graded?`<button class="obb" data-tog style="margin-top:14px">Note eintragen</button>`:''}`,
+ form(X?d.type:'Neuer Test',d,d=>`<div class="grp">${fRow('Fach',`<select class="sl" data-f="subj" data-n>${subjOpts(d.subj)}</select>`)}${fRow('Art',`<select class="sl" data-f="type">${ET.map(x=>`<option ${x===d.type?'selected':''}>${x}</option>`).join('')}</select>`)}${fRow('Datum',`<input class="tm" type="date" data-f="date" value="${d.date}">`)}${fRow('Thema',`<input class="tx" type="text" data-f="title" value="${esc(d.title)}" placeholder="optional">`)}</div>${X&&X.date<=dk(now())&&!X.graded?`<button class="obb" data-tog style="margin-top:14px">Note eintragen</button>`:''}${X&&X.date>=dk(now())?`<button class="obb qzbtn" data-quiz style="margin-top:14px">🧠 Mit KI üben</button>`:''}`,
  d=>{if(!subj(d.subj))return'Bitte ein Fach wählen.';if(!/^\d{4}-\d\d-\d\d$/.test(d.date))return'Bitte ein Datum wählen.';if(X)Object.assign(X,d);else S.school.exams.push(d)},
  X&&(()=>{S.school.exams=S.school.exams.filter(x=>x.id!==id)}),
- e=>{if(e.target.closest('[data-tog]'))gradeSheet(null,{subj:X.subj,type:GT.some(g=>g[0]===X.type)?X.type:'Test',date:X.date,exam:X.id})})}
+ e=>{if(e.target.closest('[data-quiz]'))return quizSheet((subj(X.subj)||{}).name+' – '+(X.title||X.type));if(e.target.closest('[data-tog]'))gradeSheet(null,{subj:X.subj,type:GT.some(g=>g[0]===X.type)?X.type:'Test',date:X.date,exam:X.id})})}
 function gradeSheet(id,pre){const G=S.school.grades.find(x=>x.id===id);
  const d=G?{...G,m:G.pts!=null?'pts':G.pct!=null?'pct':'note'}:{id:now(),subj:S.school.subjects[0]?.id,grp:0,g:0,pct:null,pts:null,max:null,type:'Test',date:dk(now()),exam:null,m:S.school.mode||'pts',...pre};d.grp=d.grp??0;
  const grpsOf=()=>subj(d.subj)?.groups||[];
@@ -2105,7 +2296,7 @@ function gradeSheet(id,pre){const G=S.school.grades.find(x=>x.id===id);
  e=>{const t=e.target,k=t.dataset.g;if(!k||t.tagName==='SELECT')return;d[k]=t.value;$('#gRes').innerHTML=res()})}
 const topCard=(a,sub)=>`<div class="grp" style="padding:20px;display:flex;align-items:center;gap:18px"><span class="gb big${a?' g'+Math.round(a.g):''}">${a?fmtG(Math.round(a.g*10)/10):'–'}</span><div><b style="display:block;font-size:18px">${a?GN[Math.round(a.g)]:'Noch keine Noten'}</b><span class="hint" style="margin:0">${sub}</span></div></div>`;
 function gradeList(title,gs,pre){gs=gs.sort((a,b)=>a.date<b.date?1:-1);const a=avgOf(gs);
- open(head(esc(title))+topCard(a,a&&a.pct!=null?'Schnitt '+fmtP(a.pct)+' %':gs.length?gs.length+' Noten':'')+
+ open(head(esc(title))+topCard(a,a&&a.pct!=null?'Schnitt '+fmtP(a.pct)+' %':gs.length?gs.length+' Noten':'')+(pre&&pre.subj?needHTML(gs,pre.subj):'')+
  `<div class="grp" style="margin-top:12px">${gs.map(g=>`<button class="row" data-gr="${g.id}"><span class="gb g${gOf(g)}">${gOf(g)}</span><span class="grow">${g.pts!=null?fmtP(g.pts)+' / '+fmtP(g.max)+' Punkte':g.pct!=null?fmtP(g.pct)+' %':GN[g.g]}<small>${esc(g.type)}${gw(g.type)>1?' · zählt doppelt':''} · ${fromDk(g.date).toLocaleDateString('de-AT')}</small></span>${g.pct!=null&&g.pts!=null?`<span class="val num">${fmtP(g.pct)} %</span>`:''}</button>`).join('')||'<div class="empty">Noch keine Noten</div>'}</div>
  <button class="obb" data-ng style="margin-top:14px">Note eintragen</button>`,e=>{const g=e.target.closest('[data-gr]');if(g)gradeSheet(+g.dataset.gr);if(e.target.closest('[data-ng]'))gradeSheet(null,pre)})}
 function subjDetail(sid){const s=subj(sid),all=S.school.grades.filter(g=>g.subj===sid);
@@ -2127,7 +2318,7 @@ function subjSheet(){const draw=()=>{return head('Fächer')+`<div class="grp">${
  box.onsubmit=e=>{if(e.target.id!=='sAdd')return;e.preventDefault();addSubjects([$('#sNew').value]);box.innerHTML=draw()}}
 $('#pSchule').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  const a=b.dataset.sa;
- if(a==='subj')return subjSheet();if(a==='key')return keySheet();if(a==='exam')return examSheet();if(a==='grade')return gradeSheet();
+ if(a==='subj')return subjSheet();if(a==='key')return keySheet();if(a==='tt')return ttSheet();if(a==='quiz')return quizSheet();if(a==='exam')return examSheet();if(a==='grade')return gradeSheet();
  if(b.dataset.ex)return examSheet(+b.dataset.ex);if(b.dataset.sj)return subjDetail(+b.dataset.sj)};
 
 /* ---------- Events ---------- */
@@ -2138,6 +2329,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
  const s=e.target.closest('[data-sheet]');if(s&&!sheet.contains(s))openSheet(s.dataset.sheet);
  if(e.target.closest('[data-act=stop]'))stamp();
  if(e.target.closest('[data-act=urlaub]'))urlaubSheet();
+ if(e.target.closest('[data-act=wr]'))return weekReview();if(e.target.closest('[data-act=tt]'))return ttSheet();
  if(e.target.closest('[data-act=fixend]')){const r=run();if(r)openDay(dk(r.s))}
  if(e.target.closest('[data-act=backup]'))doBackup();
  if(e.target.closest('[data-act=ann72x]')){S.ann='72';save();rStart();return}
@@ -2199,7 +2391,7 @@ addEventListener('online',sync);
    async e=>{if(e.target.closest('[data-cpy]')){const rt=AU&&AU.rt;try{await navigator.clipboard.writeText(rt);toast('Kopiert – jetzt in der App einfügen')}catch(x){prompt('Code kopieren:',rt)}
     // Browser-Sitzung loslassen, damit der Code nur in der App weiterlebt
     AU=null;auSave()}})},900)})();setInterval(()=>{if(!document.hidden)sync()},60000);setTimeout(sync,1200);
-$('#repBtn').onclick=()=>openSheet('report');$('#bhBtn').onclick=()=>bhSheet(wOff);$('#mTitle').onclick=()=>{mOff=0;rMonat()};
+$('#repBtn').onclick=()=>openSheet('report');$('#statBtn').onclick=()=>statSheet();$('#bhBtn').onclick=()=>bhSheet(wOff);$('#mTitle').onclick=()=>{mOff=0;rMonat()};
 // Woche/Monat: blättern mit den Pfeilen – Wischen wechselt jetzt die Seite
 $('#aibtn').addEventListener('click',openFaq);
 // Tab-Leiste: gedrückt halten oder ziehen, um durchzuwischen

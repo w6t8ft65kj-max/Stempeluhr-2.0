@@ -18,8 +18,12 @@ const PHOTO = `Du liest ein Foto für die App Stempeluhr (Lehrling in Österreic
 - "exams": [{date YYYY-MM-DD, subject, examType, text}],
 - "grades": [{subject, grade 1-5, pct optional, examType, date optional}],
 - "todos": [{text, date optional}].
+Das Bild kann auch ein Screenshot sein (z. B. WhatsApp vom Chef, Mail, Dienstplan): Termine und Aufgaben kommen dann als "todos" (Uhrzeit und Ort in den text), freie Tage, Krankenstand oder Schultage als "absences": [{date, absType: urlaub/krank/schule/za/sonder}].
 Lass Listen leer, wenn nichts davon auf dem Bild ist. Erfinde nichts. Datum ohne Jahr: nimm das nächste passende Datum ab heute.`;
 const BH = `Du schreibst Einträge für das Berichtsheft (Ausbildungsnachweis) eines Lehrlings in Österreich. Schreibe pro Tag 1–3 sachliche, kurze Stichpunkte in der Ich-Form ohne „Ich“, getrennt durch Zeilenumbrüche, z. B. "Router beim Kunden konfiguriert\\nNetzwerkkabel verlegt". Nutze nur die Informationen aus den Daten (Notizen, Projekte, erledigte Aufgaben, Abwesenheiten). Bei Berufsschule schreibe "Berufsschule" und die Fächer, falls bekannt. Wenn es zu einem Tag keine Informationen gibt, lass ihn weg. Antworte als JSON: {"days": {"YYYY-MM-DD": "Text"}}.`;
+const QUIZ = `Du bist Lern-Coach für einen Lehrling in Österreich (Berufsschule). Erstelle ein Quiz zum Thema bzw. zu den Notizen auf dem Foto und antworte als JSON:
+{"title": kurzer Titel, "questions": [{"q": Frage, "options": [genau 4 Antworten], "correct": Index 0-3 der richtigen Antwort, "explain": 1 kurzer Satz, warum}]}
+Genau 6 Fragen, von leicht nach schwer, auf Deutsch, fachlich korrekt. Antworten etwa gleich lang, die richtige an zufälliger Position.`;
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", ...cors } });
 const media = (m) => m && typeof m.data === "string" && /^(image|audio)\/[a-z0-9.+-]+$/.test(m.mime || "") && m.data.length < 6_000_000 ? { inline_data: { mime_type: m.mime, data: m.data } } : null;
@@ -30,22 +34,23 @@ Deno.serve(async (req) => {
   if (!u?.user) return json({ error: "Bitte neu anmelden" }, 401);
   const { q, ctx, history, mode = "chat", image, audio } = await req.json().catch(() => ({}));
   const img = media(image), aud = media(audio);
-  if (!["chat", "act", "photo", "bh"].includes(mode)) return json({ error: "Unbekannter Modus" }, 400);
+  if (!["chat", "act", "photo", "bh", "quiz"].includes(mode)) return json({ error: "Unbekannter Modus" }, 400);
   if (mode === "photo" && !img) return json({ error: "Foto fehlt" }, 400);
+  if (mode === "quiz" && !img && (typeof q !== "string" || !q.trim())) return json({ error: "Thema fehlt" }, 400);
   if ((mode === "chat" || mode === "act") && !aud && (typeof q !== "string" || !q.trim() || q.length > 1000)) return json({ error: "Frage fehlt oder ist zu lang" }, 400);
   const day = new Date().toISOString().slice(0, 10);
   const { data: row } = await sb.from("ai_usage").select("n").eq("user_id", u.user.id).eq("day", day).maybeSingle();
   const n = row?.n || 0;
   if (n >= LIMIT) return json({ error: `Für heute sind deine ${LIMIT} KI-Anfragen aufgebraucht. Morgen geht's weiter.` }, 429);
   await sb.from("ai_usage").upsert({ user_id: u.user.id, day, n: n + 1 });
-  const sys = { chat: BASE, act: ACT, photo: PHOTO, bh: BH }[mode] + "\n\nDaten des Nutzers:\n" + String(ctx || "").slice(0, 8000);
+  const sys = { chat: BASE, act: ACT, photo: PHOTO, bh: BH, quiz: QUIZ }[mode] + "\n\nDaten des Nutzers:\n" + String(ctx || "").slice(0, 8000);
   const msgs = (Array.isArray(history) ? history : []).filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string").slice(-6).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content.slice(0, 2000) }] }));
   const parts = [];
   if (img) parts.push(img);
   if (aud) parts.push(aud, { text: "Sprachnachricht des Nutzers." });
-  parts.push({ text: typeof q === "string" && q.trim() ? q.slice(0, 1000) : mode === "photo" ? "Was steht auf dem Foto?" : mode === "bh" ? "Schreib das Berichtsheft für die Woche." : "" });
-  const contents = mode === "photo" || mode === "bh" ? [{ role: "user", parts }] : [...msgs, { role: "user", parts }];
-  const gen = mode === "chat" ? { maxOutputTokens: 600 } : { maxOutputTokens: 1500, responseMimeType: "application/json" };
+  parts.push({ text: typeof q === "string" && q.trim() ? q.slice(0, 1000) : mode === "photo" ? "Was steht auf dem Foto?" : mode === "quiz" ? "Mach ein Quiz zu meinen Notizen." : mode === "bh" ? "Schreib das Berichtsheft für die Woche." : "" });
+  const contents = mode === "photo" || mode === "bh" || mode === "quiz" ? [{ role: "user", parts }] : [...msgs, { role: "user", parts }];
+  const gen = mode === "chat" ? { maxOutputTokens: 600 } : { maxOutputTokens: mode === "quiz" ? 2500 : 1500, responseMimeType: "application/json" };
   // Google ist manchmal überlastet (503): kurz warten, dann ein anderes Modell probieren
   const body = JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: gen });
   let j = {}, ok = false, busy = false;
