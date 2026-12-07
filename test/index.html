@@ -541,7 +541,7 @@ html.touring main{padding-bottom:230px}
 .ask .sbtn{width:42px;padding:0;border-radius:50%}
 .intro{position:fixed;inset:0;z-index:60;background:#000;display:none;place-items:center;overflow:hidden}
 .intro.on{display:grid}
-.intro{transition:opacity .5s cubic-bezier(.4,0,.2,1)}.intro.out{opacity:0;pointer-events:none}
+.intro{transition:opacity .5s cubic-bezier(.4,0,.2,1);will-change:opacity}.intro.out{opacity:0;pointer-events:none}.intro .ibox{transition:transform .5s cubic-bezier(.4,0,.2,1)}.intro.out .ibox{transform:scale(1.06)}
 @keyframes ifade{to{opacity:0}}
 @keyframes iout{to{transform:scale(1.12);opacity:0}}
 .iglow{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 62%);opacity:0;transform:scale(.4);animation:iglow 1.4s .35s cubic-bezier(.22,1,.36,1) forwards}
@@ -2166,7 +2166,7 @@ function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===ob
  ob.innerHTML=`<div class="card">${V[obStep]}${st}</div>`}
 function intro(then){const el=$('#intro');if(!el||!S.look.anim){el&&el.classList.remove('on');return then()}
  el.classList.remove('out','play');el.classList.add('on');let done=false;
- const end=()=>{if(done)return;done=true;then();requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('out');setTimeout(()=>el.classList.remove('on','out'),600)}))};
+ const end=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>{el.classList.remove('on','out','play');then()},560)};
  el.onclick=end;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('play');setTimeout(end,1750)}))}
 function openOb(){obStep=0;rOb();ob.classList.add('on')}
 const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
@@ -2415,7 +2415,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false)intro(()=>{go0();unboot();if(S.seen!==VERSION)setTimeout(newsIn,700)});else{go0();unboot();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700)})}else{go0();unboot();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
