@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-bg="schwarz" data-acc="schwarz">
+<html lang="de" data-bg="schwarz" data-acc="schwarz" class="introing">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width,initial-scale=0.9,maximum-scale=0.9,user-scalable=no,viewport-fit=cover">
@@ -539,7 +539,7 @@ html.touring main{padding-bottom:230px}
 .ask{display:flex;gap:8px;margin-top:12px;padding:6px 6px 6px 16px;border-radius:26px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .ask input{flex:1;border:0;background:none;outline:none;font-size:16px;min-height:42px}
 .ask .sbtn{width:42px;padding:0;border-radius:50%}
-.intro{position:fixed;inset:0;z-index:60;background:#000;display:none;place-items:center;overflow:hidden}
+.intro{position:fixed;inset:-20vh 0;z-index:60;transform:translateZ(0);background:#000;display:none;place-items:center;overflow:hidden}
 .intro.on{display:grid}
 .intro{transition:opacity .5s cubic-bezier(.4,0,.2,1);will-change:opacity}.intro.out{opacity:0;pointer-events:none}.intro .ibox{transition:transform .5s cubic-bezier(.4,0,.2,1)}.intro.out .ibox{transform:scale(1.06)}
 @keyframes ifade{to{opacity:0}}
@@ -1002,6 +1002,8 @@ html.noanim .wsl::before,html.noanim .wsl.on>*{animation:none}
 .view.enter{animation:vin2 .24s cubic-bezier(.2,.8,.2,1)!important}
 .a .cards,.a .day,.a .stat,.a .grp,.a .pill,.a .go,.a .prof,.a .projs,.a .tiles>*,.a .lnk,.a .shd,.a .ppick,.a .cell,.a .dial,.a>*{animation:none!important}
 .statbtn .chev{width:14px;height:14px;flex:none;opacity:.6}
+/* Solange das Intro läuft, bleiben Leiste und KI-Knopf unsichtbar */
+html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top{visibility:hidden}
 </style>
 </head>
 <body>
@@ -2164,9 +2166,10 @@ function rOb(){const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i===ob
   `<h2>Dein Look</h2><p>Such dir eine Farbe aus.</p><div class="acc" style="gap:14px;margin-bottom:22px">${Object.entries(ACC).map(([k,c])=>`<button data-acc="${k}" aria-label="${k}" aria-pressed="${S.look.acc===k}" style="background:${c};width:44px;height:44px"></button>`).join('')}</div><div class="opt">${Object.entries(BG).map(([k,l])=>`<button data-obb="${k}" aria-pressed="${S.look.bg===k}">${l}</button>`).join('')}</div><p style="font-size:14px">Tipp: Öffne die Seite in Safari → Teilen → „Zum Home-Bildschirm“. Dann läuft Stempeluhr wie eine echte App.</p><button class="obb" data-obn>Los geht's</button>`];
  if(obStep==='r'){ob.innerHTML=`<div class="card"><div class="logo"><svg><use href="#i-restore"/></svg></div><h2>Backup einspielen</h2><p>Füg deinen Backup-Code ein oder wähl die Backup-Datei. Danach sind alle Zeiten, To-dos, Notizen und Einstellungen sofort wieder da.</p><textarea class="io" id="obI" placeholder="Backup-Code hier einfügen…"></textarea><label class="obl" style="display:grid;place-items:center;cursor:pointer"><input type="file" accept=".json,.txt,application/json,text/plain" id="obFile" hidden>Backup-Datei auswählen…</label><p id="obMsg" style="min-height:22px;margin:6px 0 4px"></p><button class="obb" data-obgo>Wiederherstellen</button><button class="obl" data-obback>Zurück</button></div>`;return}
  ob.innerHTML=`<div class="card">${V[obStep]}${st}</div>`}
-function intro(then){const el=$('#intro');if(!el||!S.look.anim){el&&el.classList.remove('on');return then()}
+function intro(then){const el=$('#intro'),h=document.documentElement;if(!el||!S.look.anim){el&&el.classList.remove('on');h.classList.remove('introing');return then()}
+ h.classList.add('introing');
  el.classList.remove('out','play');el.classList.add('on');let done=false;
- const end=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>{el.classList.remove('on','out','play');then()},560)};
+ const end=()=>{if(done)return;done=true;el.classList.add('out');h.classList.remove('introing');setTimeout(()=>{el.classList.remove('on','out','play');then()},560)};
  el.onclick=end;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('play');setTimeout(end,1750)}))}
 function openOb(){obStep=0;rOb();ob.classList.add('on')}
 const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
@@ -2415,7 +2418,8 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700)})}else{go0();unboot();$('#intro').classList.remove('on');if(S.seen!==VERSION)setTimeout(newsIn,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700)}
+setTimeout(()=>{if(!$('#intro.on'))document.documentElement.classList.remove('introing')},6000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
