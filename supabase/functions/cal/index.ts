@@ -13,7 +13,7 @@ function vienna(day, hm) {
 }
 const utc = (t) => new Date(t).toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
 const dd = (k) => k.replace(/-/g, "");
-const esc = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const esc = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const hmOk = (x) => /^\d\d:\d\d$/.test(x || ""), dayOk = (x) => /^\d{4}-\d\d-\d\d$/.test(x || "");
 function ics(S, now) {
   const ev = [], from = now - 30 * D, stamp = utc(now);
