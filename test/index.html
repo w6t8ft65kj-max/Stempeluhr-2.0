@@ -1005,7 +1005,6 @@ html.noanim .wsl::before,html.noanim .wsl.on>*{animation:none}
 /* Solange das Intro läuft, bleiben Leiste und KI-Knopf unsichtbar */
 html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top{visibility:hidden}
 /* 8.1 Heute */
-.tabs{grid-template-columns:repeat(6,1fr)!important}.ind{width:calc((100% - 12px)/6)!important}.tabs button{font-size:11px}
 .hbar{display:flex;align-items:center;gap:6px;margin:2px 0 16px}.hbar .grow{flex:1}
 .hic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.07);font-size:18px;line-height:1;color:inherit}.hic svg{width:17px;height:17px}
 .hbar .hic[data-hd]{background:none;width:28px}.hic.ki{color:#bf9bff}
@@ -1099,10 +1098,6 @@ html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top
 <div class="go" id="go"><button class="main" id="mainBtn">Start</button><button class="side" id="sideBtn" aria-label="Zeit nachtragen"><svg><use href="#i-timer"/></svg></button></div>
 </section>
 
-<section class="view" id="v-heute">
-<h1>Heute</h1><p class="psub" id="hSub" hidden></p><div id="hBody"></div>
-</section>
-
 <section class="view" id="v-woche">
 <div class="wh"><div class="ring" id="wRing"></div><h2 id="wTitle"></h2><div class="r num" id="wSum"></div></div>
 <div class="nav2"><button id="wPrev" aria-label="Vorwoche"><svg><use href="#i-left"/></svg></button><button id="wNow">Diese Woche</button><button id="wNext" aria-label="Nächste Woche"><svg><use href="#i-right"/></svg></button></div>
@@ -1120,9 +1115,10 @@ html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top
 </section>
 
 <section class="view" id="v-planer">
-<h1>Planer</h1><p class="psub" id="pSub"></p>
-<div class="seg" id="seg"><span class="segind" id="segInd"></span><button data-p="todo" aria-pressed="true">To-dos</button><button data-p="notiz" aria-pressed="false">Notizen</button><button data-p="schule" aria-pressed="false">Schule</button><button data-p="gym" aria-pressed="false" id="segGym">Gym</button></div>
-<div id="pTodo">
+<h1>Heute</h1><p class="psub" id="pSub"></p>
+<div class="seg" id="seg"><span class="segind" id="segInd"></span><button data-p="tag" aria-pressed="true">Tag</button><button data-p="todo" aria-pressed="false">To-dos</button><button data-p="notiz" aria-pressed="false">Notizen</button><button data-p="schule" aria-pressed="false">Schule</button><button data-p="gym" aria-pressed="false" id="segGym">Gym</button></div>
+<div id="pTag"><p id="hSub" hidden></p><div id="hBody"></div></div>
+<div id="pTodo" hidden>
 <div class="fl" id="lists"></div>
 <form class="grp add" id="addTodo"><input type="text" id="todoIn" placeholder="Neue Aufgabe…" autocomplete="off" aria-label="Neue Aufgabe"><input type="date" id="todoDue" aria-label="Fällig am"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-plus"/></svg></button></form>
 <div class="grp" id="todos"></div>
@@ -1140,10 +1136,9 @@ html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top
 
 <nav class="tabs" id="tabs"><span class="ind" id="ind"></span>
 <button data-go="start"><svg><use href="#i-play"/></svg>Start</button>
-<button data-go="heute"><svg><use href="#i-today"/></svg>Heute</button>
 <button data-go="woche"><svg><use href="#i-list"/></svg>Woche</button>
 <button data-go="monat"><svg><use href="#i-cal"/></svg>Monat</button>
-<button data-go="planer"><svg><use href="#i-plan"/></svg>Planer</button>
+<button data-go="planer"><svg><use href="#i-today"/></svg>Heute</button>
 <button data-go="setup"><svg><use href="#i-gear"/></svg>Setup</button>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
@@ -1252,7 +1247,7 @@ const toast=(t,undo)=>{const e=$('#toast');e.innerHTML='<span>'+esc(t)+'</span>'
  clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on','u'),undo?4500:1800)};
 const snap=()=>JSON.stringify(S);
 
-let lf='Alle',view='start',wOff=0,mOff=0,ptab='todo',q='',popId=null,counting=false,aT;
+let lf='Alle',view='start',wOff=0,mOff=0,ptab='tag',q='',popId=null,counting=false,aT;
 const run=()=>S.entries.find(e=>!e.e);
 const pMs=e=>e.p.reduce((a,p)=>a+((p.e??now())-p.s),0);
 let _ix=null,_ixRef=null,_ixN=-1;const onDay=k=>{if(!_ix||_ixRef!==S.entries||_ixN!==S.entries.length){_ix={};_ixRef=S.entries;_ixN=S.entries.length;for(const e of S.entries)(_ix[dk(e.s)]||(_ix[dk(e.s)]=[])).push(e);for(const k in _ix)_ix[k].sort((a,b)=>a.s-b.s)}return _ix[k]||[]};
@@ -1367,12 +1362,12 @@ function rMonat(){
 /* ---------- Planer ---------- */
 function dueLbl(d,done){if(!d)return'';if(done)return['',fromDk(d).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})];const t=dk(now()),tm=dk(now()+D);if(d<t)return['late','Überfällig · '+fromDk(d).toLocaleDateString('de-AT')];if(d===t)return['soon','Heute'];if(d===tm)return['soon','Morgen'];return['',fromDk(d).toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})]}
 function rPlaner(){
- if(!S.gym.on&&ptab==='gym'||!LM()&&ptab==='schule')ptab='todo';
+ if(!S.gym.on&&ptab==='gym'||!LM()&&ptab==='schule')ptab='tag';
  {const t=dk(now()),op=S.todos.filter(x=>!x.d),td=op.filter(x=>x.due===t).length,ov=op.filter(x=>x.due&&x.due<t).length,ex=LM()?nextExam():null;
-  $('#pSub').textContent=ptab==='todo'?(op.length?`${op.length} offen`+(td?` · ${td} heute fällig`:'')+(ov?` · ${ov} überfällig`:''):'Alles erledigt'):ptab==='notiz'?`${S.notes.length} ${S.notes.length===1?'Notiz':'Notizen'}`:ptab==='schule'?(ex?`Nächster Test: ${esc(subj(ex.subj)?.name||'')} ${inDays(ex.date)===0?'heute':inDays(ex.date)===1?'morgen':'in '+inDays(ex.date)+' Tagen'}`:'Noten und Tests'):`${gymWeek(0)} von ${S.gym.goal} Trainings diese Woche`}
+  $('#pSub').textContent=ptab==='tag'?'':ptab==='todo'?(op.length?`${op.length} offen`+(td?` · ${td} heute fällig`:'')+(ov?` · ${ov} überfällig`:''):'Alles erledigt'):ptab==='notiz'?`${S.notes.length} ${S.notes.length===1?'Notiz':'Notizen'}`:ptab==='schule'?(ex?`Nächster Test: ${esc(subj(ex.subj)?.name||'')} ${inDays(ex.date)===0?'heute':inDays(ex.date)===1?'morgen':'in '+inDays(ex.date)+' Tagen'}`:'Noten und Tests'):`${gymWeek(0)} von ${S.gym.goal} Trainings diese Woche`}
  requestAnimationFrame(()=>{const b=$('#seg [aria-pressed=true]'),i=$('#segInd');if(b&&b.offsetWidth){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`;i.style.opacity=1}});
  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===ptab));
- $('#pTodo').hidden=ptab!=='todo';$('#pNotiz').hidden=ptab!=='notiz';$('#pSchule').hidden=ptab!=='schule';if(ptab==='schule')rSchule();$('[data-p=schule]').hidden=!LM();$('#segGym').hidden=!S.gym.on;$('#pGym').hidden=ptab!=='gym';if(ptab==='gym')rGym();
+ $('#pTag').hidden=ptab!=='tag';if(ptab==='tag')rHeute();$('#pSub').hidden=ptab==='tag';$('#pTodo').hidden=ptab!=='todo';$('#pNotiz').hidden=ptab!=='notiz';$('#pSchule').hidden=ptab!=='schule';if(ptab==='schule')rSchule();$('[data-p=schule]').hidden=!LM();$('#segGym').hidden=!S.gym.on;$('#pGym').hidden=ptab!=='gym';if(ptab==='gym')rGym();
  $('#lists').innerHTML=['Alle',...S.lists].map(x=>`<button data-lf="${esc(x)}" aria-pressed="${(lf||'Alle')===x}">${esc(x)}</button>`).join('')+`<button data-hd aria-pressed="${S.hideDone}">Erledigte aus</button>`;
  const dv=t=>t.due||'9999';const l=[...S.todos].filter(t=>(!lf||lf==='Alle'||t.list===lf)&&!(S.hideDone&&t.d)).sort((a,b)=>(a.d-b.d)||(dv(a)<dv(b)?-1:dv(a)>dv(b)?1:0)||(b.p-a.p));
  $('#todos').innerHTML=l.length?l.map(t=>{const dl=dueLbl(t.due,t.d);return`<div class="row ${t.d?'done':''}"><button data-tg="${t.id}" aria-label="${t.d?'Wieder öffnen':'Erledigen'}" style="min-height:44px;display:grid;place-items:center"><span class="chk${t.id===popId?' pop':''}"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg></span></button><button class="grow txt" data-et="${t.id}" style="text-align:left;min-height:44px"><b>${esc(t.t)}${t.list&&(!lf||lf==='Alle')?`<span class="lt" style="--lc:${({Arbeit:'#0a84ff',Schule:'#ff9f0a',Privat:'#30d158'})[t.list]||'#8e8e93'}">${esc(t.list)}</span>`:''}</b>${dl?`<span class="due ${dl[0]}">${dl[1]}</span>`:''}</button><button class="flag ${t.p?'on':''}" data-pr="${t.id}" aria-label="Wichtig">!</button><button class="x" data-dt="${t.id}" aria-label="Löschen"><svg><use href="#i-x"/></svg></button></div>`}).join(''):'<div class="empty">Keine Aufgaben. Stark.</div>';
@@ -1598,7 +1593,7 @@ const FAQ=[
  {q:'Ich habe etwas gelöscht – geht das zurück?',a:'Ja, direkt nach dem Löschen erscheint oben „Rückgängig“. Ein paar Sekunden lang kannst du alles zurückholen.',k:['geloescht','loeschen','rueckgaengig','zurueck','versehentlich','weg'],act:''},
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
-const ACT={heute:['Heute öffnen',()=>{setTimeout(()=>pointAt($('#hTl'),false),500)}],hki:['KI-Planung',()=>{setTimeout(()=>pointAt($('#hKI'),false),500)}],stat:['Statistik',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('#hmap'),false),450)}],wrap:['Rückblick',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('[data-wrap]'),false),450)}],quiz:['Lern-Quiz',()=>quizSheet()],wr:['Wochen-Rückblick',()=>weekReview()],tts:['Vorlesen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('[data-tts]')||$('#box [data-act2=cloud]'),false),450)}],mem:['Gedächtnis',()=>memSheet()],aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
+const ACT={tag:['Heute öffnen',()=>{ptab='tag';rPlaner();setTimeout(()=>pointAt($('#hTl'),false),500)}],hki:['KI-Planung',()=>{ptab='tag';rPlaner();setTimeout(()=>pointAt($('#hKI'),false),500)}],stat:['Statistik',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('#hmap'),false),450)}],wrap:['Rückblick',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('[data-wrap]'),false),450)}],quiz:['Lern-Quiz',()=>quizSheet()],wr:['Wochen-Rückblick',()=>weekReview()],tts:['Vorlesen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('[data-tts]')||$('#box [data-act2=cloud]'),false),450)}],mem:['Gedächtnis',()=>memSheet()],aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
  aicam:['Kamera zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiCam')||$('#box [data-act2=cloud]'),false),450)}],
  bhai:['Berichtsheft öffnen',()=>{if(!$('[data-bhai]'))bhSheet(0);setTimeout(()=>pointAt($('[data-bhai]'),false),450)}],
  fr:['Freunde öffnen',()=>{if(!$('#frBody')&&$('#box .sh h3')?.textContent!=='Freunde')frSheet()}],todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
@@ -2039,7 +2034,7 @@ function calSheet(){if(!AU)return toast('Für das Kalender-Abo bitte zuerst anme
  <p class="hint">Wer den Link hat, sieht diese Termine. Teil ihn nicht.</p><button class="pill danger" data-cnew style="width:100%">Neuen Link erstellen (alter geht nicht mehr)</button>`,
  e=>{if(e.target.closest('[data-ccopy]')){try{navigator.clipboard.writeText(u).then(()=>toast('Link kopiert'),()=>toast(u))}catch(x){toast(u)}}
   if(e.target.closest('[data-cnew]')){S.calTok=calTok();save();calSheet();toast('Neuer Link – bitte im Kalender neu abonnieren')}})}
-$('#v-heute').addEventListener('click',e=>{const t=e.target;
+$('#pTag').addEventListener('click',e=>{const t=e.target;
  const hd=t.closest('[data-hd]');if(hd){const v=hd.dataset.hd;hOff=v==='0'?0:v==='1'?1:hOff+(+v);rHeute.sc=0;rHeute();return}
  const ck=t.closest('[data-hck]');if(ck){const b=pday(hKey(),true).blocks.find(x=>x.id===+ck.dataset.hck);if(b){b.done=!b.done;haptic(b.done?'heavy':'light');save();rHeute()}return}
  const hb=t.closest('[data-hb]');if(hb)return blockSheet(+hb.dataset.hb);
@@ -2050,16 +2045,16 @@ $('#v-heute').addEventListener('click',e=>{const t=e.target;
  const tl=t.closest('#hTl');if(tl&&(t===tl||t.closest('.hh'))){const r=$('#hTl').getBoundingClientRect(),m=Math.floor(((e.clientY-r.top)/PXM+(+$('#hTl').dataset.h0)*60)/30)*30;blockSheet(null,{from:m,to:mhm(m+60)})}});
 // Nächster Block auf der Startseite
 function nextBlock(){const k=dk(now()),m=minOfDay(now()),bs=(pday(k).blocks||[]).filter(b=>!b.done&&tmin(b.from)!=null).sort((a,b)=>tmin(a.from)-tmin(b.from));const cur=bs.find(b=>tmin(b.from)<=m&&(tmin(b.to)??tmin(b.from)+30)>m),nx=bs.find(b=>tmin(b.from)>m&&tmin(b.from)-m<=180);return cur?{b:cur,now:true}:nx?{b:nx,now:false}:null}
-setInterval(()=>{if(view==='heute'&&!document.hidden){const n=$('#hNow'),tl=$('#hTl');if(n&&tl){n.style.top=(minOfDay(now())-(+tl.dataset.h0)*60)*PXM+'px';n.firstChild.textContent=clk(now())}}},30000);
+setInterval(()=>{if(view==='planer'&&ptab==='tag'&&!document.hidden){const n=$('#hNow'),tl=$('#hTl');if(n&&tl)n.style.top=(minOfDay(now())-(+tl.dataset.h0)*60)*PXM+'px'}},30000);
 $('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#replayFx'))return replayFx();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
 
-function render(){({start:rStart,heute:rHeute,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
-const TABS=['start','heute','woche','monat','planer','setup'];
+function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
+const TABS=['start','woche','monat','planer','setup'];
 let swiped=false;
-function go(v){document.documentElement.dataset.view=v;const sw=swiped;swiped=false;if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}{const d=TABS.indexOf(v)-TABS.indexOf(view);$('#v-'+v).style.setProperty('--dx',sw?'0px':d>0?'34vw':d<0?'-34vw':'0px')}view=v;
+function go(v){if(v==='heute'){v='planer';ptab='tag';rHeute.sc=0}document.documentElement.dataset.view=v;const sw=swiped;swiped=false;if(v===view&&$('#v-'+v).classList.contains('on')){window.scrollTo({top:0,behavior:'smooth'});return}{const d=TABS.indexOf(v)-TABS.indexOf(view);$('#v-'+v).style.setProperty('--dx',sw?'0px':d>0?'34vw':d<0?'-34vw':'0px')}view=v;
  const ix=TABS.indexOf(v),ind=$('#ind');ind.style.transform=`translateX(${ix*100}%)`;
  document.querySelectorAll('#tabs [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
- if(v==='heute')rHeute.sc=0;$('#top').textContent={start:'Start',heute:'Heute',woche:'Woche',monat:'Monat',planer:'Planer',setup:'Einstellungen'}[v];$('#top').classList.remove('on');
+ $('#top').textContent={start:'Start',woche:'Woche',monat:'Monat',planer:'Heute',setup:'Einstellungen'}[v];$('#top').classList.remove('on');
  try{history.replaceState(null,'','#'+v)}catch(e){}
  // Erst die Leiste zeichnen lassen, dann den Inhalt bauen – fühlt sich sofort an
  const fin=()=>{const sec=$('#v-'+v);if(!sw)render();document.querySelectorAll('.view').forEach(e=>{e.classList.toggle('on',e===sec);e.classList.remove('a')});window.scrollTo(0,0);
@@ -2236,7 +2231,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
- {v:'8.1',d:'9. Dezember 2026',big:true,tag:'Dein Tag',items:[['i-today','Neuer Tab „Heute“','Plan deinen Tag auf einer Zeitleiste – deine Arbeitszeit, Tests und Gym sind automatisch drin. Mit „Jetzt“-Linie.','heute'],['i-spark','KI plant deinen Tag','Ein Tipp – die KI verteilt To-dos, Lernen und Gym sinnvoll um deine Arbeit herum. Du entscheidest, was übernommen wird.','hki'],['i-sun','Morgen-Check & Abend-Rückblick','Morgens deine 3 wichtigsten Dinge festlegen, abends abhaken, wie es lief – Unerledigtes wandert auf morgen.'],['i-bell','Erinnerungen','Eine Mitteilung kurz bevor ein Block beginnt – auch wenn die App zu ist.'],['i-cal','Im iPhone-Kalender','Abonnier deinen Plan, deine Arbeitszeiten und Tests in der Kalender-App.'],['i-play','Als Nächstes','Auf der Startseite siehst du, was als Nächstes ansteht.']]},
+ {v:'8.1',d:'9. Dezember 2026',big:true,tag:'Dein Tag',items:[['i-today','Aus Planer wird „Heute“','Neu ganz vorne: dein Tag auf einer Zeitleiste – Arbeitszeit, Tests und Gym sind automatisch drin. To-dos, Notizen, Schule und Gym findest du daneben.','tag'],['i-spark','KI plant deinen Tag','Ein Tipp – die KI verteilt To-dos, Lernen und Gym sinnvoll um deine Arbeit herum. Du entscheidest, was übernommen wird.','hki'],['i-sun','Morgen-Check & Abend-Rückblick','Morgens deine 3 wichtigsten Dinge festlegen, abends abhaken, wie es lief – Unerledigtes wandert auf morgen.'],['i-bell','Erinnerungen','Eine Mitteilung kurz bevor ein Block beginnt – auch wenn die App zu ist.'],['i-cal','Im iPhone-Kalender','Abonnier deinen Plan, deine Arbeitszeiten und Tests in der Kalender-App.'],['i-play','Als Nächstes','Auf der Startseite siehst du, was als Nächstes ansteht.']]},
  {v:'8.0',d:'7. Dezember 2026',big:true,tag:'Das große Update',items:[['i-spark','Dein Jahr – der Rückblick','Deine Stunden, Rekorde, Gym und Noten als animierte Story – mit Bild zum Teilen.','wrap'],['i-cal','Statistik & Heatmap','Dein ganzes Jahr auf einen Blick, Rekorde und eine Prognose für deine Gleitzeit am Monatsende.','stat'],['i-spark','Lern-Quiz','Prüfungs-Simulator: Thema eingeben oder Notizen fotografieren – 6 Fragen und eine Note.','quiz'],['i-list','Notenrechner','Zeigt bei jedem Fach, wie viel % du beim nächsten Test für einen 1er, 2er, 3er oder 4er brauchst.'],['i-sun','Wochen-Rückblick','Sonntags und montags deine Woche in Zahlen und ein Tipp vom KI-Coach.','wr'],['i-play','KI liest vor','Tipp im Assistenten auf 🔈 – die KI spricht ihre Antworten.','tts'],['i-phone','Haptisches Feedback','Jeder Tipp fühlt sich an – leichtes Vibrieren bei Knöpfen, stärker beim Stempeln. Abschaltbar in Personalisierung.'],['i-cam','Screenshot vom Chef','Foto oder Screenshot vom Chat oder Dienstplan – Termine, Aufgaben und freie Tage werden eingetragen.']]},
  {v:'7.3',d:'4. Dezember 2026',big:true,tag:'Dein Look',items:[['i-paint','Wähl deinen Look','7 Designs zum Durchprobieren – Leuchtend, Klassisch in Schwarz-Weiß wie früher, Ozean, Sonnenuntergang und mehr.','set:look','Darstellung'],['i-spark','KI mit Gedächtnis','Sag „Merk dir …“ – die KI merkt sich, was dir wichtig ist. Alles einsehbar über 🧠 im Assistenten.','mem'],['i-spark','Neuer KI-Knopf','Eine Glas-Kugel mit fließendem Farblicht.'],['i-play','Flüssiger','Start und Tab-Wechsel laufen ruckelfrei, und die Tastatur zerteilt das Bild nicht mehr.'],['i-list','Aufgeräumt','Das Wischen zwischen den Seiten ist weg – gewechselt wird über die Tab-Leiste.']]},
  {v:'7.2',d:'3. Dezember 2026',big:true,tag:'Das KI-Update',items:[['i-paint','Leucht-Effekte','Farbiges Licht im Hintergrund, ein leuchtender Ring mit Farbverlauf und Glas mit Lichtkanten. Abschaltbar unter Personalisierung.','set:look','Leucht-Effekte'],['i-mic','Sprach-Assistent','Halt im Assistenten das Mikrofon gedrückt und sag z. B. „Stempel mich ein“ oder „Trag Mathe-Test am Freitag ein“ – die KI erledigt es. Mit Rückgängig-Knopf.','aimic'],['i-cam','Foto statt Abtippen','Fotografier Stundenplan, Testplan oder Notenblatt – die KI erkennt Tests, Noten und Aufgaben und trägt sie für dich ein.','aicam'],['i-spark','KI schreibt dein Berichtsheft','Ein Tipp und die Woche ist ausgefüllt – aus deinen Notizen, Projekten und Schultagen. Was du schon geschrieben hast, bleibt.','bhai'],['i-share','Freunde-Modus','Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – mit Gym-Challenge für die Woche.','fr'],['i-restore','Zuverlässigere KI','Ist die KI gerade überlastet, probiert sie es automatisch nochmal.']]},
@@ -2268,7 +2263,7 @@ function tour(){const steps=NEWS.items.filter(x=>x[3]&&ACT[x[3]]);if(!steps.leng
  const spot=k=>{if(!k)return;const r=[...document.querySelectorAll('#box .row')].find(x=>x.textContent.includes(k));if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}};
  const gd=$('#tguide'),dot=gd.querySelector('.tdot'),svg=gd.querySelector('svg'),rc=gd.querySelector('rect');
  const gOff=()=>pointAt.stop();
- const G=a=>a==='heute'||a==='hki'?['start','#tabs [data-go=heute]']:a==='stat'||a==='wrap'?['monat','#statBtn']:a==='quiz'?['planer','[data-p=schule]']:a==='tts'?['start','#aibtn']:a==='mem'?['start','#aibtn']:a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
+ const G=a=>a==='tag'||a==='hki'?['start','#tabs [data-go=planer]']:a==='stat'||a==='wrap'?['monat','#statBtn']:a==='quiz'?['planer','[data-p=schule]']:a==='tts'?['start','#aibtn']:a==='mem'?['start','#aibtn']:a==='aimic'||a==='aicam'?['start','#aibtn']:a==='bhai'?['woche','#bhBtn']:a==='fr'?['setup','#frBtn']:a==='cloud'?['setup',()=>[...document.querySelectorAll('#v-setup .row')].find(r=>r.textContent.includes('Konto & Sync'))]:a==='notify'?['setup','#v-setup [data-act=notify]']:a==='faq'?['start','#aibtn']:a==='bh'?['woche','#bhBtn']:a==='gym'?['planer','#segGym']:a==='lehr'?['setup','#lehrRow']:a.startsWith('set:')?['setup',`#v-setup [data-set="${a.slice(4)}"]`]:null;
  // Finger fährt hin, Rand wird umkreist, dann automatisch gedrückt
  const guide=(a,then)=>{const g=G(a);if(!g)return then();if(view!==g[0])go(g[0]);
   later(()=>{const el=typeof g[1]==='string'?document.querySelector(g[1]):g[1]();if(!el)return then();pointAt(el,true,then)},view!==g[0]?120:380)};
@@ -2581,7 +2576,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700)}
 setTimeout(()=>{if(!$('#intro.on'))document.documentElement.classList.remove('introing')},6000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
