@@ -8,7 +8,7 @@ const TZ = "Europe/Vienna", M = 6e4, H = 36e5;
 const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 function local(t) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
-  return { day: `${p.year}-${p.month}-${p.day}`, h: +p.hour, wd: WD.indexOf(p.weekday) };
+  return { day: `${p.year}-${p.month}-${p.day}`, h: +p.hour, m: +p.minute, wd: WD.indexOf(p.weekday) };
 }
 const clk = (t) => new Intl.DateTimeFormat("de-AT", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(new Date(t));
 function due(S, now) {
@@ -36,6 +36,23 @@ function due(S, now) {
     const ex = (S.school?.exams || []).filter((x) => x.date === morgen && !x.graded);
     if (ex.length)
       out.push({ kind: "test", title: "Morgen: " + ex.map((x) => name(x.subj) + (x.type && x.type !== "Test" ? ` (${x.type})` : "")).join(", "), body: "Viel Erfolg! Noch kurz wiederholen?" });
+  }
+  // Tagesplan: kurz vor jedem Block erinnern, morgens planen, abends Rückblick
+  const P = S.plan || {}, pd = (P.days || {})[L.day], nowM = L.h * 60 + L.m;
+  const CI = { arbeit: "💼", schule: "📚", lernen: "🧠", gym: "💪", termin: "📅", privat: "🏠", pause: "☕" };
+  if (n.plan !== false && (P.remind ?? 10) > 0)
+    for (const b of pd?.blocks || []) {
+      const mm = /^(\d\d):(\d\d)$/.exec(b.from || "");
+      if (!mm || b.done) continue;
+      const diff = +mm[1] * 60 + +mm[2] - nowM;
+      if (diff > 0 && diff <= (P.remind ?? 10)) out.push({ kind: "plan:" + b.id, title: `${CI[b.c] || "🗓️"} ${b.t}`, body: `In ${diff} Min. · ${b.from}${b.to ? " – " + b.to : ""}`, url: "./#heute" });
+    }
+  const planned = Object.keys(P.days || {}).length > 0;
+  if (n.plan !== false && planned && P.amPush !== false && L.h === 7 && L.wd < 5 && !pd?.am)
+    out.push({ kind: "plan-am", title: "Guten Morgen ☀️", body: "Plan deinen Tag – was sind heute deine 3 wichtigsten Dinge?", url: "./#heute" });
+  if (n.plan !== false && P.pmPush !== false && L.h === 20 && pd?.blocks?.length && !pd.pm) {
+    const dn = pd.blocks.filter((b) => b.done).length;
+    out.push({ kind: "plan-pm", title: "Wie war dein Tag? 🌙", body: `${dn} von ${pd.blocks.length} erledigt – kurz abhaken?`, url: "./#heute" });
   }
   return out.map((o) => ({ ...o, day: L.day }));
 }
@@ -78,7 +95,7 @@ Deno.serve(async (req) => {
       }
       for (const s of subs.filter((x) => x.user_id === uid)) {
         try {
-          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title: m.title, body: m.body, tag: m.kind }));
+          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title: m.title, body: m.body, tag: m.kind, url: m.url }));
           sent++;
         } catch (e) {
           if (e.statusCode === 404 || e.statusCode === 410) await sb.from("push_subs").delete().eq("endpoint", s.endpoint);
