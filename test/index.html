@@ -1164,6 +1164,29 @@ html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .rcv .wshare{margin-top:8px}
 html.noanim .rcv .wsl.on>*,html.noanim .rcv .wsl.on *{animation:none!important}
 .rcv .wshare{width:min(100%,300px)}
+/* 9.0: Start füllt jede Bildschirmhöhe (auch „Kompakt“) – Stopp-Knopf direkt über der Tab-Leiste, Rest gleichmäßig verteilt */
+main:has(#v-start.on){padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px)}
+#v-start.on{display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 20px - max(14px,env(safe-area-inset-bottom)) - 88px)}
+#v-start.on>.dial{margin-top:auto;margin-bottom:auto}
+#v-start.on>.go{margin-top:auto}
+#v-start.on>#tiles2{margin-bottom:16px}
+.dial{width:min(70vw,300px,max(168px,calc(100svh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+#v-start:has(#banner>*) .dial{width:min(68vw,290px,max(150px,calc(100svh - 600px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+#v-start.tight{min-height:0}
+.rph{height:min(54vh,520px)}
+.rfan{height:min(38vh,330px)}
+.rcv .wbars i.cur b{animation-duration:4.6s}
+.rcv .wsl{pointer-events:none}
+.rload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:rgba(255,255,255,.75);font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+.rcv.loading .rload{opacity:1}
+.rcv.loading .wbars{opacity:0}
+.rsc{position:relative}
+.rsc img{opacity:0;transition:opacity .35s}
+.rsc img.ok{opacity:1}
+.rfb{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:800;letter-spacing:-.03em;color:rgba(255,255,255,.85);opacity:0}
+.rsc img.bad+.rfb{opacity:1}
+.rfan img{background:#111}
+.rfan img.bad{opacity:.25!important}
 </style>
 </head>
 <body>
@@ -2011,30 +2034,32 @@ const RECAP=[
  ['8.1','v8-1','9. Dezember','Dein Tag',['Tab „Heute“','KI plant deinen Tag','Erinnerungen','iPhone-Kalender'],'#30d158','#ffd60a'],
  ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
 function recapOpen(){if(document.querySelector('.rcv'))return;S.recapSeen=1;save();
- const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg',err='onerror="this.style.visibility=\'hidden\'"';
- RECAP.forEach(r=>{const im=new Image();im.src=src(r[1])});
+ const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg';
  const feats=CHANGELOG.reduce((a,c)=>a+c.items.length,0),vers=CHANGELOG.length+1,
   hrs=Math.round(S.entries.reduce((a,e)=>{const end=e.e||now();return a+Math.max(0,end-e.s-(e.p||[]).reduce((b,p)=>b+Math.max(0,Math.min(p.e||end,end)-p.s),0))},0)/H);
  const N=(v,l)=>`<div><b data-n="${v}">0</b><span>${l}</span></div>`,sl=[];
- sl.push(['#3d7bff','#ff4fa3',`<small>Stempeluhr · Rückblick</small><h2>Von „Tag“<br>bis 9.0</h2><div class="rfan">${RECAP.map((r,i)=>`<img src="${src(r[1])}" alt="" style="--i:${i-4}" ${err}>`).join('')}</div><p>Tippen zum Weiterblättern</p>`]);
- RECAP.forEach(([v,f,d,t,hi,g1,g2])=>sl.push([g1,g2,`<div class="rhd"><small>Version ${v} · ${d}</small><h2>${t}</h2></div><div class="rph"><div class="rsc"><img src="${src(f)}" alt="So sah Stempeluhr ${v} aus" ${err}></div></div><div class="rch">${hi.map((x,n)=>`<span style="--n:${n}">${x}</span>`).join('')}</div>`]));
+ sl.push(['#3d7bff','#ff4fa3',`<small>Stempeluhr · Rückblick</small><h2>Von „Tag“<br>bis 9.0</h2><div class="rfan">${RECAP.map((r,i)=>`<img data-rc="${r[1]}" alt="" style="--i:${i-4}">`).join('')}</div><p>Schau zu, wie alles gewachsen ist</p>`]);
+ RECAP.forEach(([v,f,d,t,hi,g1,g2])=>sl.push([g1,g2,`<div class="rhd"><small>Version ${v} · ${d}</small><h2>${t}</h2></div><div class="rph"><div class="rsc"><img data-rc="${f}" alt="So sah Stempeluhr ${v} aus"><b class="rfb">${v}</b></div></div><div class="rch">${hi.map((x,n)=>`<span style="--n:${n}">${x}</span>`).join('')}</div>`]));
  sl.push(['#8b5cf6','#ff9f0a',`<small>Was wir erreicht haben</small><h2>Stempeluhr ${VERSION}</h2><div class="wsum rsum">${N(vers,'Versionen')}${N(feats,'neue Funktionen')}${N(DESIGNS.length,'Designs')}${hrs?N(hrs,'Std. gestempelt'):N(TABS.length,'Bereiche')}</div><p>Und das ist erst der Anfang. 🚀</p><button class="wshare" data-rdone>Fertig</button>`]);
- const ov=document.createElement('div');ov.className='wrapv rcv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rückblick aller Versionen');
- ov.innerHTML=`<div class="wbars">${sl.map(()=>'<i><b></b></i>').join('')}</div><button class="wx" aria-label="Schließen">✕</button>${sl.map(([a,b,h])=>`<section class="wsl rsl" style="--g1:${a};--g2:${b}">${h}</section>`).join('')}`;
+ const ov=document.createElement('div');ov.className='wrapv rcv loading';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rückblick aller Versionen');
+ ov.innerHTML=`<div class="wbars">${sl.map(()=>'<i><b></b></i>').join('')}</div><div class="rload"><i class="aispin"></i><span>Rückblick wird geladen …</span></div>${sl.map(([a,b,h])=>`<section class="wsl rsl" style="--g1:${a};--g2:${b}">${h}</section>`).join('')}`;
  document.body.appendChild(ov);document.documentElement.classList.add('lock');
- let i=-1,tm,t0=0,left=0,holdT,held=false,skip=false;const DUR=5200;
+ // Bilder laden, bei Fehler bis zu 2× neu versuchen (z. B. wenn gerade das App-Update installiert wird)
+ const load=(img,f,n=0)=>new Promise(res=>{img.onload=()=>{img.classList.add('ok');res()};img.onerror=()=>{if(n<2)setTimeout(()=>load(img,f,n+1).then(res),700*(n+1));else{img.classList.add('bad');res()}};img.src=src(f)+(n?'?r='+n+'-'+Date.now():'')});
+ const ready=Promise.all([...ov.querySelectorAll('img[data-rc]')].map(im=>load(im,im.dataset.rc)));
+ const DUR=4600,last=sl.length-1;let i=-1,tm,done=false;
  const count=el=>{const v=+el.dataset.n,s0=performance.now();const fr=t=>{const p=Math.min(1,(t-s0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString('de-AT');if(p<1&&ov.isConnected)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
- const show=n=>{if(n<0)n=0;if(n>=sl.length)return end();i=n;clearTimeout(tm);ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===i));
+ // läuft von selbst durch – erst am Ende gibt es „Fertig“
+ const show=n=>{try{i=Math.min(n,last);clearTimeout(tm);ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===i));
   ov.querySelectorAll('.wbars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'cur':''});ov.querySelectorAll('.wsl.on [data-n]').forEach(count);
-  t0=performance.now();left=DUR;if(i<sl.length-1)tm=setTimeout(()=>show(i+1),DUR)};
- const end=()=>{clearTimeout(tm);clearTimeout(holdT);document.removeEventListener('keydown',key);ov.classList.add('out');document.documentElement.classList.remove('lock');setTimeout(()=>ov.remove(),380)};
- const key=e=>{if(e.key==='Escape')end();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};document.addEventListener('keydown',key);
- // Gedrückt halten = Pause (wie bei Stories)
- ov.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;clearTimeout(holdT);holdT=setTimeout(()=>{held=true;clearTimeout(tm);left=Math.max(300,left-(performance.now()-t0));ov.classList.add('hold')},230)});
- const up=()=>{clearTimeout(holdT);if(!held)return;held=false;skip=true;ov.classList.remove('hold');t0=performance.now();if(i<sl.length-1)tm=setTimeout(()=>show(i+1),left)};
- ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up);
- ov.addEventListener('click',e=>{if(e.target.closest('.wx')||e.target.closest('[data-rdone]'))return end();if(skip){skip=false;return}haptic('light');show(e.clientX<innerWidth*.3?i-1:i+1)});
- requestAnimationFrame(()=>{ov.classList.add('in');show(0)})}
+  if(i<last)tm=setTimeout(()=>show(i+1),DUR)}catch(e){ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===last))}};
+ const end=()=>{if(done)return;done=true;clearTimeout(tm);clearTimeout(safe);ov.classList.add('out');document.documentElement.classList.remove('lock');setTimeout(()=>ov.remove(),380)};
+ const start=()=>{if(i>=0||!ov.isConnected)return;ov.classList.remove('loading');show(0)};
+ Promise.race([ready,new Promise(r=>setTimeout(r,6000))]).then(()=>requestAnimationFrame(start));
+ // Sicherung: spätestens dann steht „Fertig“ da
+ const safe=setTimeout(()=>{if(ov.isConnected&&i<last)show(last)},6000+DUR*sl.length+4000);
+ ov.addEventListener('click',e=>{if(e.target.closest('[data-rdone]'))end()});
+ requestAnimationFrame(()=>ov.classList.add('in'))}
 // Notenrechner: was brauchst du beim nächsten Test für Ø 1–4?
 function needHTML(gs,sid){const nx=S.school.exams.filter(x=>x.subj===sid&&x.date>=dk(now())).sort((a,b)=>a.date<b.date?-1:1)[0],type=nx?nx.type:'Test',w=gw(type),k=S.school.key,allP=gs.every(x=>x.pct!=null);
  let W=0,tp=0,tg=0;gs.forEach(x=>{const q=gw(x.type);W+=q;tg+=gOf(x)*q;if(allP)tp+=x.pct*q});
