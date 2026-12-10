@@ -1136,34 +1136,6 @@ html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.3)}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
 }
-/* 9.0 Rückblick */
-.rcv .wsl{align-items:center;text-align:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 58px) 22px calc(env(safe-area-inset-bottom) + 22px)}
-.rcv .wsl::before{background:radial-gradient(circle at 22% 16%,var(--g1),transparent 55%),radial-gradient(circle at 82% 88%,var(--g2),transparent 55%),#06060a;opacity:.62}
-.rcv .wsl h2{font-size:clamp(28px,8.4vw,40px);margin:6px 0 0}
-.rcv .wsl p{font-size:16px;margin-top:4px}
-.rcv .wsl small{font-size:12px}
-.rcv.hold .wbars i.cur b{animation-play-state:paused}
-.rph{position:relative;flex:none;height:min(50vh,440px);aspect-ratio:480/1085;border-radius:34px;padding:5px;background:linear-gradient(160deg,#4a4a54,#141418 45%,#2a2a30);box-shadow:0 34px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.16),0 0 70px -18px var(--g1)}
-.rsc{width:100%;height:100%;border-radius:29px;overflow:hidden;background:#000;padding-top:19px;box-sizing:border-box;-webkit-mask-image:-webkit-radial-gradient(white,black)}
-.rsc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.rph::after{content:"";position:absolute;top:10px;left:50%;width:26%;height:11px;border-radius:7px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.05);transform:translateX(-50%)}
-.rcv .wsl.on>.rph{animation:rphin .95s cubic-bezier(.2,.9,.25,1) .08s both}
-.rcv .wsl.on .rsc img{animation:rkb 6.5s cubic-bezier(.25,.6,.3,1) both}
-@keyframes rphin{from{opacity:0;transform:perspective(900px) translateY(70px) rotateX(16deg) scale(.88)}}
-@keyframes rkb{from{transform:scale(1.08) translateY(-2%)}to{transform:none}}
-.rch{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:360px}
-.rch span{padding:6px 11px;border-radius:12px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:13px;font-weight:600}
-.rcv .wsl.on .rch span{animation:rchin .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.55s + var(--n)*80ms)}
-@keyframes rchin{from{opacity:0;transform:translateY(10px) scale(.94)}}
-.rfan{position:relative;width:100%;height:min(34vh,290px);margin:10px 0 6px}
-.rfan img{position:absolute;left:50%;top:6%;height:88%;aspect-ratio:480/1041;object-fit:cover;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.18);transform-origin:50% 130%;transform:translateX(-50%) rotate(calc(var(--i)*7deg)) translateX(calc(var(--i)*6px))}
-.rcv .wsl.on .rfan img{animation:rfan .9s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.25s + (var(--i) + 4)*55ms)}
-@keyframes rfan{from{opacity:0;transform:translateX(-50%) translateY(50px) rotate(0)}}
-.rsum{width:100%;max-width:360px}
-.rsum b{font-variant-numeric:tabular-nums}
-.rcv .wshare{margin-top:8px}
-html.noanim .rcv .wsl.on>*,html.noanim .rcv .wsl.on *{animation:none!important}
-.rcv .wshare{width:min(100%,300px)}
 /* 9.0: Start füllt jede Bildschirmhöhe (auch „Kompakt“) – Stopp-Knopf direkt über der Tab-Leiste, Rest gleichmäßig verteilt */
 main:has(#v-start.on){padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px)}
 #v-start.on{display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 20px - max(14px,env(safe-area-inset-bottom)) - 88px)}
@@ -1173,37 +1145,84 @@ main:has(#v-start.on){padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) 
 .dial{width:min(70vw,300px,max(168px,calc(100svh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
 #v-start:has(#banner>*) .dial{width:min(68vw,290px,max(150px,calc(100svh - 600px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
 #v-start.tight{min-height:0}
-.rcv .wbars i.cur b{animation-duration:var(--d,2.6s)}
-.rcv .wsl{transition:opacity .3s,transform .45s cubic-bezier(.2,1,.3,1)}
-.rcv .wsl.on>*{animation-duration:.45s}
-.rcv .wsl.on>.rph{animation:rphin .6s cubic-bezier(.2,.9,.25,1) .04s both}
-.rcv .wsl.on>.rft{animation:none}
-.rcv .wsl.on .rsc img{animation:rkb 3s cubic-bezier(.25,.6,.3,1) both}
-.rcv .wsl.on .rch span{animation-duration:.38s;animation-delay:calc(.28s + var(--n)*45ms)}
-.rcv .wsl.on .rfan img{animation-duration:.6s;animation-delay:calc(.12s + (var(--i) + 4)*35ms)}
 /* „Das alles steckt drin“: Funktionen fliegen aus der Mitte an ihren Platz */
 .rft{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%;max-width:380px;margin-top:8px}
 .rft>div{width:calc((100% - 14px)/3);box-sizing:border-box}
 .rft div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:clamp(54px,8.4vh,70px);padding:8px 4px;border-radius:15px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-size:11.5px;font-weight:600;line-height:1.15;opacity:0}
 .rft svg{width:22px;height:22px;flex:none}
-.rcv .rft{flex:none;overflow:visible;align-self:stretch;margin-left:auto;margin-right:auto}
 .rft.go div{animation:rftin .62s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.15s + var(--n)*38ms)}
 @keyframes rftin{0%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.15)}55%{opacity:1}100%{opacity:1;transform:none}}
 html.noanim .rft div{opacity:1}
-.rph{height:min(54vh,520px)}
-.rfan{height:min(38vh,330px)}
-.rcv .wbars i.cur b{animation-duration:4.6s}
-.rcv .wsl{pointer-events:none}
-.rload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:rgba(255,255,255,.75);font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
-.rcv.loading .rload{opacity:1}
-.rcv.loading .wbars{opacity:0}
-.rsc{position:relative}
-.rsc img{opacity:0;transition:opacity .35s}
-.rsc img.ok{opacity:1}
-.rfb{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:800;letter-spacing:-.03em;color:rgba(255,255,255,.85);opacity:0}
-.rsc img.bad+.rfb{opacity:1}
-.rfan img{background:#111}
-.rfan img.bad{opacity:.25!important}
+/* 9.0 Rückblick als Edit: schnelle Schnitte, Zoom-Punch, Whip, Blitz, Shake – nur transform & opacity */
+.rx{position:fixed;inset:0;z-index:80;background:#000;overflow:hidden;opacity:0;transition:opacity .25s;touch-action:none;-webkit-user-select:none;user-select:none;color:#fff}
+.rx.in{opacity:1}.rx.out{opacity:0}
+.rx .rload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:rgba(255,255,255,.75);font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none}
+.rx.loading .rload{opacity:1}
+.rxbar{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;z-index:6}
+.rxbar b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform linear}
+.rx.loading .rxbar{opacity:0}
+.rx .sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:calc(env(safe-area-inset-top) + 40px) 22px calc(env(safe-area-inset-bottom) + 22px);opacity:0;visibility:hidden;pointer-events:none}
+.rx .sc.on{opacity:1;visibility:visible}
+.rx .sc::before{content:"";position:absolute;inset:-25%;z-index:-1;background:radial-gradient(circle at 25% 20%,var(--g1),transparent 52%),radial-gradient(circle at 78% 85%,var(--g2),transparent 52%),#05050a;opacity:.7}
+.rx .sc.on::before{animation:rxbg 1.2s cubic-bezier(.2,.9,.25,1) both}
+@keyframes rxbg{from{transform:scale(1.35) rotate(-6deg)}}
+.rx small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.8}
+.rx h2{font-size:clamp(28px,8.6vw,42px);line-height:1.05;letter-spacing:-.03em;margin:0}
+/* Intro: Logo knallt rein, dann Zoom durch */
+.rxlogo{font-size:clamp(40px,13.5vw,64px);font-weight:900;letter-spacing:-.04em;background:linear-gradient(100deg,#fff 30%,#c4b5fd 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rxsub{font-size:15px;font-weight:600;opacity:.8}
+.rx .rxi.on .rxlogo{animation:rxslam .42s cubic-bezier(.2,.9,.15,1) both,rxthru .4s cubic-bezier(.6,0,.9,.4) 1.05s forwards}
+.rx .rxi.on .rxsub{animation:rxup .35s cubic-bezier(.2,.9,.25,1) .3s both,rxfade .2s 1.1s forwards}
+@keyframes rxslam{0%{opacity:0;transform:scale(3.2) rotate(-4deg)}60%{opacity:1;transform:scale(.94)}100%{transform:none}}
+@keyframes rxthru{to{opacity:0;transform:scale(7)}}
+@keyframes rxup{from{opacity:0;transform:translateY(24px)}}
+@keyframes rxfade{to{opacity:0}}
+/* Versionen: riesige Nummer, Handy mit Whip/Zoom/Drop, Titel gleitet hoch */
+.rxn{position:absolute;left:50%;top:44%;font-size:min(54vw,300px);font-weight:900;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.1);transform:translate(-50%,-50%);white-space:nowrap;z-index:0}
+.rx .rxv.on .rxn{animation:rxnum .95s cubic-bezier(.2,.9,.25,1) both}
+@keyframes rxnum{0%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}25%{opacity:1}100%{transform:translate(-50%,-50%) scale(.92)}}
+.rxp{position:relative;z-index:1;flex:none;height:min(60vh,560px);aspect-ratio:480/1085;border-radius:34px;padding:5px;background:linear-gradient(160deg,#4a4a54,#141418 45%,#2a2a30);box-shadow:0 34px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.16),0 0 80px -16px var(--g1);transform:rotate(var(--rot))}
+.rxp::after{content:"";position:absolute;top:10px;left:50%;width:26%;height:11px;border-radius:7px;background:#000;transform:translateX(-50%)}
+.rxs{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#000;padding-top:19px;box-sizing:border-box;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.rxs img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
+.rxs img.ok{opacity:1}
+.rxs .rfb{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:800;color:rgba(255,255,255,.85);opacity:0}
+.rxs img.bad+.rfb{opacity:1}
+.rx .rxv.on .rxs img{animation:rxkb .95s linear both}
+@keyframes rxkb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.rx .rxv.on[data-fx=whipR] .rxp{animation:rxwr .34s cubic-bezier(.2,.9,.1,1) both}
+.rx .rxv.on[data-fx=whipL] .rxp{animation:rxwl .34s cubic-bezier(.2,.9,.1,1) both}
+.rx .rxv.on[data-fx=zoom] .rxp{animation:rxzm .34s cubic-bezier(.2,.9,.1,1) both}
+.rx .rxv.on[data-fx=drop] .rxp{animation:rxdp .36s cubic-bezier(.2,.9,.1,1) both}
+@keyframes rxwr{from{transform:translateX(130%) rotate(14deg) skewX(-14deg)}}
+@keyframes rxwl{from{transform:translateX(-130%) rotate(-14deg) skewX(14deg)}}
+@keyframes rxzm{from{opacity:0;transform:scale(1.9) rotate(calc(var(--rot)*-3))}}
+@keyframes rxdp{from{transform:translateY(-120%) rotate(18deg)}}
+.rxt{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px}
+.rx .rxv.on .rxt{animation:rxup .3s cubic-bezier(.2,.9,.25,1) .1s both}
+/* Blitz & Wackler bei jedem Schnitt */
+.rxfl{position:absolute;inset:0;z-index:7;background:#fff;opacity:0;pointer-events:none}
+.rxfl.go{animation:rxflash .24s ease-out}
+@keyframes rxflash{0%{opacity:.5}100%{opacity:0}}
+.rx.sh .sc.on{animation:rxshake .3s linear}
+@keyframes rxshake{0%{transform:translate(0,0)}20%{transform:translate(-7px,4px) rotate(-.6deg)}40%{transform:translate(6px,-5px) rotate(.5deg)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-2px)}100%{transform:none}}
+/* Funktionen-Burst */
+.rx .rxf9.on>small,.rx .rxf9.on>h2{animation:rxslam .38s cubic-bezier(.2,.9,.15,1) both}
+.rx .rft{flex:none;overflow:visible;align-self:stretch;margin:6px auto 0}
+.rx .rft.go div{animation:rftin .45s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.12s + var(--n)*22ms)}
+/* Schluss */
+.rx .rxe.on>small,.rx .rxe.on>h2{animation:rxslam .4s cubic-bezier(.2,.9,.15,1) both}
+.rx .rxe.on .rxsum{animation:rxup .35s cubic-bezier(.2,.9,.25,1) .15s both}
+.rx .rxe.on>p{animation:rxup .35s cubic-bezier(.2,.9,.25,1) .3s both}
+.rx .rxe.on .wshare{animation:rxup .35s cubic-bezier(.2,.9,.25,1) .45s both}
+.rxsum{width:100%;max-width:360px}
+.rxsum b{font-variant-numeric:tabular-nums}
+.rx p{font-size:16px;opacity:.9;margin:0}
+.rx .wshare{width:min(100%,300px);margin-top:10px;pointer-events:auto}
+/* Bewegung reduzieren / Animationen aus: nur ruhige Wechsel */
+html.noanim .rx *,html.noanim .rx .sc::before{animation:none!important}
+html.noanim .rx .rft div{opacity:1}
+@media (prefers-reduced-motion:reduce){.rx *,.rx .sc::before{animation:none!important}.rx .rft div{opacity:1}.rxfl{display:none}}
 </style>
 </head>
 <body>
@@ -2051,33 +2070,37 @@ const RECAP=[
  ['8.1','v8-1','9. Dezember','Dein Tag',['Tab „Heute“','KI plant deinen Tag','Erinnerungen','iPhone-Kalender'],'#30d158','#ffd60a'],
  ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
 const R9=[['i-play','Stempeln'],['i-scale','Gleitzeit'],['i-list','Woche & Berichtsheft'],['i-cal','Monat & Stundenzettel'],['i-today','Tagesplan „Heute“'],['i-tick','To-dos'],['i-folder','Notizen'],['i-plan','Schule & Noten'],['i-gym','Gym'],['i-spark','KI-Assistent'],['i-mic','Sprechen & Vorlesen'],['i-cam','Foto statt Abtippen'],['i-pie','Statistik & Jahresrückblick'],['i-bell','Erinnerungen'],['i-cal','iPhone-Kalender'],['i-restore','Konto & Sync'],['i-share','Freunde'],['i-paint','7 Designs']];
-function recapOpen(){if(document.querySelector('.rcv'))return;S.recapSeen=1;save();
- const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg';
+function recapOpen(){if(document.querySelector('.rx'))return;S.recapSeen=1;save();
+ const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg',FX=['whipR','zoom','whipL','drop'];
  const feats=CHANGELOG.reduce((a,c)=>a+c.items.length,0),vers=CHANGELOG.length+1,
   hrs=Math.round(S.entries.reduce((a,e)=>{const end=e.e||now();return a+Math.max(0,end-e.s-(e.p||[]).reduce((b,p)=>b+Math.max(0,Math.min(p.e||end,end)-p.s),0))},0)/H);
- const N=(v,l)=>`<div><b data-n="${v}">0</b><span>${l}</span></div>`,sl=[];
- sl.push(['#3d7bff','#ff4fa3',`<small>Stempeluhr · Rückblick</small><h2>Von „Tag“<br>bis 9.0</h2><div class="rfan">${RECAP.map((r,i)=>`<img data-rc="${r[1]}" alt="" style="--i:${i-4}">`).join('')}</div><p>Schau zu, wie alles gewachsen ist</p>`]);
- RECAP.forEach(([v,f,d,t,hi,g1,g2])=>sl.push([g1,g2,`<div class="rhd"><small>Version ${v} · ${d}</small><h2>${t}</h2></div><div class="rph"><div class="rsc"><img data-rc="${f}" alt="So sah Stempeluhr ${v} aus"><b class="rfb">${v}</b></div></div><div class="rch">${hi.map((x,n)=>`<span style="--n:${n}">${x}</span>`).join('')}</div>`]));
- sl.push(['#3d7bff','#bf5af2',`<small>Stempeluhr ${VERSION}</small><h2>Das alles<br>steckt drin</h2><div class="rft">${R9.map(([ic,l],n)=>`<div style="--n:${n}"><svg><use href="#${ic}"/></svg><span>${l}</span></div>`).join('')}</div>`]);
- sl.push(['#8b5cf6','#ff9f0a',`<small>Was wir erreicht haben</small><h2>Stempeluhr ${VERSION}</h2><div class="wsum rsum">${N(vers,'Versionen')}${N(feats,'neue Funktionen')}${N(DESIGNS.length,'Designs')}${hrs?N(hrs,'Std. gestempelt'):N(TABS.length,'Bereiche')}</div><p>Und das ist erst der Anfang. 🚀</p><button class="wshare" data-rdone>Fertig</button>`]);
- const ov=document.createElement('div');ov.className='wrapv rcv loading';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rückblick aller Versionen');
- ov.innerHTML=`<div class="wbars">${sl.map(()=>'<i><b></b></i>').join('')}</div><div class="rload"><i class="aispin"></i><span>Rückblick wird geladen …</span></div>${sl.map(([a,b,h])=>`<section class="wsl rsl" style="--g1:${a};--g2:${b}">${h}</section>`).join('')}`;
+ const N=(v,l)=>`<div><b data-n="${v}">0</b><span>${l}</span></div>`;
+ const sc=[`<section class="sc rxi" style="--g1:#3d7bff;--g2:#ff4fa3"><b class="rxlogo">STEMPELUHR</b><span class="rxsub">4.2 → ${VERSION} · Dein Rückblick</span></section>`];
+ RECAP.forEach(([v,f,d,t,hi,g1,g2],k)=>sc.push(`<section class="sc rxv" data-fx="${FX[k%4]}" style="--g1:${g1};--g2:${g2};--rot:${k%2?4:-4}deg"><b class="rxn">${v}</b><div class="rxp"><div class="rxs"><img data-rc="${f}" alt="So sah Stempeluhr ${v} aus"><b class="rfb">${v}</b></div></div><div class="rxt"><small>Version ${v} · ${d}</small><h2>${t}</h2></div></section>`));
+ sc.push(`<section class="sc rxf9" style="--g1:#3d7bff;--g2:#bf5af2"><small>Stempeluhr ${VERSION}</small><h2>Das alles steckt drin</h2><div class="rft">${R9.map(([ic,l],n)=>`<div style="--n:${n}"><svg><use href="#${ic}"/></svg><span>${l}</span></div>`).join('')}</div></section>`);
+ sc.push(`<section class="sc rxe" style="--g1:#8b5cf6;--g2:#ff9f0a"><small>Was wir erreicht haben</small><h2>Stempeluhr ${VERSION}</h2><div class="wsum rxsum">${N(vers,'Versionen')}${N(feats,'neue Funktionen')}${N(DESIGNS.length,'Designs')}${hrs?N(hrs,'Std. gestempelt'):N(TABS.length,'Bereiche')}</div><p>Und das ist erst der Anfang. 🚀</p><button class="wshare" data-rdone>Fertig</button></section>`);
+ const ov=document.createElement('div');ov.className='rx loading';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rückblick aller Versionen');
+ ov.innerHTML=`<i class="rxbar"><b></b></i><div class="rload"><i class="aispin"></i><span>Rückblick wird geladen …</span></div>${sc.join('')}<i class="rxfl"></i>`;
  document.body.appendChild(ov);document.documentElement.classList.add('lock');
- // Bilder laden, bei Fehler bis zu 2× neu versuchen (z. B. wenn gerade das App-Update installiert wird)
+ // Bilder vorladen, bei Fehler bis zu 2× neu versuchen (z. B. während das App-Update installiert wird)
  const load=(img,f,n=0)=>new Promise(res=>{img.onload=()=>{img.classList.add('ok');res()};img.onerror=()=>{if(n<2)setTimeout(()=>load(img,f,n+1).then(res),700*(n+1));else{img.classList.add('bad');res()}};img.src=src(f)+(n?'?r='+n+'-'+Date.now():'')});
  const ready=Promise.all([...ov.querySelectorAll('img[data-rc]')].map(im=>load(im,im.dataset.rc)));
- const last=sl.length-1,DURS=sl.map((_,j)=>j===last-1?4800:j===0?2600:2600),DUR=2600;let i=-1,tm,done=false;
- const count=el=>{const v=+el.dataset.n,s0=performance.now();const fr=t=>{const p=Math.min(1,(t-s0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString('de-AT');if(p<1&&ov.isConnected)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
- // läuft von selbst durch – erst am Ende gibt es „Fertig“
- const show=n=>{try{i=Math.min(n,last);clearTimeout(tm);ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===i));
-  ov.querySelectorAll('.wbars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'cur':'';b.style.setProperty('--d',DURS[j]+'ms')});ov.querySelectorAll('.wsl.on [data-n]').forEach(count);
-  const ft=ov.querySelector('.wsl.on .rft');if(ft&&!ft.classList.contains('go')){ft.style.minHeight=ft.scrollHeight+'px';/* WebKit misst umbrechende Blöcke in zentrierten Spalten zu niedrig */const o=ov.getBoundingClientRect(),cx=o.width/2,cy=o.height*.46;ft.querySelectorAll('div').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');t.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px')});ft.classList.add('go')}
-  if(i<last)tm=setTimeout(()=>show(i+1),DURS[i])}catch(e){ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===last))}};
- const end=()=>{if(done)return;done=true;clearTimeout(tm);clearTimeout(safe);ov.classList.add('out');document.documentElement.classList.remove('lock');setTimeout(()=>ov.remove(),380)};
- const start=()=>{if(i>=0||!ov.isConnected)return;ov.classList.remove('loading');show(0)};
+ // Schnittplan: Intro 1,4 s · 9 Versionen à 0,95 s · Funktionen 2,6 s · dann Schluss
+ const S0=[...ov.querySelectorAll('.sc')],last=S0.length-1,plan=[0,1400];for(let k=1;k<RECAP.length;k++)plan.push(1400+k*950);plan.push(1400+RECAP.length*950);plan.push(plan[plan.length-1]+2600);
+ const tms=[];let i=-1,done=false;
+ const count=el=>{const v=+el.dataset.n,s0=performance.now();const fr=t=>{const p=Math.min(1,(t-s0)/700),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString('de-AT');if(p<1&&ov.isConnected)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
+ const kick=(cls,ms)=>{ov.classList.remove(cls);void ov.offsetWidth;ov.classList.add(cls);tms.push(setTimeout(()=>ov.classList.remove(cls),ms))};
+ const cut=n=>{try{i=n;S0.forEach((s,j)=>s.classList.toggle('on',j===n));const s=S0[n];
+  if(n>0){const f=ov.querySelector('.rxfl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');if(n%2||n===last)kick('sh',300)}
+  s.querySelectorAll('[data-n]').forEach(count);
+  const ft=s.querySelector('.rft');if(ft&&!ft.classList.contains('go')){ft.style.minHeight=ft.scrollHeight+'px';/* WebKit misst umbrechende Blöcke in zentrierten Spalten zu niedrig */
+   const o=ov.getBoundingClientRect(),cx=o.width/2,cy=o.height*.5;ft.querySelectorAll('div').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');t.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px')});ft.classList.add('go')}
+ }catch(e){S0.forEach((s,j)=>s.classList.toggle('on',j===last))}};
+ const end=()=>{if(done)return;done=true;tms.forEach(clearTimeout);ov.classList.add('out');document.documentElement.classList.remove('lock');setTimeout(()=>ov.remove(),380)};
+ const start=()=>{if(i>=0||!ov.isConnected)return;ov.classList.remove('loading');const b=ov.querySelector('.rxbar b');b.style.transitionDuration=plan[last]+'ms';requestAnimationFrame(()=>b.style.transform='scaleX(1)');plan.forEach((t,n)=>tms.push(setTimeout(()=>cut(n),t)))};
  Promise.race([ready,new Promise(r=>setTimeout(r,6000))]).then(()=>requestAnimationFrame(start));
  // Sicherung: spätestens dann steht „Fertig“ da
- const safe=setTimeout(()=>{if(ov.isConnected&&i<last)show(last)},6000+DURS.reduce((a,b)=>a+b,0)+4000);
+ tms.push(setTimeout(()=>{if(ov.isConnected&&i<last)cut(last)},6000+plan[last]+3000));
  ov.addEventListener('click',e=>{if(e.target.closest('[data-rdone]'))end()});
  requestAnimationFrame(()=>ov.classList.add('in'))}
 // Notenrechner: was brauchst du beim nächsten Test für Ø 1–4?
