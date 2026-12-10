@@ -1173,6 +1173,23 @@ main:has(#v-start.on){padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) 
 .dial{width:min(70vw,300px,max(168px,calc(100svh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
 #v-start:has(#banner>*) .dial{width:min(68vw,290px,max(150px,calc(100svh - 600px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
 #v-start.tight{min-height:0}
+.rcv .wbars i.cur b{animation-duration:var(--d,2.6s)}
+.rcv .wsl{transition:opacity .3s,transform .45s cubic-bezier(.2,1,.3,1)}
+.rcv .wsl.on>*{animation-duration:.45s}
+.rcv .wsl.on>.rph{animation:rphin .6s cubic-bezier(.2,.9,.25,1) .04s both}
+.rcv .wsl.on>.rft{animation:none}
+.rcv .wsl.on .rsc img{animation:rkb 3s cubic-bezier(.25,.6,.3,1) both}
+.rcv .wsl.on .rch span{animation-duration:.38s;animation-delay:calc(.28s + var(--n)*45ms)}
+.rcv .wsl.on .rfan img{animation-duration:.6s;animation-delay:calc(.12s + (var(--i) + 4)*35ms)}
+/* „Das alles steckt drin“: Funktionen fliegen aus der Mitte an ihren Platz */
+.rft{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%;max-width:380px;margin-top:8px}
+.rft>div{width:calc((100% - 14px)/3);box-sizing:border-box}
+.rft div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:clamp(54px,8.4vh,70px);padding:8px 4px;border-radius:15px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-size:11.5px;font-weight:600;line-height:1.15;opacity:0}
+.rft svg{width:22px;height:22px;flex:none}
+.rcv .rft{flex:none;overflow:visible;align-self:stretch;margin-left:auto;margin-right:auto}
+.rft.go div{animation:rftin .62s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.15s + var(--n)*38ms)}
+@keyframes rftin{0%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.15)}55%{opacity:1}100%{opacity:1;transform:none}}
+html.noanim .rft div{opacity:1}
 .rph{height:min(54vh,520px)}
 .rfan{height:min(38vh,330px)}
 .rcv .wbars i.cur b{animation-duration:4.6s}
@@ -2033,6 +2050,7 @@ const RECAP=[
  ['8.0','v8-0','7. Dezember','Das große Update',['Jahresrückblick','Statistik & Heatmap','Lern-Quiz','Notenrechner','Haptik'],'#ff4fa3','#ff9f0a'],
  ['8.1','v8-1','9. Dezember','Dein Tag',['Tab „Heute“','KI plant deinen Tag','Erinnerungen','iPhone-Kalender'],'#30d158','#ffd60a'],
  ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
+const R9=[['i-play','Stempeln'],['i-scale','Gleitzeit'],['i-list','Woche & Berichtsheft'],['i-cal','Monat & Stundenzettel'],['i-today','Tagesplan „Heute“'],['i-tick','To-dos'],['i-folder','Notizen'],['i-plan','Schule & Noten'],['i-gym','Gym'],['i-spark','KI-Assistent'],['i-mic','Sprechen & Vorlesen'],['i-cam','Foto statt Abtippen'],['i-pie','Statistik & Jahresrückblick'],['i-bell','Erinnerungen'],['i-cal','iPhone-Kalender'],['i-restore','Konto & Sync'],['i-share','Freunde'],['i-paint','7 Designs']];
 function recapOpen(){if(document.querySelector('.rcv'))return;S.recapSeen=1;save();
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg';
  const feats=CHANGELOG.reduce((a,c)=>a+c.items.length,0),vers=CHANGELOG.length+1,
@@ -2040,6 +2058,7 @@ function recapOpen(){if(document.querySelector('.rcv'))return;S.recapSeen=1;save
  const N=(v,l)=>`<div><b data-n="${v}">0</b><span>${l}</span></div>`,sl=[];
  sl.push(['#3d7bff','#ff4fa3',`<small>Stempeluhr · Rückblick</small><h2>Von „Tag“<br>bis 9.0</h2><div class="rfan">${RECAP.map((r,i)=>`<img data-rc="${r[1]}" alt="" style="--i:${i-4}">`).join('')}</div><p>Schau zu, wie alles gewachsen ist</p>`]);
  RECAP.forEach(([v,f,d,t,hi,g1,g2])=>sl.push([g1,g2,`<div class="rhd"><small>Version ${v} · ${d}</small><h2>${t}</h2></div><div class="rph"><div class="rsc"><img data-rc="${f}" alt="So sah Stempeluhr ${v} aus"><b class="rfb">${v}</b></div></div><div class="rch">${hi.map((x,n)=>`<span style="--n:${n}">${x}</span>`).join('')}</div>`]));
+ sl.push(['#3d7bff','#bf5af2',`<small>Stempeluhr ${VERSION}</small><h2>Das alles<br>steckt drin</h2><div class="rft">${R9.map(([ic,l],n)=>`<div style="--n:${n}"><svg><use href="#${ic}"/></svg><span>${l}</span></div>`).join('')}</div>`]);
  sl.push(['#8b5cf6','#ff9f0a',`<small>Was wir erreicht haben</small><h2>Stempeluhr ${VERSION}</h2><div class="wsum rsum">${N(vers,'Versionen')}${N(feats,'neue Funktionen')}${N(DESIGNS.length,'Designs')}${hrs?N(hrs,'Std. gestempelt'):N(TABS.length,'Bereiche')}</div><p>Und das ist erst der Anfang. 🚀</p><button class="wshare" data-rdone>Fertig</button>`]);
  const ov=document.createElement('div');ov.className='wrapv rcv loading';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rückblick aller Versionen');
  ov.innerHTML=`<div class="wbars">${sl.map(()=>'<i><b></b></i>').join('')}</div><div class="rload"><i class="aispin"></i><span>Rückblick wird geladen …</span></div>${sl.map(([a,b,h])=>`<section class="wsl rsl" style="--g1:${a};--g2:${b}">${h}</section>`).join('')}`;
@@ -2047,17 +2066,18 @@ function recapOpen(){if(document.querySelector('.rcv'))return;S.recapSeen=1;save
  // Bilder laden, bei Fehler bis zu 2× neu versuchen (z. B. wenn gerade das App-Update installiert wird)
  const load=(img,f,n=0)=>new Promise(res=>{img.onload=()=>{img.classList.add('ok');res()};img.onerror=()=>{if(n<2)setTimeout(()=>load(img,f,n+1).then(res),700*(n+1));else{img.classList.add('bad');res()}};img.src=src(f)+(n?'?r='+n+'-'+Date.now():'')});
  const ready=Promise.all([...ov.querySelectorAll('img[data-rc]')].map(im=>load(im,im.dataset.rc)));
- const DUR=4600,last=sl.length-1;let i=-1,tm,done=false;
+ const last=sl.length-1,DURS=sl.map((_,j)=>j===last-1?4800:j===0?2600:2600),DUR=2600;let i=-1,tm,done=false;
  const count=el=>{const v=+el.dataset.n,s0=performance.now();const fr=t=>{const p=Math.min(1,(t-s0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString('de-AT');if(p<1&&ov.isConnected)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
  // läuft von selbst durch – erst am Ende gibt es „Fertig“
  const show=n=>{try{i=Math.min(n,last);clearTimeout(tm);ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===i));
-  ov.querySelectorAll('.wbars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'cur':''});ov.querySelectorAll('.wsl.on [data-n]').forEach(count);
-  if(i<last)tm=setTimeout(()=>show(i+1),DUR)}catch(e){ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===last))}};
+  ov.querySelectorAll('.wbars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'cur':'';b.style.setProperty('--d',DURS[j]+'ms')});ov.querySelectorAll('.wsl.on [data-n]').forEach(count);
+  const ft=ov.querySelector('.wsl.on .rft');if(ft&&!ft.classList.contains('go')){ft.style.minHeight=ft.scrollHeight+'px';/* WebKit misst umbrechende Blöcke in zentrierten Spalten zu niedrig */const o=ov.getBoundingClientRect(),cx=o.width/2,cy=o.height*.46;ft.querySelectorAll('div').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');t.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px')});ft.classList.add('go')}
+  if(i<last)tm=setTimeout(()=>show(i+1),DURS[i])}catch(e){ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===last))}};
  const end=()=>{if(done)return;done=true;clearTimeout(tm);clearTimeout(safe);ov.classList.add('out');document.documentElement.classList.remove('lock');setTimeout(()=>ov.remove(),380)};
  const start=()=>{if(i>=0||!ov.isConnected)return;ov.classList.remove('loading');show(0)};
  Promise.race([ready,new Promise(r=>setTimeout(r,6000))]).then(()=>requestAnimationFrame(start));
  // Sicherung: spätestens dann steht „Fertig“ da
- const safe=setTimeout(()=>{if(ov.isConnected&&i<last)show(last)},6000+DUR*sl.length+4000);
+ const safe=setTimeout(()=>{if(ov.isConnected&&i<last)show(last)},6000+DURS.reduce((a,b)=>a+b,0)+4000);
  ov.addEventListener('click',e=>{if(e.target.closest('[data-rdone]'))end()});
  requestAnimationFrame(()=>ov.classList.add('in'))}
 // Notenrechner: was brauchst du beim nächsten Test für Ø 1–4?
