@@ -1028,6 +1028,113 @@ html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top
 .hrate{display:flex;justify-content:space-between;gap:8px}.hrate button{flex:1;height:54px;border-radius:16px;font-size:26px;background:rgba(255,255,255,.06);transition:transform .2s}
 .hrate button[aria-pressed=true]{background:rgba(255,255,255,.2);transform:scale(1.08);box-shadow:inset 0 0 0 2px #fff}
 .nbb{background:linear-gradient(120deg,rgba(10,132,255,.25),rgba(94,92,230,.18))}
+/* ===== 9.0 Ruhig & clean: weniger Leuchten, mehr Luft, keine Überlappungen ===== */
+/* Hintergrund ruhiger */
+.bg svg{opacity:.5;animation-duration:70s}
+html:not([data-bg=oled]) body::before{opacity:.6}
+/* Glas-Kanten nur noch angedeutet */
+html :is(.glass,.grp,.day,.stat,.pill,.tabs,.go,.sheet .box,.ob .card)::before{opacity:.42}
+html.wow .tabs button[aria-current=true] svg{filter:none}
+html.wow .ind{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.3)}
+html.wow .go{box-shadow:0 12px 30px -18px color-mix(in srgb,var(--w2) 60%,transparent)}
+.go.run{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 26px rgba(0,0,0,.35)!important}
+.big,.dial .big{text-shadow:none}
+/* Start: Uhrzeit passt immer in den Ring (auch mit Sekunden) */
+.dial .big{font-size:min(62px,21cqi)!important;white-space:nowrap}
+.dial .big small{font-size:.34em;margin-left:2px}
+.dial .dpct{font-size:14px;color:var(--sub)}
+/* Kacheln leiser */
+.tiles>*{padding:10px 6px}
+.tiles b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.tiles span{font-size:12px}
+/* Woche & Gleitzeit auf Start: ruhige Textzeile statt zwei Kacheln */
+.qline{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin:2px 0 14px}
+.qline[hidden],.qline>[hidden]{display:none!important}
+.qline>button{display:inline-flex;align-items:baseline;gap:6px;padding:6px 4px;background:none!important;box-shadow:none!important;color:var(--sub);font-size:14px;border-radius:10px;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.qline>button::before{display:none}
+.qline b{order:2;font-size:15px;font-weight:600;color:var(--ink,#fff)}
+.qline b.plus{color:var(--green,#30d158)}.qline b.minus{color:var(--red,#ff453a)}
+.qline span{order:1}
+/* Hinweise: neutral statt knallig, Farbe nur im Symbol */
+.banner{padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.35;gap:10px;margin-bottom:12px;border:0!important;box-shadow:none!important}
+.banner:not(.ann):not(.nbb){background:rgba(255,69,58,.1)!important}
+.banner>svg:first-child{color:#ff6961;flex:none}
+/* Listen: Wert rechts darf nie über den Text laufen */
+.row .grow{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.row .val{flex:0 100 auto;min-width:0;max-width:58%;overflow:hidden;text-overflow:ellipsis}
+.row .val>*{white-space:nowrap}
+/* Woche: kompaktere Tageskarten, Text bricht um statt zu überlappen */
+.days{display:grid;gap:8px}
+.day{padding:12px 16px;gap:14px;border-radius:18px}
+.day>span:nth-child(2){flex:1;min-width:0}
+.day .c{width:34px;height:34px}
+.day b{font-size:17px}
+.day .d{display:block;font-size:13px;color:var(--sub);white-space:normal}
+.day .r{flex:none;font-size:17px;padding-left:8px}
+.day .r small{font-size:12px}
+.wh .ring{transform:scale(.9)}
+/* Monat: Kalender ruhiger */
+.cal{padding:12px}
+.cal .g{gap:4px}
+.cell{background:transparent;border-radius:10px}
+.cell.ok{background:color-mix(in srgb,var(--a2) 18%,transparent)}
+html.wow .cell.ok{background:color-mix(in srgb,var(--w2) 20%,transparent);box-shadow:none}
+.cell.lo{background:rgba(240,124,140,.12)}
+.cell.is,html.wow .cell.is{outline:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+html.wow .mwb i{box-shadow:none}
+.statbtn,html.wow .statbtn{background:rgba(255,255,255,.06)!important;box-shadow:none!important}
+.statbtn .sbx{opacity:.9}
+/* Heute: lange Titel mit „…“, Datum passt auf kleine iPhones */
+.hb .hbt{flex:1;min-width:0}
+.hb .hbt b,.hb .hbt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb.sm .hbt b{flex:0 1 auto;min-width:0}
+.hb.sm .hbt small{flex:none}
+.hdate{min-width:0;flex:0 1 auto}
+.hdate b,.hdate small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcard b{display:block;font-size:15px}
+.hcard small{display:block;font-size:13px;color:var(--sub)}
+.hcard>span:first-child{flex:none;font-size:24px;line-height:1}
+.hcard .grow{min-width:0}
+/* Über die App */
+.about{text-align:center;padding:6px 0 14px}
+.about b{display:block;font-size:20px}
+.about small{color:var(--sub);font-size:13px}
+/* Namen in Einstellungs-Zeilen nie umbrechen – zuerst wird der graue Wert gekürzt */
+.row:has(>.val)>.grow{flex:1 0 auto;max-width:72%;white-space:nowrap}
+.row:has(>.val)>.val{flex:0 1 auto;max-width:none}
+.row:has(>.val)>.grow small{overflow:hidden;text-overflow:ellipsis}
+.aimembtn{flex:none}
+/* Tages-Fenster: Pause-Zeile passt auch aufs iPhone SE */
+.erow2{gap:8px}
+.erow2 .von,.erow2 .dur{flex:none;white-space:nowrap}
+.erow2 .pmin{flex:0 1 auto;min-width:0;padding:0 2px}
+@media (max-width:380px){.erow2 .von,.erow2 .dur{font-size:15px}.pmin input{width:46px}}
+/* ===== 9.0 Animationen: dezent & schnell (iOS-Kurven, kein Nachfedern) ===== */
+:root{--ios:cubic-bezier(.32,.72,0,1);--tap:cubic-bezier(.2,.8,.2,1)}
+button,label.row,.cell,.day,summary{transition:transform .16s var(--tap),background-color .15s,opacity .15s,filter .15s,box-shadow .2s}
+.go .main,.go .side,.pill,.day,.cell,.row,.sbtn,.arr,.nav2 button,.projs button{transition:transform .16s var(--tap),background .25s,filter .2s}
+:is(.pill,.sbtn,.arr,.nav2 button,.hic,.hcb,.qline>button,.hchips>button,.tiles button,.statbtn,.obb):active{transform:scale(.96)!important}
+.day:active,.tiles button:active,.cell:active,.go .main:active,.go .side:active{transform:scale(.98)!important;filter:brightness(1.08)}
+/* Tab-Leiste & Segmente gleiten statt zu federn */
+.ind,.tabs.scrub .ind{transition:transform .38s var(--ios)!important}
+.tabs svg{transition:transform .25s var(--tap)}
+.tabs button[aria-current=true] svg{transform:scale(1.06)}
+.tabs button:active svg{transform:scale(.9)}
+.segind{transition:transform .34s var(--ios),width .34s var(--ios)}
+html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.3)}
+/* Ansichten & Fenster */
+.view.enter{animation:vin2 .26s var(--tap)!important}
+.sheet .box{animation:up .42s var(--ios)}
+.sheet.closing .box{animation:down .26s cubic-bezier(.4,0,1,1) forwards}
+.sheet.on{animation:fade .26s both}
+.sheet.closing{animation:fade .24s reverse both}
+/* Mitteilungen oben gleiten weich rein */
+.toast{transition:opacity .25s var(--tap),transform .32s var(--ios)}
+/* Werte & Balken gleiten statt zu springen */
+.hpbar i,.mwb i{transition:width .45s var(--ios),transform .45s var(--ios)}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+}
 </style>
 </head>
 <body>
@@ -1094,7 +1201,7 @@ html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top
 <p class="status" id="status"></p>
 <div id="banner"></div>
 <div class="tiles" id="tiles1"><div data-tl="end"><b class="num" id="cEnd">–</b><span>Fertig um</span></div><div data-tl="diff"><b class="num" id="cDiff">–</b><span>Differenz</span></div><div data-tl="pause"><b class="num" id="cPause">00:00</b><span>Pause</span></div></div>
-<div class="tiles two" id="tiles2"><button data-go="woche" data-tl="week"><b class="num" id="tWeek">–</b><span id="tWeekS">Woche</span></button><button data-act="saldo" data-tl="konto"><b class="num" id="tKonto">–</b><span>Gleitzeit-Konto</span></button></div>
+<div class="qline" id="tiles2"><button data-go="woche" data-tl="week"><b class="num" id="tWeek">–</b><span id="tWeekS">Woche</span></button><button data-act="saldo" data-tl="konto"><b class="num" id="tKonto">–</b><span>Gleitzeit</span></button></div>
 <div class="go" id="go"><button class="main" id="mainBtn">Start</button><button class="side" id="sideBtn" aria-label="Zeit nachtragen"><svg><use href="#i-timer"/></svg></button></div>
 </section>
 
@@ -1155,7 +1262,7 @@ html.introing .tabs,html.introing .aibtn,html.introing #toast,html.introing .top
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='tag-stempel-test';try{if(!localStorage.getItem(KEY)&&localStorage.getItem('tag-stempel-v4'))localStorage.setItem(KEY,localStorage.getItem('tag-stempel-v4'))}catch(e){}
-const M=6e4,H=36e5,D=864e5,VERSION='8.1';
+const M=6e4,H=36e5,D=864e5,VERSION='9.0';
 const now=()=>Date.now();
 const pad=n=>String(n).padStart(2,'0');
 const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -1282,7 +1389,7 @@ function applyLook(){const h=document.documentElement,L=S.look;h.classList.toggl
 
 /* ---------- Start ---------- */
 function ringLbl(pc,w,so){const m=S.look.ring;if(m==='rest')return so>w?'noch '+sgnHM(so-w).slice(1):'Soll erreicht';if(m==='end'){const d=day(dk(now()));if(!d.es.length)return Math.round(pc)+' %';const f=run()?now()+(so-w)+pendPause(d):null;return so>w?(f?'bis '+clk(f):Math.round(pc)+' %'):'fertig ✓'}return Math.round(pc)+' %'}
-function applyTiles(){const t=S.look.tiles;[['#tiles1',['end','diff','pause']],['#tiles2',['week','konto']]].forEach(([s,ks])=>{const el=$(s),on=ks.filter(k=>t[k]);el.hidden=!on.length;el.style.gridTemplateColumns=`repeat(${on.length||1},minmax(0,1fr))`;ks.forEach(k=>{el.querySelector(`[data-tl=${k}]`).hidden=!t[k]})})}
+function applyTiles(){const t=S.look.tiles;[['#tiles1',['end','diff','pause']],['#tiles2',['week','konto']]].forEach(([s,ks])=>{const el=$(s),on=ks.filter(k=>t[k]);el.hidden=!on.length;if(el.classList.contains('tiles'))el.style.gridTemplateColumns=`repeat(${on.length||1},minmax(0,1fr))`;ks.forEach(k=>{el.querySelector(`[data-tl=${k}]`).hidden=!t[k]})})}
 function setDigits(el,str,sec,anim){const old=el.dataset.v||'';el.dataset.v=str+'|'+sec;
  const o=old.split('|'),dg=(s,p)=>[...s].map((c,i)=>c===':'?'<span class="colon">:</span>':`<span class="dg${anim&&p&&p[i]!==c?' roll':''}">${c}</span>`).join('');
  el.innerHTML=dg(str,o[0])+(sec?`<small>${dg(sec,o[1])}</small>`:'')}
@@ -1314,7 +1421,7 @@ function rStart(live){
  const ann=true?'':`<div class="banner ann"><button class="grow" data-act="ann" style="display:flex;gap:12px;align-items:center;text-align:left;background:none;padding:0;color:inherit"><span class="annic"><svg width="20" height="20"><use href="#i-spark"/></svg></span><span><b>Das größte Update kommt bald</b><br><span class="hint" style="margin:0">Login, Sync, Mitteilungen und eine KI. Mehr erfahren</span></span></button><button data-act="annx" aria-label="Ausblenden" class="annx">✕</button></div>`;
  $('#banner').innerHTML=ann+bn;
  const m=weekStart(0);let tw=0,ts=0;for(let i=0;i<7;i++){const dd=new Date(m);dd.setDate(m.getDate()+i);const kk=dk(dd);tw+=work(kk);ts+=soll(kk)}
- $('#tWeek').textContent=hm(tw);$('#tWeekS').textContent='von '+hm(ts)+' · Woche';
+ $('#tWeek').innerHTML=hm(tw)+'<small style="font-weight:500;color:var(--sub)"> / '+hm(ts)+'</small>';$('#tWeekS').textContent='Woche';
  const sl=saldo();$('#tKonto').textContent=sgnHM(sl);$('#tKonto').className='num '+(sl>=0?'plus':'minus');
  $('#go').classList.toggle('run',!!r&&!paused);$('#go').classList.toggle('pz',!!paused);
  $('#mainBtn').textContent=r?(paused?'Pause · Stopp':'Stopp'):'Start';
@@ -1567,11 +1674,8 @@ function rSetup(){
  </div>
  <div class="sec">Daten</div><div class="grp">
   ${navR('i-box','Backup & Export',S.lastBackup?(n=>n<1?'heute':n<2?'gestern':'vor '+n+' Tagen')(Math.floor((now()-S.lastBackup)/D)):'noch nie','data-set="daten"')}
-  ${navR('i-share','App mit Freunden teilen','','id="shApp"')}
-  ${navR('i-sun','Was ist neu','Version '+VERSION,'id="news"')}
-  ${navR('i-play','Update-Animation ansehen','','id="replayFx"')}
  </div>
- <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>
+ <div class="grp" style="margin-top:16px">${navR('i-sun','Über die App','Version '+VERSION,'id="about"')}</div>
  <p class="hint">Stempeluhr ${VERSION} · ${AU?'Deine Daten sind in deinem Konto gesichert.':'Deine Daten liegen nur auf diesem Gerät.'}</p>`;
 }
 /* ---------- Smarte Hilfe (offline, ohne KI-Server) ---------- */
@@ -1948,7 +2052,7 @@ function rHeute(){const k=hKey(),today=k===dk(now()),d=pday(k),bs=d.blocks||[],a
  let grid='';for(let h=h0;h<h1;h++)grid+=`<div class="hh" style="top:${(h-h0)*60*PXM}px"><span>${pad(h)}</span></div>`;
  const nowL=today?`<div class="hnow" id="hNow" style="top:${(nm-h0*60)*PXM}px"></div>`:'';
  const lbl=today?'Heute':hOff===1?'Morgen':hOff===-1?'Gestern':dd.toLocaleDateString('de-AT',{weekday:'short'});
- $('#hBody').innerHTML=`<div class="hbar"><button class="hic" data-hd="-1" aria-label="Vortag"><svg><use href="#i-left"/></svg></button><button class="hdate" data-hd="0"><b>${dd.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'})}</b><small>${today?'':lbl+' · '}${bs.length?dn+' von '+bs.length+' erledigt':'Noch nichts geplant'}</small></button><button class="hic" data-hd="+1" aria-label="Nächster Tag"><svg><use href="#i-right"/></svg></button>
+ $('#hBody').innerHTML=`<div class="hbar"><button class="hic" data-hd="-1" aria-label="Vortag"><svg><use href="#i-left"/></svg></button><button class="hdate" data-hd="0"><b>${dd.toLocaleDateString('de-AT',{weekday:innerWidth<400?'short':'long',day:'numeric',month:'long'})}</b><small>${today?'':lbl+' · '}${bs.length?dn+' von '+bs.length+' erledigt':'Noch nichts geplant'}</small></button><button class="hic" data-hd="+1" aria-label="Nächster Tag"><svg><use href="#i-right"/></svg></button>
   <span class="grow"></span><button class="hic ki" id="hKI" data-hki aria-label="KI plant den Tag"><svg><use href="#i-spark"/></svg></button><button class="hic" id="hAdd" data-hadd aria-label="Block hinzufügen"><svg><use href="#i-plus"/></svg></button><button class="hic" data-hmore aria-label="Mehr">⋯</button></div>
  ${card}
  ${top.length||ad.length?`<div class="hchips">${ad.map(a=>`<span>${a}</span>`).join('')}${top.map((t,i)=>`<button class="${t.d?'done':''}" data-htop="${i}">${t.d?'✓':'○'} ${esc(t.t)}</button>`).join('')}</div>`:''}
@@ -2046,7 +2150,7 @@ $('#pTag').addEventListener('click',e=>{const t=e.target;
 // Nächster Block auf der Startseite
 function nextBlock(){const k=dk(now()),m=minOfDay(now()),bs=(pday(k).blocks||[]).filter(b=>!b.done&&tmin(b.from)!=null).sort((a,b)=>tmin(a.from)-tmin(b.from));const cur=bs.find(b=>tmin(b.from)<=m&&(tmin(b.to)??tmin(b.from)+30)>m),nx=bs.find(b=>tmin(b.from)>m&&tmin(b.from)-m<=180);return cur?{b:cur,now:true}:nx?{b:nx,now:false}:null}
 setInterval(()=>{if(view==='planer'&&ptab==='tag'&&!document.hidden){const n=$('#hNow'),tl=$('#hTl');if(n&&tl)n.style.top=(minOfDay(now())-(+tl.dataset.h0)*60)*PXM+'px'}},30000);
-$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#replayFx'))return replayFx();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
+$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#about'))return aboutSheet();if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#replayFx'))return replayFx();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
@@ -2231,6 +2335,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
+ {v:'9.0',d:'10. Dezember 2026',big:true,tag:'Clean',items:[['i-sun','Ruhiger & cleaner','Weniger Leuchten, weniger Rahmen, mehr Luft – die ganze App wirkt aufgeräumter.'],['i-play','Weichere Animationen','Alles gleitet jetzt kurz und sanft wie bei iOS – nichts federt oder blitzt mehr.'],['i-clock','Start aufgeräumt','Woche und Gleitzeit stehen als ruhige Zeile unter den Kacheln, die Uhrzeit passt immer in den Ring.'],['i-list','Woche & Monat klarer','Kompaktere Tage, nichts überlappt mehr – auch nicht auf kleinen iPhones.'],['i-box','Einstellungen aufgeräumt','Seltenes wie „Was ist neu“ und „App zurücksetzen“ findest du jetzt unter „Über die App“.']]},
  {v:'8.1',d:'9. Dezember 2026',big:true,tag:'Dein Tag',items:[['i-today','Aus Planer wird „Heute“','Neu ganz vorne: dein Tag auf einer Zeitleiste – Arbeitszeit, Tests und Gym sind automatisch drin. To-dos, Notizen, Schule und Gym findest du daneben.','tag'],['i-spark','KI plant deinen Tag','Ein Tipp – die KI verteilt To-dos, Lernen und Gym sinnvoll um deine Arbeit herum. Du entscheidest, was übernommen wird.','hki'],['i-sun','Morgen-Check & Abend-Rückblick','Morgens deine 3 wichtigsten Dinge festlegen, abends abhaken, wie es lief – Unerledigtes wandert auf morgen.'],['i-bell','Erinnerungen','Eine Mitteilung kurz bevor ein Block beginnt – auch wenn die App zu ist.'],['i-cal','Im iPhone-Kalender','Abonnier deinen Plan, deine Arbeitszeiten und Tests in der Kalender-App.'],['i-play','Als Nächstes','Auf der Startseite siehst du, was als Nächstes ansteht.']]},
  {v:'8.0',d:'7. Dezember 2026',big:true,tag:'Das große Update',items:[['i-spark','Dein Jahr – der Rückblick','Deine Stunden, Rekorde, Gym und Noten als animierte Story – mit Bild zum Teilen.','wrap'],['i-cal','Statistik & Heatmap','Dein ganzes Jahr auf einen Blick, Rekorde und eine Prognose für deine Gleitzeit am Monatsende.','stat'],['i-spark','Lern-Quiz','Prüfungs-Simulator: Thema eingeben oder Notizen fotografieren – 6 Fragen und eine Note.','quiz'],['i-list','Notenrechner','Zeigt bei jedem Fach, wie viel % du beim nächsten Test für einen 1er, 2er, 3er oder 4er brauchst.'],['i-sun','Wochen-Rückblick','Sonntags und montags deine Woche in Zahlen und ein Tipp vom KI-Coach.','wr'],['i-play','KI liest vor','Tipp im Assistenten auf 🔈 – die KI spricht ihre Antworten.','tts'],['i-phone','Haptisches Feedback','Jeder Tipp fühlt sich an – leichtes Vibrieren bei Knöpfen, stärker beim Stempeln. Abschaltbar in Personalisierung.'],['i-cam','Screenshot vom Chef','Foto oder Screenshot vom Chat oder Dienstplan – Termine, Aufgaben und freie Tage werden eingetragen.']]},
  {v:'7.3',d:'4. Dezember 2026',big:true,tag:'Dein Look',items:[['i-paint','Wähl deinen Look','7 Designs zum Durchprobieren – Leuchtend, Klassisch in Schwarz-Weiß wie früher, Ozean, Sonnenuntergang und mehr.','set:look','Darstellung'],['i-spark','KI mit Gedächtnis','Sag „Merk dir …“ – die KI merkt sich, was dir wichtig ist. Alles einsehbar über 🧠 im Assistenten.','mem'],['i-spark','Neuer KI-Knopf','Eine Glas-Kugel mit fließendem Farblicht.'],['i-play','Flüssiger','Start und Tab-Wechsel laufen ruckelfrei, und die Tastatur zerteilt das Bild nicht mehr.'],['i-list','Aufgeräumt','Das Wischen zwischen den Seiten ist weg – gewechselt wird über die Tab-Leiste.']]},
@@ -2303,6 +2408,11 @@ function memSheet(){const M=S.aimem||(S.aimem=[]);
   const a=e.target.closest('[data-memall]');if(a){if(!a.classList.contains('sure')){a.classList.add('sure');a.textContent='Wirklich alles vergessen?';return}const sn=snap();M.length=0;save();box.innerHTML=draw();toast('Gedächtnis gelöscht',sn)}});
  box.onsubmit=e=>{if(e.target.id!=='memAdd')return;e.preventDefault();const t=$('#memIn').value.trim().slice(0,200);if(!t)return;M.push({id:now(),t,at:now()});save();box.innerHTML=draw();$('#memIn').focus()}}
 // Ganze Update-Animation nochmal abspielen (alte Optik → Lichtring → Design-Show → Auswahl)
+// 9.0: Seltenes gesammelt an einem Ort
+function aboutSheet(){open(head('Über die App')+`<div class="about"><b>Stempeluhr</b><small>Version ${VERSION}</small></div>
+ <div class="grp">${navR('i-sun','Was ist neu','','id="news"')}${navR('i-play','Update-Animation ansehen','','id="replayFx"')}${navR('i-share','App mit Freunden teilen','','id="shApp"')}</div>
+ <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>`,
+ e=>{const t=e.target;if(t.closest('#news'))return openNews();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx')){close();return setTimeout(replayFx,320)}const r=t.closest('[data-sheet]');if(r)openSheet(r.dataset.sheet)})}
 function replayFx(){if(document.documentElement.classList.contains('noanim'))return toast('Schalte zuerst „Animationen“ in Personalisierung ein');window.UPG=true;applyLook();upgradeFx(()=>designShow(()=>{}),'7.1')}
 function upgradeFx(then,from){const h=document.documentElement;h.classList.add('fxlock');const fx=document.createElement('div');fx.className='upfx';
  fx.innerHTML=`<div class="upv"><s>${esc(from||S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
