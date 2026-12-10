@@ -1136,6 +1136,34 @@ html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.3)}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
 }
+/* 9.0 Rückblick */
+.rcv .wsl{align-items:center;text-align:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 58px) 22px calc(env(safe-area-inset-bottom) + 22px)}
+.rcv .wsl::before{background:radial-gradient(circle at 22% 16%,var(--g1),transparent 55%),radial-gradient(circle at 82% 88%,var(--g2),transparent 55%),#06060a;opacity:.62}
+.rcv .wsl h2{font-size:clamp(28px,8.4vw,40px);margin:6px 0 0}
+.rcv .wsl p{font-size:16px;margin-top:4px}
+.rcv .wsl small{font-size:12px}
+.rcv.hold .wbars i.cur b{animation-play-state:paused}
+.rph{position:relative;flex:none;height:min(50vh,440px);aspect-ratio:480/1085;border-radius:34px;padding:5px;background:linear-gradient(160deg,#4a4a54,#141418 45%,#2a2a30);box-shadow:0 34px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.16),0 0 70px -18px var(--g1)}
+.rsc{width:100%;height:100%;border-radius:29px;overflow:hidden;background:#000;padding-top:19px;box-sizing:border-box;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.rsc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.rph::after{content:"";position:absolute;top:10px;left:50%;width:26%;height:11px;border-radius:7px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.05);transform:translateX(-50%)}
+.rcv .wsl.on>.rph{animation:rphin .95s cubic-bezier(.2,.9,.25,1) .08s both}
+.rcv .wsl.on .rsc img{animation:rkb 6.5s cubic-bezier(.25,.6,.3,1) both}
+@keyframes rphin{from{opacity:0;transform:perspective(900px) translateY(70px) rotateX(16deg) scale(.88)}}
+@keyframes rkb{from{transform:scale(1.08) translateY(-2%)}to{transform:none}}
+.rch{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:360px}
+.rch span{padding:6px 11px;border-radius:12px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:13px;font-weight:600}
+.rcv .wsl.on .rch span{animation:rchin .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.55s + var(--n)*80ms)}
+@keyframes rchin{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.rfan{position:relative;width:100%;height:min(34vh,290px);margin:10px 0 6px}
+.rfan img{position:absolute;left:50%;top:6%;height:88%;aspect-ratio:480/1041;object-fit:cover;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.18);transform-origin:50% 130%;transform:translateX(-50%) rotate(calc(var(--i)*7deg)) translateX(calc(var(--i)*6px))}
+.rcv .wsl.on .rfan img{animation:rfan .9s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.25s + (var(--i) + 4)*55ms)}
+@keyframes rfan{from{opacity:0;transform:translateX(-50%) translateY(50px) rotate(0)}}
+.rsum{width:100%;max-width:360px}
+.rsum b{font-variant-numeric:tabular-nums}
+.rcv .wshare{margin-top:8px}
+html.noanim .rcv .wsl.on>*,html.noanim .rcv .wsl.on *{animation:none!important}
+.rcv .wshare{width:min(100%,300px)}
 </style>
 </head>
 <body>
@@ -1971,6 +1999,42 @@ async function wrapShare(st){const c=document.createElement('canvas');c.width=10
  if(st.type){x.font='600 54px -apple-system,system-ui,sans-serif';x.fillText(st.type[1]+' '+st.type[0],540,1800)}
  const b=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([b],'Mein-Jahr-'+st.y+'.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Mein Jahr'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name;a.click();toast('Bild gespeichert')}}
+// 9.0: Rückblick aller Versionen – echte Screenshots jeder Version als Story
+const RECAP=[
+ ['4.2','v4-2','Der Anfang','Wo alles begann',['Stempeln mit einem Tipp','Fertig-um-Zeit','Differenz & Pause','Abwesenheiten'],'#5e5ce6','#64d2ff'],
+ ['6.2','v6-2','1. Dezember','Aus „Tag“ wird Stempeluhr',['Neuer Name','Berufsschule','Neue Startseite','Gleitzeit ganz einfach'],'#30d158','#0a84ff'],
+ ['6.4','v6-4','2. Dezember','Neues Logo & Intro',['Intro-Animation','Neues Logo','Personalisierung','Smarte Hilfe'],'#ff9f0a','#ff375f'],
+ ['7.0','v7-0','3. Dezember','Konto, KI & Mitteilungen',['Konto & Sync','Mitteilungen','KI-Hilfe','Berichtsheft','Lehrlings- & Gym-Modus'],'#0a84ff','#5e5ce6'],
+ ['7.2','v7-2','3. Dezember','Das KI-Update',['Leucht-Effekte','Sprach-Assistent','Foto statt Abtippen','Freunde'],'#bf5af2','#ff4fa3'],
+ ['7.3','v7-3','4. Dezember','Dein Look',['7 Designs','KI mit Gedächtnis','Neuer KI-Knopf'],'#22d3ee','#0a84ff'],
+ ['8.0','v8-0','7. Dezember','Das große Update',['Jahresrückblick','Statistik & Heatmap','Lern-Quiz','Notenrechner','Haptik'],'#ff4fa3','#ff9f0a'],
+ ['8.1','v8-1','9. Dezember','Dein Tag',['Tab „Heute“','KI plant deinen Tag','Erinnerungen','iPhone-Kalender'],'#30d158','#ffd60a'],
+ ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
+function recapOpen(){if(document.querySelector('.rcv'))return;S.recapSeen=1;save();
+ const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg',err='onerror="this.style.visibility=\'hidden\'"';
+ RECAP.forEach(r=>{const im=new Image();im.src=src(r[1])});
+ const feats=CHANGELOG.reduce((a,c)=>a+c.items.length,0),vers=CHANGELOG.length+1,
+  hrs=Math.round(S.entries.reduce((a,e)=>{const end=e.e||now();return a+Math.max(0,end-e.s-(e.p||[]).reduce((b,p)=>b+Math.max(0,Math.min(p.e||end,end)-p.s),0))},0)/H);
+ const N=(v,l)=>`<div><b data-n="${v}">0</b><span>${l}</span></div>`,sl=[];
+ sl.push(['#3d7bff','#ff4fa3',`<small>Stempeluhr · Rückblick</small><h2>Von „Tag“<br>bis 9.0</h2><div class="rfan">${RECAP.map((r,i)=>`<img src="${src(r[1])}" alt="" style="--i:${i-4}" ${err}>`).join('')}</div><p>Tippen zum Weiterblättern</p>`]);
+ RECAP.forEach(([v,f,d,t,hi,g1,g2])=>sl.push([g1,g2,`<div class="rhd"><small>Version ${v} · ${d}</small><h2>${t}</h2></div><div class="rph"><div class="rsc"><img src="${src(f)}" alt="So sah Stempeluhr ${v} aus" ${err}></div></div><div class="rch">${hi.map((x,n)=>`<span style="--n:${n}">${x}</span>`).join('')}</div>`]));
+ sl.push(['#8b5cf6','#ff9f0a',`<small>Was wir erreicht haben</small><h2>Stempeluhr ${VERSION}</h2><div class="wsum rsum">${N(vers,'Versionen')}${N(feats,'neue Funktionen')}${N(DESIGNS.length,'Designs')}${hrs?N(hrs,'Std. gestempelt'):N(TABS.length,'Bereiche')}</div><p>Und das ist erst der Anfang. 🚀</p><button class="wshare" data-rdone>Fertig</button>`]);
+ const ov=document.createElement('div');ov.className='wrapv rcv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rückblick aller Versionen');
+ ov.innerHTML=`<div class="wbars">${sl.map(()=>'<i><b></b></i>').join('')}</div><button class="wx" aria-label="Schließen">✕</button>${sl.map(([a,b,h])=>`<section class="wsl rsl" style="--g1:${a};--g2:${b}">${h}</section>`).join('')}`;
+ document.body.appendChild(ov);document.documentElement.classList.add('lock');
+ let i=-1,tm,t0=0,left=0,holdT,held=false,skip=false;const DUR=5200;
+ const count=el=>{const v=+el.dataset.n,s0=performance.now();const fr=t=>{const p=Math.min(1,(t-s0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString('de-AT');if(p<1&&ov.isConnected)requestAnimationFrame(fr)};requestAnimationFrame(fr)};
+ const show=n=>{if(n<0)n=0;if(n>=sl.length)return end();i=n;clearTimeout(tm);ov.querySelectorAll('.wsl').forEach((s,j)=>s.classList.toggle('on',j===i));
+  ov.querySelectorAll('.wbars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'cur':''});ov.querySelectorAll('.wsl.on [data-n]').forEach(count);
+  t0=performance.now();left=DUR;if(i<sl.length-1)tm=setTimeout(()=>show(i+1),DUR)};
+ const end=()=>{clearTimeout(tm);clearTimeout(holdT);document.removeEventListener('keydown',key);ov.classList.add('out');document.documentElement.classList.remove('lock');setTimeout(()=>ov.remove(),380)};
+ const key=e=>{if(e.key==='Escape')end();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};document.addEventListener('keydown',key);
+ // Gedrückt halten = Pause (wie bei Stories)
+ ov.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;clearTimeout(holdT);holdT=setTimeout(()=>{held=true;clearTimeout(tm);left=Math.max(300,left-(performance.now()-t0));ov.classList.add('hold')},230)});
+ const up=()=>{clearTimeout(holdT);if(!held)return;held=false;skip=true;ov.classList.remove('hold');t0=performance.now();if(i<sl.length-1)tm=setTimeout(()=>show(i+1),left)};
+ ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up);
+ ov.addEventListener('click',e=>{if(e.target.closest('.wx')||e.target.closest('[data-rdone]'))return end();if(skip){skip=false;return}haptic('light');show(e.clientX<innerWidth*.3?i-1:i+1)});
+ requestAnimationFrame(()=>{ov.classList.add('in');show(0)})}
 // Notenrechner: was brauchst du beim nächsten Test für Ø 1–4?
 function needHTML(gs,sid){const nx=S.school.exams.filter(x=>x.subj===sid&&x.date>=dk(now())).sort((a,b)=>a.date<b.date?-1:1)[0],type=nx?nx.type:'Test',w=gw(type),k=S.school.key,allP=gs.every(x=>x.pct!=null);
  let W=0,tp=0,tg=0;gs.forEach(x=>{const q=gw(x.type);W+=q;tg+=gOf(x)*q;if(allP)tp+=x.pct*q});
@@ -2336,7 +2400,7 @@ function shareApp(){
 let obStep=0;const ob=$('#ob');
 
 const CHANGELOG=[
- {v:'9.0',d:'10. Dezember 2026',big:true,tag:'Clean',items:[['i-sun','Ruhiger & cleaner','Weniger Leuchten, weniger Rahmen, mehr Luft – die ganze App wirkt aufgeräumter.'],['i-play','Weichere Animationen','Alles gleitet jetzt kurz und sanft wie bei iOS – nichts federt oder blitzt mehr.'],['i-clock','Start aufgeräumt','Woche und Gleitzeit stehen als ruhige Zeile unter den Kacheln, die Uhrzeit passt immer in den Ring.'],['i-list','Woche & Monat klarer','Kompaktere Tage, nichts überlappt mehr – auch nicht auf kleinen iPhones.'],['i-box','Einstellungen aufgeräumt','Seltenes wie „Was ist neu“ und „App zurücksetzen“ findest du jetzt unter „Über die App“.']]},
+ {v:'9.0',d:'10. Dezember 2026',big:true,tag:'Clean',items:[['i-sun','Rückblick aller Versionen','Sieh dir an, wie die Stempeluhr gewachsen ist – von „Tag“ bis 9.0, mit echten Bildern jeder Version.'],['i-sun','Ruhiger & cleaner','Weniger Leuchten, weniger Rahmen, mehr Luft – die ganze App wirkt aufgeräumter.'],['i-play','Weichere Animationen','Alles gleitet jetzt kurz und sanft wie bei iOS – nichts federt oder blitzt mehr.'],['i-clock','Start aufgeräumt','Woche und Gleitzeit stehen als ruhige Zeile unter den Kacheln, die Uhrzeit passt immer in den Ring.'],['i-list','Woche & Monat klarer','Kompaktere Tage, nichts überlappt mehr – auch nicht auf kleinen iPhones.'],['i-box','Einstellungen aufgeräumt','Seltenes wie „Was ist neu“ und „App zurücksetzen“ findest du jetzt unter „Über die App“.']]},
  {v:'8.1',d:'9. Dezember 2026',big:true,tag:'Dein Tag',items:[['i-today','Aus Planer wird „Heute“','Neu ganz vorne: dein Tag auf einer Zeitleiste – Arbeitszeit, Tests und Gym sind automatisch drin. To-dos, Notizen, Schule und Gym findest du daneben.','tag'],['i-spark','KI plant deinen Tag','Ein Tipp – die KI verteilt To-dos, Lernen und Gym sinnvoll um deine Arbeit herum. Du entscheidest, was übernommen wird.','hki'],['i-sun','Morgen-Check & Abend-Rückblick','Morgens deine 3 wichtigsten Dinge festlegen, abends abhaken, wie es lief – Unerledigtes wandert auf morgen.'],['i-bell','Erinnerungen','Eine Mitteilung kurz bevor ein Block beginnt – auch wenn die App zu ist.'],['i-cal','Im iPhone-Kalender','Abonnier deinen Plan, deine Arbeitszeiten und Tests in der Kalender-App.'],['i-play','Als Nächstes','Auf der Startseite siehst du, was als Nächstes ansteht.']]},
  {v:'8.0',d:'7. Dezember 2026',big:true,tag:'Das große Update',items:[['i-spark','Dein Jahr – der Rückblick','Deine Stunden, Rekorde, Gym und Noten als animierte Story – mit Bild zum Teilen.','wrap'],['i-cal','Statistik & Heatmap','Dein ganzes Jahr auf einen Blick, Rekorde und eine Prognose für deine Gleitzeit am Monatsende.','stat'],['i-spark','Lern-Quiz','Prüfungs-Simulator: Thema eingeben oder Notizen fotografieren – 6 Fragen und eine Note.','quiz'],['i-list','Notenrechner','Zeigt bei jedem Fach, wie viel % du beim nächsten Test für einen 1er, 2er, 3er oder 4er brauchst.'],['i-sun','Wochen-Rückblick','Sonntags und montags deine Woche in Zahlen und ein Tipp vom KI-Coach.','wr'],['i-play','KI liest vor','Tipp im Assistenten auf 🔈 – die KI spricht ihre Antworten.','tts'],['i-phone','Haptisches Feedback','Jeder Tipp fühlt sich an – leichtes Vibrieren bei Knöpfen, stärker beim Stempeln. Abschaltbar in Personalisierung.'],['i-cam','Screenshot vom Chef','Foto oder Screenshot vom Chat oder Dienstplan – Termine, Aufgaben und freie Tage werden eingetragen.']]},
  {v:'7.3',d:'4. Dezember 2026',big:true,tag:'Dein Look',items:[['i-paint','Wähl deinen Look','7 Designs zum Durchprobieren – Leuchtend, Klassisch in Schwarz-Weiß wie früher, Ozean, Sonnenuntergang und mehr.','set:look','Darstellung'],['i-spark','KI mit Gedächtnis','Sag „Merk dir …“ – die KI merkt sich, was dir wichtig ist. Alles einsehbar über 🧠 im Assistenten.','mem'],['i-spark','Neuer KI-Knopf','Eine Glas-Kugel mit fließendem Farblicht.'],['i-play','Flüssiger','Start und Tab-Wechsel laufen ruckelfrei, und die Tastatur zerteilt das Bild nicht mehr.'],['i-list','Aufgeräumt','Das Wischen zwischen den Seiten ist weg – gewechselt wird über die Tab-Leiste.']]},
@@ -2411,9 +2475,9 @@ function memSheet(){const M=S.aimem||(S.aimem=[]);
 // Ganze Update-Animation nochmal abspielen (alte Optik → Lichtring → Design-Show → Auswahl)
 // 9.0: Seltenes gesammelt an einem Ort
 function aboutSheet(){open(head('Über die App')+`<div class="about"><b>Stempeluhr</b><small>Version ${VERSION}</small></div>
- <div class="grp">${navR('i-sun','Was ist neu','','id="news"')}${navR('i-play','Update-Animation ansehen','','id="replayFx"')}${navR('i-share','App mit Freunden teilen','','id="shApp"')}</div>
+ <div class="grp">${navR('i-spark','Rückblick aller Versionen','','id="recapBtn"')}${navR('i-sun','Was ist neu','','id="news"')}${navR('i-play','Update-Animation ansehen','','id="replayFx"')}${navR('i-share','App mit Freunden teilen','','id="shApp"')}</div>
  <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>`,
- e=>{const t=e.target;if(t.closest('#news'))return openNews();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx')){close();return setTimeout(replayFx,320)}const r=t.closest('[data-sheet]');if(r)openSheet(r.dataset.sheet)})}
+ e=>{const t=e.target;if(t.closest('#recapBtn')){close();return setTimeout(recapOpen,320)}if(t.closest('#news'))return openNews();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx')){close();return setTimeout(replayFx,320)}const r=t.closest('[data-sheet]');if(r)openSheet(r.dataset.sheet)})}
 function replayFx(){if(document.documentElement.classList.contains('noanim'))return toast('Schalte zuerst „Animationen“ in Personalisierung ein');window.UPG=true;applyLook();upgradeFx(()=>designShow(()=>{}),'7.1')}
 function upgradeFx(then,from){const h=document.documentElement;h.classList.add('fxlock');const fx=document.createElement('div');fx.className='upfx';
  fx.innerHTML=`<div class="upv"><s>${esc(from||S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
@@ -2444,7 +2508,7 @@ function openOb(){obStep=0;rOb();ob.classList.add('on')}
 const obDone=msg=>{ob.classList.remove('on');go('start');toast(msg)};
 ob.onchange=e=>{if(e.target.id==='obFile')readFile(e.target,x=>{$('#obI').value=x;if(restore(x))obDone('Backup eingespielt – willkommen zurück'+(S.profile.name?', '+S.profile.name:''));else $('#obMsg').textContent='Diese Datei ist kein gültiges Backup.'})};
 ob.onclick=e=>{const t=e.target;
- if(t.closest('[data-wn]')){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');return}
+ if(t.closest('[data-wn]')){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');if(!S.recapSeen)setTimeout(recapOpen,450);return}
  if(t.closest('[data-wntour]')){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');tour();return}
  const wa=t.closest('[data-wnact]');if(wa){S.seen=VERSION;save();ob.classList.remove('on');document.documentElement.classList.remove('lock');const a=ACT[wa.dataset.wnact];if(a)setTimeout(()=>{if(view!=='setup'&&wa.dataset.wnact.startsWith('set:'))go('setup');setTimeout(a[1],250)},50);return}
  if(t.closest('[data-obr]')){obStep='r';rOb();return}
@@ -2687,7 +2751,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700)}
 setTimeout(()=>{if(!$('#intro.on'))document.documentElement.classList.remove('introing')},6000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
