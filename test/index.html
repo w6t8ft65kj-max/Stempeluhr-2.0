@@ -228,7 +228,7 @@ input.nm{width:84px;text-align:right}
 /* Sheet */
 .sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.45)}
 .sheet.on{display:flex;align-items:flex-end;justify-content:center;animation:fade .3s both}
-.sheet .box{width:100%;max-width:560px;max-height:90svh;overflow:auto;background:#1c1f2c;border-radius:28px 28px 0 0;padding:10px 18px max(26px,env(safe-area-inset-bottom));animation:up .45s cubic-bezier(.2,1,.3,1.05)}
+.sheet .box{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#1c1f2c;border-radius:28px 28px 0 0;padding:10px 18px max(26px,env(safe-area-inset-bottom));animation:up .45s cubic-bezier(.2,1,.3,1.05)}
 .sheet.closing{animation:fade .25s reverse both}
 .sheet.closing .box{animation:down .25s ease-in forwards}
 @keyframes up{from{transform:translateY(100%)}}
@@ -458,7 +458,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .faq p{margin:0 0 16px;color:var(--sub);font-size:15px;line-height:1.5}
 .sheet .box.full{height:90vh;display:flex;flex-direction:column}
 .box.full .chat{flex:1;max-height:none;min-height:0}
-.chat{display:flex;flex-direction:column;gap:10px;max-height:46svh;overflow-y:auto;padding:2px 2px 8px;scroll-behavior:smooth;overscroll-behavior:contain}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow-y:auto;padding:2px 2px 8px;scroll-behavior:smooth;overscroll-behavior:contain}
 .sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .box.full .ask{margin-top:8px;position:sticky;bottom:0}
 /* Was ist neu */
@@ -998,8 +998,8 @@ html.noanim .wsl::before,html.noanim .wsl.on>*{animation:none}
 .wrapcta .chev{width:14px;height:14px;flex:none}.lnk{flex-wrap:wrap}.lnk button{white-space:nowrap}#qzT{width:100%!important;max-width:none!important;text-align:left!important;font-size:16px}
 
 /* Start passt auf jedes iPhone: Ring wird kleiner, statt dass der Start-Knopf die Kacheln verdeckt */
-.dial{container-type:inline-size;width:min(66vw,262px,max(168px,calc(100svh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
-#v-start:has(#banner>*) .dial{width:min(66vw,262px,max(150px,calc(100svh - 600px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+.dial{container-type:inline-size;width:min(66vw,262px,max(168px,calc(100vh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+#v-start:has(#banner>*) .dial{width:min(66vw,262px,max(150px,calc(100vh - 600px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
 .dial .big{font-size:min(62px,25cqw)}
 /* Mitteilung oben gut lesbar statt durchscheinend */
 .toast{background:linear-gradient(155deg,rgba(54,54,64,.96),rgba(28,28,34,.97))!important}
@@ -1150,17 +1150,17 @@ html.wow .segind{box-shadow:0 4px 12px rgba(0,0,0,.3)}
 }
 /* 9.0: Start füllt jede Bildschirmhöhe (auch „Kompakt“) – Stopp-Knopf direkt über der Tab-Leiste, Rest gleichmäßig verteilt */
 main:has(#v-start.on){padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px)}
-#v-start.on{display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 20px - max(14px,env(safe-area-inset-bottom)) - 88px)}
+#v-start.on{display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top) - 20px - max(14px,env(safe-area-inset-bottom)) - 88px)}
 #v-start.on>.dial{margin-top:auto;margin-bottom:auto}
 #v-start.on>.go{margin-top:auto}
 #v-start.on>#tiles2{margin-bottom:16px}
-.dial{width:min(70vw,300px,max(168px,calc(100svh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
-#v-start:has(#banner>*) .dial{width:min(68vw,290px,max(150px,calc(100svh - 600px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+.dial{width:min(70vw,300px,max(168px,calc(100vh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+#v-start:has(#banner>*) .dial{width:min(68vw,290px,max(150px,calc(100vh - 600px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
 #v-start.tight{min-height:0}
 /* „Das alles steckt drin“: Funktionen fliegen aus der Mitte an ihren Platz */
 .rft{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%;max-width:380px;margin-top:8px}
 .rft>div{width:calc((100% - 14px)/3);box-sizing:border-box}
-.rft div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:clamp(54px,8.4svh,70px);padding:8px 4px;border-radius:15px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-size:11.5px;font-weight:600;line-height:1.15;opacity:0}
+.rft div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:clamp(54px,8.4vh,70px);padding:8px 4px;border-radius:15px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-size:11.5px;font-weight:600;line-height:1.15;opacity:0}
 .rft svg{width:22px;height:22px;flex:none}
 .rft.go div{animation:rftin .62s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.15s + var(--n)*38ms)}
 @keyframes rftin{0%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.15)}55%{opacity:1}100%{opacity:1;transform:none}}
@@ -1193,7 +1193,7 @@ html.noanim .rft div{opacity:1}
 .rxn{position:absolute;left:50%;top:44%;font-size:min(54vw,300px);font-weight:900;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.1);transform:translate(-50%,-50%);white-space:nowrap;z-index:0}
 .rx .rxv.on .rxn{animation:rxnum .95s cubic-bezier(.2,.9,.25,1) both}
 @keyframes rxnum{0%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}25%{opacity:1}100%{transform:translate(-50%,-50%) scale(.92)}}
-.rxp{position:relative;z-index:1;flex:none;height:min(60svh,560px);aspect-ratio:480/1085;border-radius:34px;padding:5px;background:linear-gradient(160deg,#4a4a54,#141418 45%,#2a2a30);box-shadow:0 34px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.16),0 0 80px -16px var(--g1);transform:rotate(var(--rot))}
+.rxp{position:relative;z-index:1;flex:none;height:min(60vh,560px);aspect-ratio:480/1085;border-radius:34px;padding:5px;background:linear-gradient(160deg,#4a4a54,#141418 45%,#2a2a30);box-shadow:0 34px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.16),0 0 80px -16px var(--g1);transform:rotate(var(--rot))}
 .rxp::after{content:"";position:absolute;top:10px;left:50%;width:26%;height:11px;border-radius:7px;background:#000;transform:translateX(-50%)}
 .rxs{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#000;padding-top:19px;box-sizing:border-box;-webkit-mask-image:-webkit-radial-gradient(white,black)}
 .rxs img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
@@ -1285,8 +1285,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:0
 .dots i{font-size:11px}
 .gring small{font-weight:400}
 
-/* 15 Vollbild in svh */
-body{min-height:100svh}
+/* 15 Vollbild: auf dem iPhone (iOS 26) lässt svh/dvh unten eine Lücke – darum vh, und in der installierten App deckt jede Vollbild-Ebene mindestens die echte Bildschirmhöhe ab */
+body{min-height:100vh}
+html.pwa body,html.pwa .bg,html.pwa .aurora,html.pwa body::after,html.pwa .sheet,html.pwa .ob,html.pwa .rx,html.pwa .wrapv,html.pwa .upfx,html.pwa .dshow,html.pwa .tguide,html.pwa .pmback{min-height:100vh}
 
 /* 16 Schatten auf Farbe nehmen deren Ton an */
 .fl button[aria-pressed=true],.seg button[aria-pressed=true]{box-shadow:0 1px 1px var(--shc),0 4px 10px var(--shc)!important}
@@ -1687,6 +1688,7 @@ function setRing(pc){const v=Math.min(100,Math.max(0,pc)),pr=$('#dprog');pr.styl
 function pulse(){const b=$('#burst');b.classList.remove('ping');void b.offsetWidth;b.classList.add('ping')}
 /* ---------- 9.1 Bewegung: kleine Helfer ---------- */
 const RM=()=>!S.look.anim||matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('pwa');
 // 3 Text wechselt seine Bedeutung: das alte Wort verschwimmt, das neue wird scharf
 function swapTxt(el,t){if(!el)return;const cur=el.dataset.tx??el.textContent;if(cur===t&&el.textContent===t)return;el.dataset.tx=t;
  if(RM()||!cur||cur===t){el.textContent=t;return}
