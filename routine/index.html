@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Routine</title>
-<meta name="claude:search" content="Eine persönliche Routine-App im Apple-Stil zum Abhaken der täglichen Pflege, etwa Gesicht, Haare und Zähne, getrennt nach Morgen und Abend. Man hakt Schritte ab, sieht den Fortschritt als Ring, die Woche und die Serie an vollständigen Tagen, hat einen Abspiel-Modus mit Timer, Intervall-Schritte, ein Produkt-Regal mit Füllstand und Einkaufsliste, Hautgefühl-Tagebuch, Fortschrittsfotos mit Vorher-Nachher-Vergleich, Abzeichen, Wochenrückblick und Einstellungen mit Login, Sync, Mitteilungen und Face-ID-Sperre. Schwarz-weißer Liquid-Glass-Look mit milchigen Glasflächen und schwebender Tab-Leiste; ähnlich einem Habit-Tracker oder einer Skincare-Checkliste.">
+<meta name="claude:search" content="Eine persönliche Routine-App im Apple-Stil zum Abhaken der täglichen Pflege, etwa Gesicht, Haare und Zähne, getrennt nach Morgen und Abend. Man hakt Schritte ab, sieht den Fortschritt als Ring, die Woche und die Serie an vollständigen Tagen, hat einen Abspiel-Modus mit Timer, Intervall-Schritte, ein Produkt-Regal mit Füllstand und Einkaufsliste, Hautgefühl-Tagebuch, Fortschrittsfotos mit Vorher-Nachher-Vergleich, Abzeichen, Wochenrückblick und Einstellungen mit Serien-Schutz, Haptik und Face-ID-Sperre. Schwarz-weißer Liquid-Glass-Look mit milchigen Glasflächen und schwebender Tab-Leiste; ähnlich einem Habit-Tracker oder einer Skincare-Checkliste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -394,7 +394,6 @@ function save(){
  for(const k in S.log)if(k<ck||(!S.log[k].mood&&!S.log[k].note))delete S.log[k];
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(ref){const data=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set(data)).catch(()=>{})}
- queueSync();
 }
 
 const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
@@ -539,26 +538,16 @@ function viewStats(){
  <p class="lbl">Fortschrittsfotos · nur auf diesem Gerät</p><div class="card" style="margin-bottom:22px"><div class="photos"><button class="addp" data-act="addPhoto" aria-label="Foto hinzufügen">${I.cam}</button>${PH.slice().reverse().map(p=>`<button data-act="viewPhoto" data-v="${esc(p.id)}"><img src="${esc(p.src)}" alt="Foto vom ${esc(p.day)}"><span>${esc(parse(p.day).toLocaleDateString('de-AT',{day:'numeric',month:'short'}))}</span></button>`).join('')}</div>${PH.length>1?'<div style="padding:0 12px 12px"><button class="btn dark" style="width:100%" data-act="cmp">Vorher / Nachher vergleichen</button></div>':''}</div>
  <p class="lbl">Pro Routine</p><div class="card bars" style="margin-bottom:22px">${per.map(({r,p})=>`<div class="bar"><span>${esc(r.name)} · ${r.time==='m'?'Morgen':'Abend'}</span><em>${Math.round(p*100)}%</em><div class="tr"><i style="width:${(p*100).toFixed(1)}%"></i></div></div>`).join('')||'<p class="empty">Noch keine Routinen.</p>'}</div>`;
 }
-let login={step:0,email:''},syErr='',syAt=0;
 function viewSet(){
- const n=S.set.notify,tg=(attr,on,label,sub)=>`<label class="sr"><span>${label}${sub?`<small>${sub}</small>`:''}</span><input type="checkbox" class="tg" ${attr} ${on?'checked':''}></label>`;
- const acct=AU?`<div class="sr"><span>Angemeldet<small>${esc(AU.email)}</small></span><button class="sbtn ghost" data-act="logout">Abmelden</button></div><div class="sr"><span>Sync<small>${syErr?esc(syErr):syAt?'Zuletzt '+new Date(syAt).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'}):'Noch nicht synchronisiert'}</small></span><button class="sbtn" data-act="syncNow">Jetzt</button></div>`
-  :login.step===0?`<div class="srx"><span>Mit E-Mail anmelden – gleiche Daten auf Handy und PC<small style="display:block;color:var(--mut);font-size:13px">Funktioniert mit deinem Stempeluhr-Konto.</small></span><input class="in2" id="fMail" type="email" inputmode="email" autocomplete="email" placeholder="E-Mail" value="${esc(login.email)}"><button class="sbtn" data-act="sendCode">Code senden</button></div>`
-  :`<div class="srx"><span>Code aus der E-Mail an ${esc(login.email)}</span><input class="in2" id="fCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" maxlength="10"><div style="display:flex;gap:8px"><button class="sbtn ghost" data-act="loginBack">Zurück</button><button class="sbtn" style="flex:1" data-act="verify">Anmelden</button></div></div>`;
+ const tg=(attr,on,label,sub)=>`<label class="sr"><span>${label}${sub?`<small>${sub}</small>`:''}</span><input type="checkbox" class="tg" ${attr} ${on?'checked':''}></label>`;
  return `<div class="top"><div><p class="sub">Routine</p><h1>Einstellungen</h1></div></div>
- <p class="lbl">Konto &amp; Sync</p><div class="card" style="margin-bottom:22px">${acct}</div>
- <p class="lbl">Mitteilungen${AU?'':' · Anmeldung nötig'}</p><div class="card" style="margin-bottom:22px">${tg('data-set="n.on"',n.on&&L.push,'Mitteilungen','Erinnert dich an offene Routinen')}
-  <div class="sr"><span>Morgenroutine</span><span style="display:flex;gap:10px;align-items:center"><input type="time" class="tm" data-set="n.mT" value="${esc(n.mT)}" aria-label="Uhrzeit Morgen"><input type="checkbox" class="tg" data-set="n.m" ${n.m?'checked':''} aria-label="Morgen-Erinnerung"></span></div>
-  <div class="sr"><span>Abendroutine</span><span style="display:flex;gap:10px;align-items:center"><input type="time" class="tm" data-set="n.aT" value="${esc(n.aT)}" aria-label="Uhrzeit Abend"><input type="checkbox" class="tg" data-set="n.a" ${n.a?'checked':''} aria-label="Abend-Erinnerung"></span></div>
-  ${tg('data-set="n.prod"',n.prod,'Produkte','Wenn etwas bald abläuft')}
-  ${AU&&L.push?'<div class="sr"><span>Test-Mitteilung</span><button class="sbtn ghost" data-act="pushTest">Senden</button></div>':''}</div>
  <p class="lbl">Serie</p><div class="card" style="margin-bottom:22px">${tg('data-set="freeze"',S.set.freeze,'Serien-Schutz','1 verpasster Tag pro Woche bricht die Serie nicht')}</div>
  <p class="lbl">Bedienung</p><div class="card" style="margin-bottom:22px">${tg('data-loc="haptic"',L.haptic,'Haptik','Leichtes Vibrieren beim Abhaken (ab iOS 17.4)')}${tg('data-loc="sound"',L.sound,'Töne','Signal, wenn ein Timer fertig ist')}</div>
  <p class="lbl">Sicherheit</p><div class="card" style="margin-bottom:22px">${tg('data-set="lock"',!!L.lock,'Mit Face ID sperren','Beim Öffnen entsperren')}</div>
  <p class="lbl">Daten</p><div class="btns"><button class="btn dark" data-act="export">Backup kopieren</button><button class="btn" data-act="import">Backup laden</button></div>
  <button class="btn" style="width:100%;margin-bottom:10px" data-act="recap">Wochenrückblick ansehen</button>
  <button class="danger" data-act="reset">${resetArmed?'Wirklich alles löschen?':'Alles zurücksetzen'}</button>
- <p class="note">Fotos bleiben nur auf diesem Gerät. Alles andere wird nach der Anmeldung synchronisiert.</p>`;
+ <p class="note">Alle Daten bleiben auf diesem Gerät. Sichere sie ab und zu mit „Backup kopieren“.</p>`;
 }
 let resetArmed=false;
 
@@ -788,44 +777,6 @@ function setLevel(pid,n){const p=S.products.find(x=>x.id===pid);if(!p)return;con
  if(n===1&&was!==1&&toShop(p))toast(`${p.name} kommt auf die Einkaufsliste`);save();render()}
 let undo=null;
 
-// Login + Sync über Supabase (gleiches Projekt wie die Stempeluhr, eigene Tabelle routine_state)
-const SB='https://hjqlldlrcehavdcrsxdu.supabase.co',SBK='sb_publishable_Yn2RoG4-AYTV52ZaUYIPzQ_A5_ntvVm',AK='routine-auth';
-const VAPID='BLsUAOB4Uem-8DNmDOQHdz9VEWm5lxlL3NvClX10B3jOo3PzcUMvQMwcXoP3SYcgCZXDUjZFGu6iMvXkqnaV70Q';
-let AU=null,syT=0,syBusy=false;try{AU=JSON.parse(localStorage.getItem(AK))}catch(e){}
-function auSave(){try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}}
-function setSess(j){AU={at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3,id:j.user.id,email:j.user.email};auSave()}
-async function sbF(path,opt={},auth=true){const hd={apikey:SBK,'Content-Type':'application/json',...(opt.headers||{})};
- if(auth){await sbTok();if(!AU)throw new Error('Bitte anmelden');hd.Authorization='Bearer '+AU.at}
- const r=await fetch(SB+path,{...opt,headers:hd,cache:'no-store'});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
- if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||'Fehler '+r.status);e.status=r.status;throw e}return j}
-async function sbTok(){if(!AU||AU.exp-60e3>Date.now())return;
- try{setSess(await sbF('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.rt})},false))}
- catch(e){if(e.status>=400&&e.status<500){AU=null;auSave()}throw e}}
-function queueSync(){if(!AU)return;clearTimeout(syT);syT=setTimeout(()=>sync(false),1500)}
-// Neuerer Stand gewinnt (S.mod). Fotos bleiben lokal.
-async function sync(pull){
- if(!AU||syBusy)return;syBusy=true;
- try{
-  if(pull){const row=(await sbF('/rest/v1/routine_state?select=data&user_id=eq.'+AU.id))[0];
-   if(row&&row.data&&Array.isArray(row.data.routines)&&(row.data.mod||0)>(S.mod||0)){S=row.data;norm();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}syErr='';syAt=Date.now();if(!draft&&!P)render();return}
-   if(row&&(row.data?.mod||0)===(S.mod||0)){syErr='';syAt=Date.now();return}}
-  await sbF('/rest/v1/routine_state',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.id,data:S,updated_at:new Date().toISOString()})});
-  syErr='';syAt=Date.now();
- }catch(e){syErr=/routine_state|relation|schema cache/i.test(e.message)?'Server noch nicht eingerichtet (routine.sql)':e.message==='Failed to fetch'?'Offline – wird später nachgeholt':e.message}
- finally{syBusy=false;if(tab==='set'&&!draft)render()}
-}
-// Mitteilungen
-const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
-const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
-async function pushOn(){
- if(!AU)throw new Error('Bitte zuerst anmelden.');
- if(!pushOK())throw new Error(navigator.standalone===false?'Erst über „Zum Home-Bildschirm“ installieren.':'Dein Gerät unterstützt keine Mitteilungen.');
- if(await Notification.requestPermission()!=='granted')throw new Error('Mitteilungen sind in den iPhone-Einstellungen nicht erlaubt.');
- const reg=await navigator.serviceWorker.ready,s=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
- const j=s.toJSON();await sbF('/rest/v1/routine_push_subs',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({endpoint:j.endpoint,user_id:AU.id,p256dh:j.keys.p256dh,auth:j.keys.auth})});
-}
-async function pushOff(){try{const reg=await navigator.serviceWorker.getRegistration(),s=reg&&await reg.pushManager.getSubscription();if(!s)return;try{await sbF('/rest/v1/routine_push_subs?endpoint=eq.'+encodeURIComponent(s.endpoint),{method:'DELETE'})}catch(e){}await s.unsubscribe()}catch(e){}}
-
 // Klicks
 document.addEventListener('click',async e=>{
  if(suppress)return;
@@ -892,14 +843,6 @@ document.addEventListener('click',async e=>{
  // Statistik / Rückblick
  else if(a==='recap'){fx=fx.then(()=>playRecap(recapMonday()))}
  // Einstellungen
- else if(a==='sendCode'){const m=($('#fMail').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(m)){toast('Bitte eine gültige E-Mail eingeben');return}login.email=m;b.disabled=true;
-  try{await sbF('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:JSON.stringify({email:m,create_user:true})},false);login.step=1;render();toast('Code ist unterwegs')}catch(err){b.disabled=false;toast(err.message==='Failed to fetch'?'Keine Verbindung zum Server':err.message)}}
- else if(a==='loginBack'){login.step=0;render()}
- else if(a==='verify'){const c=($('#fCode').value||'').trim();if(!c)return;b.disabled=true;
-  try{setSess(await sbF('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email:login.email,token:c})},false));login={step:0,email:''};toast('Angemeldet');await sync(true);render()}catch(err){b.disabled=false;toast('Code stimmt nicht')}}
- else if(a==='logout'){if(L.push){await pushOff();L.push=false;lsave()}try{await sbF('/auth/v1/logout',{method:'POST'})}catch(err){}AU=null;auSave();render();toast('Abgemeldet')}
- else if(a==='syncNow'){await sync(true);toast(syErr||'Synchronisiert')}
- else if(a==='pushTest'){try{await sbF('/functions/v1/routine-notify',{method:'POST',body:JSON.stringify({test:true})});toast('Test-Mitteilung gesendet')}catch(err){toast(/not found|404/i.test(err.message)?'Server-Funktion noch nicht eingerichtet':err.message)}}
  else if(a==='unlock')doUnlock();
  else if(a==='reset'){if(!resetArmed){resetArmed=true;render();return}resetArmed=false;undo=JSON.stringify(S);S=DEF();norm();save();render(true);toast('Zurückgesetzt',true)}
  else if(a==='export'){const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);toast('Backup kopiert – z. B. in Notizen sichern')}catch(err){draft={kind:'import'};showShade();renderSheet();$('#fImp').value=txt;$('#fImp').select();toast('Text markiert – jetzt kopieren')}}
@@ -909,15 +852,8 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',async e=>{
  const el=e.target;
  if(el.dataset.loc){L[el.dataset.loc]=el.checked;lsave();if(el.checked&&el.dataset.loc==='haptic')haptic();return}
- const k=el.dataset.set;if(!k)return;const n=S.set.notify;
+ const k=el.dataset.set;if(!k)return;
  if(k==='freeze'){S.set.freeze=el.checked;save();render()}
- else if(k==='n.m'||k==='n.a'||k==='n.prod'){n[k.slice(2)]=el.checked;save()}
- else if(k==='n.mT'||k==='n.aT'){if(/^\d\d:\d\d$/.test(el.value)){n[k.slice(2)]=el.value;save()}}
- else if(k==='n.on'){
-  if(el.checked){try{await pushOn();n.on=true;L.push=true;lsave();save();toast('Mitteilungen an')}catch(err){el.checked=false;toast(/routine_push_subs|relation|schema/i.test(err.message)?'Server noch nicht eingerichtet (routine.sql)':err.message)}}
-  else{await pushOff();n.on=false;L.push=false;lsave();save();toast('Mitteilungen aus')}
-  render();
- }
  else if(k==='lock'){
   try{if(el.checked){L.lock=await faceId(true);toast('Face ID aktiv')}else{await faceId(false);L.lock=null;toast('Sperre aus')}lsave()}
   catch(err){el.checked=!!L.lock;toast(err.message&&err.message.includes('Home')?err.message:'Face ID nicht verfügbar')}
@@ -977,7 +913,7 @@ document.addEventListener('pointerdown',e=>{
  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
 });
 let lastDay=dk(today());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(T)drawTimer();if(dk(today())!==lastDay){lastDay=dk(today());sel=today();render()}sync(true);maybeRecap()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(T)drawTimer();if(dk(today())!==lastDay){lastDay=dk(today());sel=today();render()}maybeRecap()});
 
 // Selbsttest der Datums- und Intervall-Logik
 {const r={id:'r',days:ALL,steps:[{id:'s',t:'x',every:3}]},s=r.steps[0],bk=S.done,d0=parse('2026-03-10');
@@ -993,7 +929,6 @@ addEventListener('resize',moveInd);document.fonts&&document.fonts.ready.then(mov
  if(tab==='stats')render();
  if(L.lock)showLock();else maybeRecap();
  if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
- sync(true);
 })();
 
 // Sync über das Claude-Konto (nur in der Claude-Version)
