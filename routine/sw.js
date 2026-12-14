@@ -1,5 +1,5 @@
 // Offline-Cache für die Routine-App. Bei Änderungen die Versionsnummer erhöhen.
-const C='routine-v4';
+const C='routine-v5';
 const FILES=['./','./index.html','./manifest.json','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
 // Nur eigene alte Caches löschen – die der Stempeluhr bleiben
