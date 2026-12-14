@@ -1425,6 +1425,94 @@ html.noanim .msg.typing::before{animation:none!important}
  .msg.typing::before{animation:none}
  .tlt,.tlt-rel{transform:none!important}.glr{display:none}
 }
+/* ===== IT Command Center (geheim) ===== */
+#hello{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#hello.hold{transition:transform .6s var(--eo),opacity .6s;transform:scale(.97);opacity:.7}
+.itc{--it:#3fd0c9;position:fixed;inset:0;z-index:19;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(80% 40% at 85% 0%,rgba(63,208,201,.14),rgba(63,208,201,0) 70%),radial-gradient(70% 40% at 0% 100%,rgba(74,163,255,.1),rgba(74,163,255,0) 70%),#05070b;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+html.pwa .itc{min-height:100vh}
+.itc[hidden]{display:none}
+.itc.in{animation:itcIn .42s var(--eo) both}.itc.out{animation:itcOut .2s ease both}
+@keyframes itcIn{from{opacity:0;transform:scale(.97) translateY(10px)}}
+@keyframes itcOut{to{opacity:0;transform:scale(.98)}}
+.itch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.itch small{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--it)}
+.itch small i{width:7px;height:7px;border-radius:50%;background:var(--it);box-shadow:0 0 0 3px color-mix(in srgb,var(--it) 25%,transparent)}
+.itch h2{margin:4px 0 0;font-size:clamp(22px,7vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.itcx{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--ink);font-size:15px}
+.itcst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.itcst div{padding:10px 10px 9px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);min-width:0}
+.itcst b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.itcst small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.itcst .hot b{color:#ff9f0a}.itcst .ok b{color:var(--it)}
+.itc .seg{margin-bottom:16px}
+.itc .sec{margin-top:22px!important}
+.itday{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.itday b{font-size:17px;font-weight:600;color:var(--ink);text-align:center;flex:1}
+.itday button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--ink)}
+.itday button[disabled]{opacity:.3}
+.itday svg{width:16px;height:16px}
+.itkv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.08);margin-bottom:12px}
+.itkv div{background:#0b0e14;padding:12px 12px 10px}
+.itkv b{display:block;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink)}
+.itkv small{font-size:12px;color:var(--sub)}
+.itdone{list-style:none;margin:0;padding:4px 18px}
+.itdone li{display:flex;gap:10px;align-items:baseline;padding:9px 0;font-size:15px;color:var(--ink);line-height:1.35}
+.itdone li+li{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
+.itdone li i{flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--it);min-width:64px}
+.itdone li.em{color:var(--sub)}
+.itta{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.45;padding:12px 18px 14px;min-height:84px}
+.itta::placeholder{color:var(--sub)}
+.itlab{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 0;font-size:13px;font-weight:600;color:var(--sub)}
+.itlab em{font-style:normal;font-weight:500;color:var(--it)}
+.itbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.itbtns .obb{margin:0}
+.itsent{text-align:center;font-size:13px;color:var(--sub);margin:10px 0 0}
+.tk{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;text-align:left;color:var(--ink);min-height:56px}
+.tk+.tk{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
+.tk .dot{flex:none;width:10px;height:10px;border-radius:50%;background:rgba(235,235,245,.35)}
+.tk .dot.p1{background:#ff9f0a}.tk .dot.p2{background:#ff453a;box-shadow:0 0 0 3px rgba(255,69,58,.22)}
+.tk .dot.dn{background:var(--it)}
+.tk .grow{flex:1;min-width:0}.tk b{display:block;font-size:16px;font-weight:550;overflow-wrap:anywhere}
+.tk small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.tk.dn b{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(235,235,245,.35)}
+.tk .st{flex:none;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--sub)}
+.tk .st.w{background:color-mix(in srgb,var(--it) 18%,transparent);color:var(--it)}
+.itempty{padding:22px 18px;text-align:center;color:var(--sub);font-size:15px}
+.itchips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px}
+.itchips button{padding:8px 13px;border-radius:99px;font-size:14px;font-weight:550;background:rgba(255,255,255,.08);color:var(--ink)}
+.itchips button[aria-pressed=true]{background:var(--ink);color:#000}
+.itchips .p2[aria-pressed=true]{background:#ff453a;color:#fff}.itchips .p1[aria-pressed=true]{background:#ff9f0a;color:#000}
+.itchips .dn[aria-pressed=true]{background:var(--it);color:#000}
+.itf{display:flex;flex-direction:column;gap:0}
+.itf label{display:flex;align-items:center;gap:12px;padding:0 18px;min-height:50px}
+.itf label+label{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
+.itf label span{flex:none;width:112px;font-size:15px;color:var(--sub);white-space:nowrap}
+.itf input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:12px 0}
+.cmd{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px 11px 18px;text-align:left;color:var(--ink)}
+.cmd+.cmd{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
+.cmd .grow{flex:1;min-width:0}.cmd b{display:block;font-size:15px;font-weight:550}
+.cmd code,.itcode{display:block;margin-top:4px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;line-height:1.4;color:var(--it);font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1;overflow-wrap:anywhere}
+.cmd .tag{flex:none;font-size:11px;font-weight:600;padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.08);color:var(--sub)}
+.cmd .ed{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--sub);font-size:18px}
+.cmd.cp{background:color-mix(in srgb,var(--it) 14%,transparent);transition:background .5s}
+.clr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;text-align:left;color:var(--ink);min-height:52px}
+.clr+.clr{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
+.clr .grow{flex:1;min-width:0;font-size:16px}.clr small{color:var(--sub);font-size:13px;display:block}
+.clr .bar{flex:none;width:54px;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.clr .bar i{display:block;height:100%;background:var(--it);border-radius:3px}
+.cli{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;text-align:left;color:var(--ink);font-size:16px;line-height:1.35}
+.cli+.cli{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
+.cli .chk{flex:none}
+.cli.done span{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(235,235,245,.35)}
+.itsrch{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.itsrch input{flex:1;min-width:0;border:0;outline:0;border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.08);color:var(--ink);font:inherit;font-size:16px}
+.itfoot{margin:22px 4px 0;font-size:13px;color:var(--sub);text-align:center;line-height:1.45}
+html.noanim .itc.in,html.noanim .itc.out{animation:none}
+@media (prefers-reduced-motion:reduce){.itc.in,.itc.out{animation:none}}
+html.itcon,html.itcon body{overflow:hidden}
+html.itcon #aibtn{visibility:hidden}
+:where(svg.chev){width:11px;height:18px;flex:none}
+.clr .chev{width:11px;height:18px;color:rgba(235,235,245,.35);flex:none}
 </style>
 </head>
 <body>
@@ -1538,6 +1626,12 @@ html.noanim .msg.typing::before{animation:none!important}
 <button data-go="planer"><svg><use href="#i-today"/></svg>Heute</button>
 <button data-go="setup"><svg><use href="#i-gear"/></svg>Setup</button>
 </nav>
+<div class="itc" id="itc" hidden role="dialog" aria-modal="true" aria-label="IT Command Center">
+<header class="itch"><div><small><i></i><span id="itcDate"></span></small><h2>IT Command Center</h2></div><button class="itcx" data-ix aria-label="Schließen">✕</button></header>
+<div class="itcst" id="itcSt"></div>
+<div class="seg" id="itcSeg" style="grid-template-columns:repeat(3,1fr)"><button data-it="rep" aria-pressed="true">Daily Report</button><button data-it="tix" aria-pressed="false">Tickets</button><button data-it="tool" aria-pressed="false">Toolbox</button></div>
+<div id="itcBody"></div>
+</div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="tour" id="tour" role="status"></div><div class="tguide" id="tguide" aria-hidden="true"><svg><rect pathLength="100"/></svg><i class="tdot"></i></div>
@@ -2574,6 +2668,133 @@ sheet.onclick=e=>{if(e.target===sheet)close()};
  box.addEventListener('touchend',()=>{if(!drag||dy<=0)return;drag=false;const fast=dy/(Date.now()-t0)>.6;box.style.transition='transform .28s cubic-bezier(.2,.9,.3,1)';
   if(dy>130||fast&&dy>40){box.style.transform='translateY(110%)';sheet.style.transition='background .28s';sheet.style.background='rgba(0,0,0,0)';clearTimeout(cT);cT=setTimeout(()=>{sheet.classList.remove('on','closing');box.style.cssText='';sheet.style.cssText='';render()},280)}
   else{box.style.transform='';sheet.style.background='';setTimeout(()=>{box.style.transition=''},300)}})}
+/* ---------- IT Command Center: geheimer Bereich nur für dich ----------
+   Öffnen: Datum/Begrüßung oben auf Start lange drücken und loslassen, dann Face ID (Passkey dieses Geräts). */
+const ITCAT=['Hardware','Software','Netzwerk','Konto','Drucker','Sonstiges'],ITST={offen:'Offen',arbeit:'In Arbeit',fertig:'Erledigt'},ITPR=['Normal','Hoch','Dringend'];
+const ITCL0=()=>[
+ {id:1,n:'Neuer PC einrichten',i:['Windows-Updates installieren','In die Domäne aufnehmen','Benutzer anmelden und Profil prüfen','Office und Standard-Software installieren','Drucker verbinden','Netzlaufwerke prüfen','Virenschutz aktiv','BitLocker aktivieren','Im Inventar eintragen']},
+ {id:2,n:'Neuer Mitarbeiter',i:['AD-Konto anlegen','E-Mail-Postfach einrichten','Gruppen und Rechte vergeben','Hardware vorbereiten','Teams und Telefon einrichten','Zugangsdaten persönlich übergeben']},
+ {id:3,n:'Mitarbeiter-Austritt',i:['Konto deaktivieren','Postfach weiterleiten oder freigeben','Hardware zurücknehmen','Zugänge und Lizenzen entfernen']},
+ {id:4,n:'Drucker einrichten',i:['IP-Adresse vergeben','Treiber installieren','Testseite drucken','Scan-to-Mail testen']}];
+const ITCMD0=()=>[
+ ['IP-Konfiguration','CMD','ipconfig /all'],['DNS-Cache leeren','CMD','ipconfig /flushdns'],['Gruppenrichtlinien neu laden','CMD','gpupdate /force'],
+ ['Angemeldeter Benutzer & Gruppen','CMD','whoami /all'],['Offene Verbindungen & Ports','CMD','netstat -ano'],['Systemdateien prüfen','CMD','sfc /scannow'],
+ ['Windows-Abbild reparieren','CMD','DISM /Online /Cleanup-Image /RestoreHealth'],['Neustart in 60 Sekunden','CMD','shutdown /r /t 60'],
+ ['Port testen','PowerShell','Test-NetConnection server01 -Port 443'],['AD-Benutzer anzeigen','PowerShell','Get-ADUser -Identity vorname.nachname -Properties *'],
+ ['AD-Konto entsperren','PowerShell','Unlock-ADAccount -Identity vorname.nachname'],['Seriennummer','PowerShell','Get-CimInstance Win32_BIOS | Select-Object SerialNumber'],
+ ['Letzte Updates','PowerShell','Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10'],['Druckwarteschlange neu starten','PowerShell','Restart-Service Spooler'],
+ ['Route verfolgen','Netzwerk','tracert 8.8.8.8'],['DNS abfragen','Netzwerk','nslookup example.com'],['Erreichbarkeit','Netzwerk','ping -n 4 8.8.8.8']
+].map((c,i)=>({id:i+1,n:c[0],k:c[1],c:c[2]}));
+const IT=()=>{const x=S.itc||(S.itc={});x.t=x.t||[];x.cl=x.cl||ITCL0();x.runs=x.runs||[];x.cmd=x.cmd||ITCMD0();x.rep=x.rep||{};return x};
+let itTab='rep',itOff=0,itF='offen',itQ='',itK='Alle',itOpen=false;
+const itb64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const itub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function itcUnlock(fresh){const it=IT();if(!window.PublicKeyCredential||!navigator.credentials){toast('Face ID geht nur in der Stempeluhr vom Home-Bildschirm');return false}
+ const ch=crypto.getRandomValues(new Uint8Array(32));
+ try{if(!it.key||fresh){const c=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:'Stempeluhr'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'IT Command Center',displayName:'IT Command Center'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000}});
+   it.key=itb64(c.rawId);save();return true}
+  await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:'public-key',id:itub64(it.key)}],userVerification:'required',timeout:60000}});return true}
+ catch(e){if(it.key&&!fresh)open(head('Nicht entsperrt')+`<p class="hint">Face ID hat nicht geklappt oder wurde abgebrochen. Auf einem neuen iPhone kannst du den Schlüssel neu einrichten – deine Daten bleiben erhalten.</p><button class="obb" data-itr>Nochmal versuchen</button><button class="pill" data-itn style="width:100%;margin-top:10px">Schlüssel neu einrichten</button>`,async ev=>{if(ev.target.closest('[data-itr]')){close();if(await itcUnlock())itcShow()}else if(ev.target.closest('[data-itn]')){close();if(await itcUnlock(true))itcShow()}});
+  else toast('Nicht entsperrt');return false}}
+function itcShow(){const o=$('#itc');itOpen=true;itOff=0;o.hidden=false;o.classList.remove('out');if(!RM()){o.classList.remove('in');void o.offsetWidth;o.classList.add('in')}document.documentElement.classList.add('itcon');itcR();o.scrollTop=0}
+function itcClose(){const o=$('#itc');if(!itOpen)return;itOpen=false;document.documentElement.classList.remove('itcon');if(RM()){o.hidden=true;$('#itcBody').innerHTML='';return}o.classList.add('out');setTimeout(()=>{if(!itOpen){o.hidden=true;$('#itcBody').innerHTML=''}},200)}
+// lange drücken + loslassen (Face ID braucht ein echtes Antippen)
+{let t0=0,tm;const h=$('#hello');h.addEventListener('pointerdown',e=>{t0=now();clearTimeout(tm);tm=setTimeout(()=>h.classList.add('hold'),350)});
+ const end=async e=>{clearTimeout(tm);h.classList.remove('hold');const held=t0&&now()-t0>=900;t0=0;if(e.type==='pointerup'&&held&&!itOpen){e.preventDefault();if(await itcUnlock())itcShow()}};
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);h.addEventListener('pointerleave',end);h.addEventListener('contextmenu',e=>e.preventDefault())}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)itcClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&itOpen&&!sheet.classList.contains('on'))itcClose()});
+const itAgo=t=>{const m=Math.round((now()-t)/M);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'seit '+new Date(t).toLocaleDateString('de-AT',{day:'numeric',month:'short'})};
+const itDay=o=>{const d=new Date();d.setDate(d.getDate()+o);return d};
+const itDone=k=>{const it=IT(),a=[];it.t.filter(t=>t.done&&dk(t.done)===k).forEach(t=>a.push(['Ticket',t.n+(t.cat?' ('+t.cat+')':'')]));it.runs.filter(r=>r.fin&&dk(r.fin)===k).forEach(r=>a.push(['Checkliste',r.n]));return a};
+function itcText(k){const it=IT(),d=day(k),r=it.rep[k]||{},dt=fromDk(k),es=d.es,open=it.t.filter(t=>!t.done),hot=open.filter(t=>t.pr===2).length;
+ const who=[S.profile.name,S.profile.beruf,S.profile.firma].filter(Boolean).join(' · ');
+ const L=[`Daily Report – ${dt.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`];if(who)L.push(who);L.push('');
+ L.push(es.length?`Arbeitszeit: ${clk(es[0].s)}–${es[es.length-1].e?clk(es[es.length-1].e):'jetzt'} (${hm(d.w)} Std., Pause ${hm(d.p+d.auto)})`:`Arbeitszeit: –`);
+ const dn=itDone(k);if(dn.length){L.push('','Erledigt:');dn.forEach(x=>L.push('• '+x[0]+': '+x[1]))}
+ if((S.bh[k]||'').trim())L.push('','Tätigkeiten:',S.bh[k].trim());
+ if((r.b||'').trim())L.push('','Probleme / offen:',r.b.trim());
+ if((r.n||'').trim())L.push('','Plan für morgen:',r.n.trim());
+ L.push('',`Offene Tickets: ${open.length}${hot?' ('+hot+' dringend)':''}`);return L.join('\n')}
+async function itCopy(txt,el){try{await navigator.clipboard.writeText(txt);return true}catch(e){const a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+function itcR(){const it=IT(),k0=dk(now()),d0=day(k0),open=it.t.filter(t=>!t.done),hot=open.filter(t=>t.pr===2).length,repd=!!(it.rep[k0]&&it.rep[k0].sent);
+ $('#itcDate').textContent=new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'});
+ $('#itcSt').innerHTML=`<div><b>${hm(d0.w)}</b><small>Heute</small></div><div><b>${open.length}</b><small>Offen</small></div><div class="${hot?'hot':''}"><b>${hot}</b><small>Dringend</small></div><div class="${repd?'ok':''}"><b>${repd?'✓':'–'}</b><small>Report</small></div>`;
+ $('#itcSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.it===itTab));
+ const B=$('#itcBody');
+ if(itTab==='rep'){const dt=itDay(itOff),k=dk(dt),d=day(k),es=d.es,r=it.rep[k]||{},dn=itDone(k);
+  B.innerHTML=`<div class="itday"><button data-io="-1" aria-label="Tag davor"><svg><use href="#i-left"/></svg></button><b>${itOff===0?'Heute':itOff===-1?'Gestern':dt.toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})}</b><button data-io="1" aria-label="Tag danach" ${itOff>=0?'disabled':''}><svg><use href="#i-right"/></svg></button></div>
+  <div class="itkv"><div><b>${es.length?clk(es[0].s):'–'}</b><small>Kommen</small></div><div><b>${es.length?(es[es.length-1].e?clk(es[es.length-1].e):'läuft'):'–'}</b><small>Gehen</small></div><div><b>${hm(d.w)}</b><small>Gearbeitet</small></div></div>
+  <div class="sec">Erledigt</div><div class="grp"><ul class="itdone">${dn.length?dn.map(x=>`<li><i>${x[0]}</i>${esc(x[1])}</li>`).join(''):'<li class="em">Noch nichts – geschlossene Tickets und fertige Checklisten landen automatisch hier.</li>'}</ul></div>
+  <div class="grp" style="margin-top:12px"><div class="itlab">Tätigkeiten <em>= Berichtsheft</em></div><textarea class="itta" data-rf="bh" rows="3" placeholder="Was hast du heute gemacht?">${esc(S.bh[k]||'')}</textarea></div>
+  <div class="grp" style="margin-top:12px"><div class="itlab">Probleme / offen</div><textarea class="itta" data-rf="b" rows="2" placeholder="Wo hängt es gerade?">${esc(r.b||'')}</textarea></div>
+  <div class="grp" style="margin-top:12px"><div class="itlab">Plan für morgen</div><textarea class="itta" data-rf="n" rows="2" placeholder="Was steht als Nächstes an?">${esc(r.n||'')}</textarea></div>
+  <div class="itbtns"><button class="obb" data-rc>Kopieren</button><button class="obb" data-rs style="background:rgba(255,255,255,.12);color:var(--ink)">Teilen</button></div>
+  ${r.sent?`<p class="itsent">Abgeschickt ${new Date(r.sent).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})}</p>`:''}`;
+  B.dataset.k=k}
+ else if(itTab==='tix'){const cnt={offen:it.t.filter(t=>t.st==='offen').length,arbeit:it.t.filter(t=>t.st==='arbeit').length,fertig:it.t.filter(t=>t.st==='fertig').length};
+  let l=it.t.filter(t=>itF==='alle'||t.st===itF).sort((a,b)=>(b.pr-a.pr)||(itF==='fertig'?(b.done||0)-(a.done||0):b.at-a.at));
+  B.innerHTML=`<form class="grp add" id="itAdd"><input type="text" id="itIn" placeholder="Neues Ticket …" autocomplete="off" aria-label="Neues Ticket"><button class="sbtn" type="submit" aria-label="Ticket anlegen"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-plus"/></svg></button></form>
+  <div class="fl" style="margin-top:12px">${[['offen','Offen'],['arbeit','In Arbeit'],['fertig','Erledigt'],['alle','Alle']].map(([v,n])=>`<button data-if="${v}" aria-pressed="${itF===v}">${n}${v!=='alle'&&cnt[v]?' '+cnt[v]:''}</button>`).join('')}</div>
+  <div class="grp" style="margin-top:10px">${l.length?l.map(t=>`<button class="tk${t.done?' dn':''}" data-tk="${t.id}"><span class="dot ${t.done?'dn':'p'+t.pr}"></span><span class="grow"><b>${esc(t.n)}</b><small>${[t.who,t.cat,t.done?'erledigt '+itAgo(t.done):itAgo(t.at)].filter(Boolean).map(esc).join(' · ')}</small></span>${t.st==='arbeit'?'<span class="st w">In Arbeit</span>':''}</button>`).join(''):`<div class="itempty">${itF==='fertig'?'Noch nichts erledigt.':'Keine Tickets – alles ruhig.'}</div>`}</div>`}
+ else{const runs=it.runs.filter(r=>!r.fin);const kinds=['Alle',...new Set(it.cmd.map(c=>c.k))];
+  B.innerHTML=`<div class="sec" style="margin-top:4px!important">Checklisten</div><div class="grp">${runs.map(r=>`<button class="clr" data-run="${r.id}"><span class="grow">${esc(r.n)}<small>Läuft · ${r.d.length} von ${r.i.length}</small></span><span class="bar"><i style="width:${Math.round(r.d.length/r.i.length*100)}%"></i></span>${chev}</button>`).join('')}${it.cl.map(c=>`<button class="clr" data-cl="${c.id}"><span class="grow">${esc(c.n)}<small>${c.i.length} Punkte</small></span>${chev}</button>`).join('')}<button class="clr" data-cln style="color:var(--it)"><span class="grow">+ Neue Checkliste</span></button></div>
+  <div class="sec">Befehle</div><div class="itsrch"><input type="search" id="itQ" placeholder="Befehl suchen" value="${esc(itQ)}" aria-label="Befehle durchsuchen"></div>
+  <div class="fl" style="margin-bottom:10px">${kinds.map(x=>`<button data-ik="${esc(x)}" aria-pressed="${itK===x}">${esc(x)}</button>`).join('')}</div>
+  <div class="grp" id="itCmds"></div>
+  <p class="itfoot">Tippen kopiert den Befehl. Speichere hier keine Passwörter oder Kundendaten.</p>`;itCmdsR()}}
+function itCmdsR(){const it=IT(),ql=itQ.toLowerCase(),cs=it.cmd.filter(c=>(itK==='Alle'||c.k===itK)&&(!ql||(c.n+' '+c.c+' '+c.k).toLowerCase().includes(ql)));
+ $('#itCmds').innerHTML=(cs.length?cs.map(c=>`<div class="cmd" data-cp="${c.id}" role="button" tabindex="0" aria-label="${esc(c.n)} kopieren"><span class="grow"><b>${esc(c.n)}</b><code>${esc(c.c)}</code></span><span class="tag">${esc(c.k)}</span><button class="ed" data-ce="${c.id}" aria-label="${esc(c.n)} bearbeiten">⋯</button></div>`).join(''):'<div class="itempty">Kein Befehl gefunden.</div>')+'<button class="clr" data-cn style="color:var(--it)"><span class="grow">+ Neuer Befehl</span></button>'}
+// Ticket bearbeiten
+function itTicket(id){const it=IT(),t=it.t.find(x=>x.id===id);if(!t)return;
+ const chips=(k,list,cur,cls)=>`<div class="itchips">${list.map(([v,n])=>`<button data-${k}="${esc(String(v))}" class="${cls?cls(v):''}" aria-pressed="${cur===v}">${esc(n)}</button>`).join('')}</div>`;
+ const draw=()=>{open(head('Ticket',`<button class="link" data-tdel style="color:var(--minus)">Löschen</button>`)+`<input class="edT" id="tkN" aria-label="Titel" value="${esc(t.n)}">
+  <div class="sec" style="margin-top:14px!important">Status</div><div class="grp">${chips('st',Object.entries(ITST),t.st,v=>v==='fertig'?'dn':'')}</div>
+  <div class="sec">Priorität</div><div class="grp">${chips('pr',ITPR.map((n,i)=>[i,n]),t.pr,v=>'p'+v)}</div>
+  <div class="sec">Kategorie</div><div class="grp">${chips('cat',ITCAT.map(n=>[n,n]),t.cat)}</div>
+  <div class="grp itf" style="margin-top:14px"><label><span>Gemeldet von</span><input id="tkW" value="${esc(t.who||'')}" placeholder="Name" autocomplete="off"></label><label><span>Gerät</span><input id="tkG" value="${esc(t.dev||'')}" placeholder="z. B. PC-14, Drucker 2. OG" autocomplete="off"></label></div>
+  <div class="grp" style="margin-top:12px"><div class="itlab">Notizen & Lösung</div><textarea class="itta" id="tkT" rows="4" placeholder="Was war los, was hat geholfen?">${esc(t.note||'')}</textarea></div>
+  <p class="hint">Angelegt ${new Date(t.at).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${t.done?' · erledigt '+new Date(t.done).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</p>`,e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.matches('[data-tdel]')){const sn=snap();it.t=it.t.filter(x=>x!==t);save();close();itcR();toast('Ticket gelöscht',sn);return}
+  if(b.dataset.st){t.st=b.dataset.st;t.done=t.st==='fertig'?(t.done||now()):null;if(t.st==='fertig'&&!RM())sparks(b,'var(--it)')}
+  else if(b.dataset.pr!==undefined)t.pr=+b.dataset.pr;else if(b.dataset.cat!==undefined)t.cat=t.cat===b.dataset.cat?'':b.dataset.cat;else return;
+  save();itcR();const y=box.scrollTop;draw();box.scrollTop=y},null,e=>{const id=e.target.id;if(id==='tkN'){t.n=e.target.value.trim()||t.n}else if(id==='tkW')t.who=e.target.value.trim();else if(id==='tkG')t.dev=e.target.value.trim();else if(id==='tkT')t.note=e.target.value;else return;save();itcR()})};draw()}
+// Checkliste abarbeiten oder bearbeiten
+function itRun(r){const it=IT();const draw=pop=>{open(head(esc(r.n),`<button class="link" data-rx style="color:var(--minus)">Abbrechen</button>`)+`<p class="hint">${r.d.length} von ${r.i.length} erledigt · gestartet ${clk(r.at)}</p><div class="grp">${r.i.map((x,i)=>`<button class="cli${r.d.includes(i)?' done':''}" data-ci="${i}"><span class="chk${pop===i?' pop':''}"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg></span><span>${esc(x)}</span></button>`).join('')}</div>
+  <button class="obb" data-rf style="margin-top:16px" ${r.d.length?'':'disabled'}>${r.d.length===r.i.length?'Fertig – in den Report':'Abschließen ('+r.d.length+'/'+r.i.length+')'}</button>`,e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ci!==undefined){const i=+b.dataset.ci,on=r.d.includes(i);r.d=on?r.d.filter(x=>x!==i):[...r.d,i];save();draw(on?null:i);itcR();return}
+  if(b.matches('[data-rx]')){const sn=snap();it.runs=it.runs.filter(x=>x!==r);save();close();itcR();toast('Checkliste abgebrochen',sn);return}
+  if(b.matches('[data-rf]')){r.fin=now();save();close();itcR();if(r.d.length===r.i.length)celebrate(document.querySelector('#itcSt'));toast('Checkliste erledigt')}})};draw()}
+function itCl(c){const it=IT();open(head('Checkliste',`<button class="link" data-cdel style="color:var(--minus)">Löschen</button>`)+`<input class="edT" id="clN" aria-label="Name" value="${esc(c.n)}" placeholder="Name"><div class="grp" style="margin-top:12px"><div class="itlab">Punkte <em>einer pro Zeile</em></div><textarea class="itta" id="clI" rows="8">${esc(c.i.join('\n'))}</textarea></div><button class="obb" data-cgo style="margin-top:16px">Jetzt abarbeiten</button>`,e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.matches('[data-cdel]')){const sn=snap();it.cl=it.cl.filter(x=>x!==c);save();close();itcR();toast('Checkliste gelöscht',sn)}
+ else if(b.matches('[data-cgo]')){if(!c.i.length)return shake($('#clI'));const r={id:now(),n:c.n,i:[...c.i],d:[],at:now(),fin:null};it.runs.push(r);save();itcR();itRun(r)}},null,e=>{if(e.target.id==='clN')c.n=e.target.value.trim()||'Checkliste';else if(e.target.id==='clI')c.i=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);else return;save();itcR()})}
+function itCmd(c){const it=IT();const isNew=!c;c=c||{id:now(),n:'',k:'CMD',c:''};open(head(isNew?'Neuer Befehl':'Befehl',isNew?'':`<button class="link" data-xdel style="color:var(--minus)">Löschen</button>`)+`<div class="grp itf"><label><span>Name</span><input id="cxN" value="${esc(c.n)}" placeholder="z. B. DNS-Cache leeren" autocomplete="off"></label><label><span>Art</span><input id="cxK" value="${esc(c.k)}" placeholder="CMD, PowerShell, Netzwerk …" autocomplete="off" list="itKinds"></label></div><datalist id="itKinds">${[...new Set(it.cmd.map(x=>x.k))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+ <div class="grp" style="margin-top:12px"><div class="itlab">Befehl</div><textarea class="itta itcode" id="cxC" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ipconfig /all" style="margin:0">${esc(c.c)}</textarea></div><button class="obb" data-xok style="margin-top:16px">${isNew?'Hinzufügen':'Fertig'}</button>`,e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.matches('[data-xdel]')){const sn=snap();it.cmd=it.cmd.filter(x=>x.id!==c.id);save();close();itcR();toast('Befehl gelöscht',sn)}
+ else if(b.matches('[data-xok]')){c.n=$('#cxN').value.trim();c.k=$('#cxK').value.trim()||'CMD';c.c=$('#cxC').value.trim();if(!c.n||!c.c){shake(b);return}if(isNew)it.cmd.unshift(c);save();close();itcR();if(isNew)toast('Befehl hinzugefügt')}})}
+$('#itc').addEventListener('click',async e=>{const b=e.target.closest('button,[data-cp]');if(!b)return;const it=IT();
+ if(b.matches('[data-ix]'))return itcClose();
+ if(b.dataset.it){itTab=b.dataset.it;itcR();$('#itc').scrollTop=0;return}
+ if(b.dataset.io){itOff=Math.min(0,itOff+(+b.dataset.io));itcR();return}
+ if(b.matches('[data-rc],[data-rs]')){const k=$('#itcBody').dataset.k,txt=itcText(k);let ok=false;
+  if(b.matches('[data-rs]')&&navigator.share){try{await navigator.share({title:'Daily Report',text:txt});ok=true}catch(_){return}}else ok=await itCopy(txt);
+  if(ok){(it.rep[k]=it.rep[k]||{}).sent=now();save();itcR();toast(b.matches('[data-rs]')?'Daily Report geteilt':'Daily Report kopiert')}else toast('Kopieren ging nicht');return}
+ if(b.dataset.if){itF=b.dataset.if;itcR();return}
+ if(b.dataset.tk)return itTicket(+b.dataset.tk);
+ if(b.dataset.run)return itRun(it.runs.find(r=>r.id===+b.dataset.run));
+ if(b.dataset.cl)return itCl(it.cl.find(c=>c.id===+b.dataset.cl));
+ if(b.matches('[data-cln]')){const c={id:now(),n:'Neue Checkliste',i:[]};it.cl.push(c);save();itcR();return itCl(c)}
+ if(b.dataset.ik){itK=b.dataset.ik;itcR();return}
+ if(b.dataset.ce){e.stopPropagation();return itCmd(it.cmd.find(c=>c.id===+b.dataset.ce))}
+ if(b.matches('[data-cn]'))return itCmd(null);
+ if(b.dataset.cp){const c=it.cmd.find(x=>x.id===+b.dataset.cp);if(c&&await itCopy(c.c)){b.classList.add('cp');setTimeout(()=>b.classList.remove('cp'),700);toast('Kopiert: '+c.n)}else toast('Kopieren ging nicht')}});
+$('#itc').addEventListener('keydown',e=>{const c=e.target.closest('[data-cp]');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.click()}});
+$('#itc').addEventListener('submit',e=>{if(e.target.id!=='itAdd')return;e.preventDefault();const i=$('#itIn'),v=i.value.trim();if(!v){shake(e.target);return}
+ const it=IT();it.t.unshift({id:now(),n:v,st:'offen',pr:0,cat:'',who:'',dev:'',note:'',at:now(),done:null});if(itF==='fertig')itF='offen';dissolve(i);save();itcR();$('#itIn').focus({preventScroll:true})});
+$('#itc').addEventListener('input',e=>{const t=e.target;if(t.id==='itQ'){itQ=t.value;itCmdsR();return}
+ const f=t.dataset.rf;if(!f)return;const k=$('#itcBody').dataset.k,it=IT();if(f==='bh'){const v=t.value;if(v.trim())S.bh[k]=v.slice(0,600);else delete S.bh[k]}else{(it.rep[k]=it.rep[k]||{})[f]=t.value}save()});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))close()});
 const head=(t,extra='')=>`<div class="grab"></div><div class="sh"><h3>${t}</h3><div>${extra}</div></div>`;
 const setT=(k,v)=>{const[h,m]=v.split(':').map(Number);const d=fromDk(k);d.setHours(h,m,0,0);return d.getTime()};
