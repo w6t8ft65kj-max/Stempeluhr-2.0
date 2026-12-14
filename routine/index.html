@@ -136,6 +136,8 @@ h1{font-size:34px;line-height:1.1;font-weight:700;margin:0;letter-spacing:-.025e
 .alert svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--fill);color:var(--mut);margin-left:6px;vertical-align:2px;text-decoration:none}
 .moodc{padding:16px;margin-bottom:22px}
+.moodc{transition:height .4s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .4s,transform .4s}
+.moodc.bye{opacity:0;transform:scale(.96);margin-bottom:0;padding-top:0;padding-bottom:0}
 .moodc h3{margin:0 0 10px;font-size:15px}
 .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .faces button{height:56px;border-radius:16px;background:var(--fill);display:grid;place-items:center;transition:transform .2s,background .2s}
@@ -499,7 +501,7 @@ function viewToday(){
  <div class="seg${shownSeg==='a'?' r':''}" data-to="${seg==='a'?'r':''}" role="tablist">${TIMES.map(([kk,l])=>{const s=stats(sel,kk);return `<button role="tab" aria-selected="${seg===kk}" class="${seg===kk?'on':''}" data-act="seg" data-v="${kk}">${l}${s.total?` · ${s.done}/${s.total}`:''}</button>`}).join('')}</div>
  ${groups.length?groups.map(r=>{const ds=dueSteps(r,sel),d=ds.filter(s=>set.has(r.id+':'+s.id)).length,full=d===ds.length&&d>0;return `<div class="gh"><button class="ghn" data-act="open" data-v="${esc(r.id)}" aria-label="${esc(r.name)} bearbeiten"><i class="ic">${svg(r.icon)}</i>${esc(r.name)} ${I.pen}</button><span class="cnt">${d}/${ds.length}</span>${ds.length&&!full?`<button class="mini" data-act="play" data-v="${esc(r.id)}" aria-label="${esc(r.name)} abspielen">${I.play}</button>`:''}${ds.length?`<button class="mini" data-act="all" data-v="${esc(r.id)}">${full?'Zurück':I.all+'Alle'}</button>`:''}</div>
  <ul class="card list">${ds.map(s=>{const kk=r.id+':'+s.id,on=set.has(kk);return `<li><div class="row${on?' done':''}"><button class="main" data-act="check" data-v="${esc(kk)}" aria-pressed="${on}"><span class="ck">${I.check}</span><span class="t"><span>${esc(s.t)}</span>${s.every>1?`<span class="tag">alle ${s.every} T.</span>`:''}${s.note?`<small>${esc(s.note)}</small>`:''}</span></button>${s.min?`<button class="mini" data-act="timer" data-v="${esc(kk)}" aria-label="Timer ${s.min} Minuten starten">${I.clock}${s.min} min</button>`:''}</div></li>`}).join('')||`<li><button class="empty" style="width:100%" data-act="open" data-v="${esc(r.id)}">${r.steps.length?'Heute nichts fällig':'Schritte hinzufügen'}</button></li>`}</ul>`}).join(''):`<button class="card empty" style="width:100%;margin-bottom:22px" data-act="new" data-v="${seg}">Für ${seg==='m'?'den Morgen':'den Abend'} ist nichts geplant. Routine anlegen</button>`}
- <section class="card moodc"><h3>Hautgefühl ${isT?'heute':'an diesem Tag'}</h3><div class="faces">${[1,2,3].map(n=>`<button class="${lg.mood===n?'on':''}" data-act="mood" data-v="${n}" aria-label="${MOODS[n]}" aria-pressed="${lg.mood===n}">${FACES[n]}</button>`).join('')}</div><textarea class="ta" id="fNote" rows="2" maxlength="300" placeholder="Notiz zum Tag, z. B. neue Creme probiert" aria-label="Notiz zum Tag">${esc(lg.note||'')}</textarea></section>
+ ${isT&&new Date().getHours()>=18&&!lg.mood?`<section class="card moodc" id="moodc"><h3>Wie fühlt sich deine Haut heute an?</h3><div class="faces">${[1,2,3].map(n=>`<button class="${lg.mood===n?'on':''}" data-act="mood" data-v="${n}" aria-label="${MOODS[n]}" aria-pressed="${lg.mood===n}">${FACES[n]}</button>`).join('')}</div><textarea class="ta" id="fNote" rows="2" maxlength="300" placeholder="Notiz zum Tag, z. B. neue Creme probiert" aria-label="Notiz zum Tag">${esc(lg.note||'')}</textarea></section>`:''}
  ${S.sample?'<p class="note">Beispiel-Routinen – tippe auf einen Namen, um ihn zu bearbeiten.</p>':''}`;
 }
 function viewEdit(){
@@ -792,7 +794,9 @@ document.addEventListener('click',async e=>{
  else if(a==='swdel')swDelete(b.closest('.swr'));
  else if(a==='check'){pop=[v];haptic();const before=stats(sel).p,k=dk(sel);setDone(k,v,!isDone(k,v));afterCheck(before)}
  else if(a==='all'){const r=S.routines.find(x=>x.id===v),k=dk(sel),ds=dueSteps(r,sel),full=ds.every(s=>isDone(k,r.id+':'+s.id)),before=stats(sel).p;for(const s of ds)setDone(k,r.id+':'+s.id,!full);if(!full)pop=ds.map(s=>r.id+':'+s.id);haptic();afterCheck(before)}
- else if(a==='mood'){const k=dk(sel),lg=S.log[k]=S.log[k]||{};lg.mood=lg.mood===+v?0:+v;haptic();save();render()}
+ else if(a==='mood'){const k=dk(sel),lg=S.log[k]=S.log[k]||{};lg.mood=+v;haptic();b.classList.add('on');save();
+  const c=$('#moodc');c.style.height=c.offsetHeight+'px';c.classList.add('bye');requestAnimationFrame(()=>{c.style.height='0px'});
+  setTimeout(()=>{render();toast('Danke – gespeichert')},420)}
  else if(a==='timer')startTimer(v);
  else if(a==='tpause'&&T){if(T.paused!=null){T.end=Date.now()+T.paused*1000;T.paused=null}else T.paused=Math.max(0,(T.end-Date.now())/1000);drawTimer()}
  else if(a==='tstop'&&T){clearInterval(T.iv);T=null;drawTimer()}
