@@ -1425,94 +1425,94 @@ html.noanim .msg.typing::before{animation:none!important}
  .msg.typing::before{animation:none}
  .tlt,.tlt-rel{transform:none!important}.glr{display:none}
 }
-/* ===== IT Command Center (geheim) ===== */
+/* ===== IT Command Center (geheim) – ruhig, wie eine iOS-App ===== */
 #hello{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #hello.hold{transition:transform .6s var(--eo),opacity .6s;transform:scale(.97);opacity:.7}
-.itc{--it:#3fd0c9;position:fixed;inset:0;z-index:19;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(80% 40% at 85% 0%,rgba(63,208,201,.14),rgba(63,208,201,0) 70%),radial-gradient(70% 40% at 0% 100%,rgba(74,163,255,.1),rgba(74,163,255,0) 70%),#05070b;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.itc{--it:#64d2ff;--fill:rgba(118,118,128,.24);--cell:#1c1c1e;--sep:rgba(84,84,88,.6);position:fixed;inset:0;z-index:19;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#000;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 48px);color:#fff}
 html.pwa .itc{min-height:100vh}
 .itc[hidden]{display:none}
-.itc.in{animation:itcIn .42s var(--eo) both}.itc.out{animation:itcOut .2s ease both}
-@keyframes itcIn{from{opacity:0;transform:scale(.97) translateY(10px)}}
-@keyframes itcOut{to{opacity:0;transform:scale(.98)}}
-.itch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 0 14px}
-.itch small{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--it)}
-.itch small i{width:7px;height:7px;border-radius:50%;background:var(--it);box-shadow:0 0 0 3px color-mix(in srgb,var(--it) 25%,transparent)}
-.itch h2{margin:4px 0 0;font-size:clamp(22px,7vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.itcx{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--ink);font-size:15px}
-.itcst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.itcst div{padding:10px 10px 9px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);min-width:0}
-.itcst b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-.itcst small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.itcst .hot b{color:#ff9f0a}.itcst .ok b{color:var(--it)}
-.itc .seg{margin-bottom:16px}
-.itc .sec{margin-top:22px!important}
-.itday{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
-.itday b{font-size:17px;font-weight:600;color:var(--ink);text-align:center;flex:1}
-.itday button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--ink)}
-.itday button[disabled]{opacity:.3}
-.itday svg{width:16px;height:16px}
-.itkv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.08);margin-bottom:12px}
-.itkv div{background:#0b0e14;padding:12px 12px 10px}
-.itkv b{display:block;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink)}
-.itkv small{font-size:12px;color:var(--sub)}
-.itdone{list-style:none;margin:0;padding:4px 18px}
-.itdone li{display:flex;gap:10px;align-items:baseline;padding:9px 0;font-size:15px;color:var(--ink);line-height:1.35}
-.itdone li+li{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
-.itdone li i{flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--it);min-width:64px}
-.itdone li.em{color:var(--sub)}
-.itta{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.45;padding:12px 18px 14px;min-height:84px}
-.itta::placeholder{color:var(--sub)}
-.itlab{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 0;font-size:13px;font-weight:600;color:var(--sub)}
-.itlab em{font-style:normal;font-weight:500;color:var(--it)}
-.itbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.itbtns .obb{margin:0}
-.itsent{text-align:center;font-size:13px;color:var(--sub);margin:10px 0 0}
-.tk{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;text-align:left;color:var(--ink);min-height:56px}
-.tk+.tk{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
-.tk .dot{flex:none;width:10px;height:10px;border-radius:50%;background:rgba(235,235,245,.35)}
-.tk .dot.p1{background:#ff9f0a}.tk .dot.p2{background:#ff453a;box-shadow:0 0 0 3px rgba(255,69,58,.22)}
-.tk .dot.dn{background:var(--it)}
-.tk .grow{flex:1;min-width:0}.tk b{display:block;font-size:16px;font-weight:550;overflow-wrap:anywhere}
-.tk small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
-.tk.dn b{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(235,235,245,.35)}
-.tk .st{flex:none;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--sub)}
-.tk .st.w{background:color-mix(in srgb,var(--it) 18%,transparent);color:var(--it)}
-.itempty{padding:22px 18px;text-align:center;color:var(--sub);font-size:15px}
-.itchips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px}
-.itchips button{padding:8px 13px;border-radius:99px;font-size:14px;font-weight:550;background:rgba(255,255,255,.08);color:var(--ink)}
-.itchips button[aria-pressed=true]{background:var(--ink);color:#000}
-.itchips .p2[aria-pressed=true]{background:#ff453a;color:#fff}.itchips .p1[aria-pressed=true]{background:#ff9f0a;color:#000}
-.itchips .dn[aria-pressed=true]{background:var(--it);color:#000}
-.itf{display:flex;flex-direction:column;gap:0}
-.itf label{display:flex;align-items:center;gap:12px;padding:0 18px;min-height:50px}
-.itf label+label{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
-.itf label span{flex:none;width:112px;font-size:15px;color:var(--sub);white-space:nowrap}
-.itf input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:12px 0}
-.cmd{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px 11px 18px;text-align:left;color:var(--ink)}
-.cmd+.cmd{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
-.cmd .grow{flex:1;min-width:0}.cmd b{display:block;font-size:15px;font-weight:550}
-.cmd code,.itcode{display:block;margin-top:4px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;line-height:1.4;color:var(--it);font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1;overflow-wrap:anywhere}
-.cmd .tag{flex:none;font-size:11px;font-weight:600;padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.08);color:var(--sub)}
-.cmd .ed{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--sub);font-size:18px}
-.cmd.cp{background:color-mix(in srgb,var(--it) 14%,transparent);transition:background .5s}
-.clr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;text-align:left;color:var(--ink);min-height:52px}
-.clr+.clr{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
-.clr .grow{flex:1;min-width:0;font-size:16px}.clr small{color:var(--sub);font-size:13px;display:block}
-.clr .bar{flex:none;width:54px;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
-.clr .bar i{display:block;height:100%;background:var(--it);border-radius:3px}
+.itc.in{animation:itcIn .4s var(--eo) both}.itc.out{animation:itcOut .2s ease both}
+@keyframes itcIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes itcOut{to{opacity:0}}
+.itch{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 4px 18px}
+.itch h2{margin:0;font-size:clamp(26px,8.4vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.1;color:#fff}
+.itch p{margin:4px 0 0;font-size:15px;color:rgba(235,235,245,.6);font-variant-numeric:tabular-nums}
+.itcx{flex:none;width:30px;height:30px;margin-bottom:4px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:rgba(235,235,245,.6);font-size:13px;font-weight:700}
+.itseg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:2px;border-radius:9px;background:var(--fill);margin:0 0 22px}
+.itseg button{position:relative;z-index:1;height:30px;border-radius:7px;font-size:13px;font-weight:500;color:#fff;transition:background .25s var(--eo)}
+.itseg button[aria-pressed=true]{background:#636366;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.itseg.two{grid-template-columns:1fr 1fr;margin:0 0 14px}
+.itg{background:var(--cell);border-radius:12px;overflow:hidden}
+.itg+.itg{margin-top:20px}
+.ith{margin:26px 16px 7px;font-size:13px;color:rgba(235,235,245,.6);text-transform:uppercase;letter-spacing:-.01em}
+.itft{margin:8px 16px 0;font-size:13px;line-height:1.4;color:rgba(235,235,245,.6)}
+.itr{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:11px 16px;box-sizing:border-box;text-align:left;color:#fff;font-size:17px;position:relative}
+.itr+.itr::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.itr .grow{flex:1;min-width:0}
+.itr .v{flex:none;color:rgba(235,235,245,.6);font-size:17px;font-variant-numeric:tabular-nums}
+.itr .chev{width:8px;height:14px;color:rgba(235,235,245,.3)}
+.itr.itadd{color:var(--it)}
+.itr:active{background:rgba(255,255,255,.06)}
+.itday{display:flex;align-items:center;justify-content:center;gap:4px;margin:-6px 0 12px}
+.itday b{font-size:17px;font-weight:600;min-width:120px;text-align:center}
+.itday button{width:44px;height:44px;display:grid;place-items:center;color:var(--it)}
+.itday button[disabled]{color:rgba(235,235,245,.18)}
+.itday svg{width:14px;height:14px}
+.itn{display:block;padding:10px 16px 4px;position:relative}
+.itn+.itn::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.itn span{display:block;font-size:13px;color:rgba(235,235,245,.6)}
+.itta{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:transparent;color:#fff;font:inherit;font-size:17px;line-height:1.35;padding:4px 0 8px;min-height:32px;overflow:hidden}
+.itta::placeholder{color:rgba(235,235,245,.3)}
+.itbtn{display:block;width:100%;height:50px;margin-top:22px;border-radius:12px;background:#fff;color:#000;font-size:17px;font-weight:600}
+.itbtn:active{opacity:.8}
+.itsent{text-align:center;font-size:13px;color:rgba(235,235,245,.6);margin:10px 0 0}
+.itr .dot{flex:none;width:9px;height:9px;border-radius:50%;background:rgba(235,235,245,.3)}
+.itr .dot.p1{background:#ff9f0a}.itr .dot.p2{background:#ff453a}.itr .dot.dn{background:#30d158}
+.itr b{display:block;font-size:17px;font-weight:400;overflow-wrap:anywhere}
+.itr small{display:block;font-size:13px;color:rgba(235,235,245,.6);margin-top:2px}
+.itr.dn b{color:rgba(235,235,245,.6)}
+.itr .tag{flex:none;font-size:13px;color:var(--it)}
+.itempty{padding:36px 16px;text-align:center;color:rgba(235,235,245,.45);font-size:15px}
+.itin{display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 16px;border-radius:12px;background:var(--cell);margin-bottom:14px}
+.itin input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:17px}
+.itin input::placeholder{color:rgba(235,235,245,.3)}
+.itin button{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--it);color:#000}
+.itin button svg{width:16px;height:16px}
+.itsrch{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:10px;background:var(--fill);margin:0 0 10px}
+.itsrch svg{flex:none;width:15px;height:15px;color:rgba(235,235,245,.6)}
+.itsrch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:17px}
+.itsrch input::placeholder{color:rgba(235,235,245,.6)}
+.itsrch input::-webkit-search-cancel-button{-webkit-appearance:none}
+.cmd code{display:block;margin-top:3px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;line-height:1.35;color:rgba(235,235,245,.6);font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1;overflow-wrap:anywhere}
+.itcode{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1}
+.cmd .ed{flex:none;width:32px;height:32px;margin-right:-6px;border-radius:50%;display:grid;place-items:center;color:var(--it)}
+.cmd .ed svg{width:22px;height:22px}
+.cmd.cp{background:rgba(100,210,255,.12);transition:background .6s}
+/* Bearbeiten-Sheets */
+.itchips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.itchips button{padding:7px 13px;border-radius:99px;font-size:15px;background:var(--fill,rgba(118,118,128,.24));color:#fff}
+.itchips button[aria-pressed=true]{background:#fff;color:#000;font-weight:600}
+.itf label{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:44px;position:relative}
+.itf label+label::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:rgba(84,84,88,.6)}
+.itf label span{flex:none;width:112px;font-size:17px;color:#fff;white-space:nowrap}
+.itf input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:rgba(235,235,245,.6);font:inherit;font-size:17px;padding:11px 0;text-align:right}
+.itlab{padding:10px 16px 0;font-size:13px;color:rgba(235,235,245,.6)}
+.itlab em{font-style:normal}
 .cli{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;text-align:left;color:var(--ink);font-size:16px;line-height:1.35}
 .cli+.cli{box-shadow:0 -.5px 0 rgba(255,255,255,.08)}
 .cli .chk{flex:none}
 .cli.done span{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(235,235,245,.35)}
-.itsrch{display:flex;align-items:center;gap:8px;margin:0 0 10px}
-.itsrch input{flex:1;min-width:0;border:0;outline:0;border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.08);color:var(--ink);font:inherit;font-size:16px}
-.itfoot{margin:22px 4px 0;font-size:13px;color:var(--sub);text-align:center;line-height:1.45}
 html.noanim .itc.in,html.noanim .itc.out{animation:none}
 @media (prefers-reduced-motion:reduce){.itc.in,.itc.out{animation:none}}
 html.itcon,html.itcon body{overflow:hidden}
 html.itcon #aibtn{visibility:hidden}
 :where(svg.chev){width:11px;height:18px;flex:none}
-.clr .chev{width:11px;height:18px;color:rgba(235,235,245,.35);flex:none}
+.ittl{display:block;width:100%;resize:none;overflow:hidden;font-family:inherit;color:inherit;line-height:1.2;padding:0}
+.itsel{-webkit-appearance:none;appearance:none;border:0;outline:0;background:transparent;color:rgba(235,235,245,.6);font:inherit;font-size:17px;text-align:right;text-align-last:right;padding:0;margin:0;max-width:60%}
+.itr .ud{flex:none;width:10px;height:16px;margin-left:-6px;color:rgba(235,235,245,.45)}
+.grp>.itr:first-child::before{display:none}
+.itc input:focus-visible,.itc textarea:focus-visible,#box .itta:focus-visible,#box .itf input:focus-visible,#box .itsel:focus-visible,#box .edT:focus-visible{outline:none!important}
+.grp .itta{padding:6px 16px 12px}
 </style>
 </head>
 <body>
@@ -1627,9 +1627,8 @@ html.itcon #aibtn{visibility:hidden}
 <button data-go="setup"><svg><use href="#i-gear"/></svg>Setup</button>
 </nav>
 <div class="itc" id="itc" hidden role="dialog" aria-modal="true" aria-label="IT Command Center">
-<header class="itch"><div><small><i></i><span id="itcDate"></span></small><h2>IT Command Center</h2></div><button class="itcx" data-ix aria-label="Schließen">✕</button></header>
-<div class="itcst" id="itcSt"></div>
-<div class="seg" id="itcSeg" style="grid-template-columns:repeat(3,1fr)"><button data-it="rep" aria-pressed="true">Daily Report</button><button data-it="tix" aria-pressed="false">Tickets</button><button data-it="tool" aria-pressed="false">Toolbox</button></div>
+<header class="itch"><div><h2>IT Command Center</h2><p id="itcSub"></p></div><button class="itcx" data-ix aria-label="Schließen">✕</button></header>
+<div class="itseg" id="itcSeg" role="tablist"><button data-it="rep" aria-pressed="true">Report</button><button data-it="tix" aria-pressed="false">Tickets</button><button data-it="tool" aria-pressed="false">Toolbox</button></div>
 <div id="itcBody"></div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
@@ -2717,55 +2716,54 @@ function itcText(k){const it=IT(),d=day(k),r=it.rep[k]||{},dt=fromDk(k),es=d.es,
  if((r.n||'').trim())L.push('','Plan für morgen:',r.n.trim());
  L.push('',`Offene Tickets: ${open.length}${hot?' ('+hot+' dringend)':''}`);return L.join('\n')}
 async function itCopy(txt,el){try{await navigator.clipboard.writeText(txt);return true}catch(e){const a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
-function itcR(){const it=IT(),k0=dk(now()),d0=day(k0),open=it.t.filter(t=>!t.done),hot=open.filter(t=>t.pr===2).length,repd=!!(it.rep[k0]&&it.rep[k0].sent);
- $('#itcDate').textContent=new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'});
- $('#itcSt').innerHTML=`<div><b>${hm(d0.w)}</b><small>Heute</small></div><div><b>${open.length}</b><small>Offen</small></div><div class="${hot?'hot':''}"><b>${hot}</b><small>Dringend</small></div><div class="${repd?'ok':''}"><b>${repd?'✓':'–'}</b><small>Report</small></div>`;
+const itGrow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+const itH=ms=>hm(ms).replace(/^0(\d)/,'$1');
+const ITINFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
+function itcR(){const it=IT(),k0=dk(now()),open=it.t.filter(t=>!t.done),repd=!!(it.rep[k0]&&it.rep[k0].sent);
+ $('#itcSub').textContent=new Date().toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'})+(open.length?' · '+open.length+(open.length>1?' offene Tickets':' offenes Ticket'):'')+(repd?' · Report geteilt':'');
  $('#itcSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.it===itTab));
  const B=$('#itcBody');
- if(itTab==='rep'){const dt=itDay(itOff),k=dk(dt),d=day(k),es=d.es,r=it.rep[k]||{},dn=itDone(k);
+ if(itTab==='rep'){const dt=itDay(itOff),k=dk(dt),d=day(k),es=d.es,r=it.rep[k]||{},dn=itDone(k),last=es[es.length-1];
   B.innerHTML=`<div class="itday"><button data-io="-1" aria-label="Tag davor"><svg><use href="#i-left"/></svg></button><b>${itOff===0?'Heute':itOff===-1?'Gestern':dt.toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'})}</b><button data-io="1" aria-label="Tag danach" ${itOff>=0?'disabled':''}><svg><use href="#i-right"/></svg></button></div>
-  <div class="itkv"><div><b>${es.length?clk(es[0].s):'–'}</b><small>Kommen</small></div><div><b>${es.length?(es[es.length-1].e?clk(es[es.length-1].e):'läuft'):'–'}</b><small>Gehen</small></div><div><b>${hm(d.w)}</b><small>Gearbeitet</small></div></div>
-  <div class="sec">Erledigt</div><div class="grp"><ul class="itdone">${dn.length?dn.map(x=>`<li><i>${x[0]}</i>${esc(x[1])}</li>`).join(''):'<li class="em">Noch nichts – geschlossene Tickets und fertige Checklisten landen automatisch hier.</li>'}</ul></div>
-  <div class="grp" style="margin-top:12px"><div class="itlab">Tätigkeiten <em>= Berichtsheft</em></div><textarea class="itta" data-rf="bh" rows="3" placeholder="Was hast du heute gemacht?">${esc(S.bh[k]||'')}</textarea></div>
-  <div class="grp" style="margin-top:12px"><div class="itlab">Probleme / offen</div><textarea class="itta" data-rf="b" rows="2" placeholder="Wo hängt es gerade?">${esc(r.b||'')}</textarea></div>
-  <div class="grp" style="margin-top:12px"><div class="itlab">Plan für morgen</div><textarea class="itta" data-rf="n" rows="2" placeholder="Was steht als Nächstes an?">${esc(r.n||'')}</textarea></div>
-  <div class="itbtns"><button class="obb" data-rc>Kopieren</button><button class="obb" data-rs style="background:rgba(255,255,255,.12);color:var(--ink)">Teilen</button></div>
-  ${r.sent?`<p class="itsent">Abgeschickt ${new Date(r.sent).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})}</p>`:''}`;
-  B.dataset.k=k}
- else if(itTab==='tix'){const cnt={offen:it.t.filter(t=>t.st==='offen').length,arbeit:it.t.filter(t=>t.st==='arbeit').length,fertig:it.t.filter(t=>t.st==='fertig').length};
-  let l=it.t.filter(t=>itF==='alle'||t.st===itF).sort((a,b)=>(b.pr-a.pr)||(itF==='fertig'?(b.done||0)-(a.done||0):b.at-a.at));
-  B.innerHTML=`<form class="grp add" id="itAdd"><input type="text" id="itIn" placeholder="Neues Ticket …" autocomplete="off" aria-label="Neues Ticket"><button class="sbtn" type="submit" aria-label="Ticket anlegen"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-plus"/></svg></button></form>
-  <div class="fl" style="margin-top:12px">${[['offen','Offen'],['arbeit','In Arbeit'],['fertig','Erledigt'],['alle','Alle']].map(([v,n])=>`<button data-if="${v}" aria-pressed="${itF===v}">${n}${v!=='alle'&&cnt[v]?' '+cnt[v]:''}</button>`).join('')}</div>
-  <div class="grp" style="margin-top:10px">${l.length?l.map(t=>`<button class="tk${t.done?' dn':''}" data-tk="${t.id}"><span class="dot ${t.done?'dn':'p'+t.pr}"></span><span class="grow"><b>${esc(t.n)}</b><small>${[t.who,t.cat,t.done?'erledigt '+itAgo(t.done):itAgo(t.at)].filter(Boolean).map(esc).join(' · ')}</small></span>${t.st==='arbeit'?'<span class="st w">In Arbeit</span>':''}</button>`).join(''):`<div class="itempty">${itF==='fertig'?'Noch nichts erledigt.':'Keine Tickets – alles ruhig.'}</div>`}</div>`}
- else{const runs=it.runs.filter(r=>!r.fin);const kinds=['Alle',...new Set(it.cmd.map(c=>c.k))];
-  B.innerHTML=`<div class="sec" style="margin-top:4px!important">Checklisten</div><div class="grp">${runs.map(r=>`<button class="clr" data-run="${r.id}"><span class="grow">${esc(r.n)}<small>Läuft · ${r.d.length} von ${r.i.length}</small></span><span class="bar"><i style="width:${Math.round(r.d.length/r.i.length*100)}%"></i></span>${chev}</button>`).join('')}${it.cl.map(c=>`<button class="clr" data-cl="${c.id}"><span class="grow">${esc(c.n)}<small>${c.i.length} Punkte</small></span>${chev}</button>`).join('')}<button class="clr" data-cln style="color:var(--it)"><span class="grow">+ Neue Checkliste</span></button></div>
-  <div class="sec">Befehle</div><div class="itsrch"><input type="search" id="itQ" placeholder="Befehl suchen" value="${esc(itQ)}" aria-label="Befehle durchsuchen"></div>
-  <div class="fl" style="margin-bottom:10px">${kinds.map(x=>`<button data-ik="${esc(x)}" aria-pressed="${itK===x}">${esc(x)}</button>`).join('')}</div>
-  <div class="grp" id="itCmds"></div>
-  <p class="itfoot">Tippen kopiert den Befehl. Speichere hier keine Passwörter oder Kundendaten.</p>`;itCmdsR()}}
-function itCmdsR(){const it=IT(),ql=itQ.toLowerCase(),cs=it.cmd.filter(c=>(itK==='Alle'||c.k===itK)&&(!ql||(c.n+' '+c.c+' '+c.k).toLowerCase().includes(ql)));
- $('#itCmds').innerHTML=(cs.length?cs.map(c=>`<div class="cmd" data-cp="${c.id}" role="button" tabindex="0" aria-label="${esc(c.n)} kopieren"><span class="grow"><b>${esc(c.n)}</b><code>${esc(c.c)}</code></span><span class="tag">${esc(c.k)}</span><button class="ed" data-ce="${c.id}" aria-label="${esc(c.n)} bearbeiten">⋯</button></div>`).join(''):'<div class="itempty">Kein Befehl gefunden.</div>')+'<button class="clr" data-cn style="color:var(--it)"><span class="grow">+ Neuer Befehl</span></button>'}
+  <div class="itg">${es.length?`<div class="itr"><span class="grow">Gearbeitet</span><span class="v">${itH(d.w)} Std.</span></div><div class="itr"><span class="grow">Kommen – Gehen</span><span class="v">${clk(es[0].s)} – ${last.e?clk(last.e):'jetzt'}</span></div>`:'<div class="itr"><span class="grow">Arbeitszeit</span><span class="v">Nicht gestempelt</span></div>'}</div>
+  ${dn.length?`<div class="ith">Erledigt</div><div class="itg">${dn.map(x=>`<div class="itr"><span class="grow">${esc(x[1])}</span><span class="v">${x[0]}</span></div>`).join('')}</div>`:''}
+  <div class="ith">Notizen</div><div class="itg"><label class="itn"><span>Tätigkeiten</span><textarea class="itta" data-rf="bh" rows="1" placeholder="Was hast du gemacht?">${esc(S.bh[k]||'')}</textarea></label><label class="itn"><span>Probleme</span><textarea class="itta" data-rf="b" rows="1" placeholder="Wo hängt es gerade?">${esc(r.b||'')}</textarea></label><label class="itn"><span>Morgen</span><textarea class="itta" data-rf="n" rows="1" placeholder="Was steht als Nächstes an?">${esc(r.n||'')}</textarea></label></div>
+  <p class="itft">Tätigkeiten landen auch in deinem Berichtsheft.</p>
+  <button class="itbtn" data-rs>Report teilen</button>${r.sent?`<p class="itsent">Geteilt um ${new Date(r.sent).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})}</p>`:''}`;
+  B.dataset.k=k;B.querySelectorAll('.itta').forEach(itGrow)}
+ else if(itTab==='tix'){const n=it.t.filter(t=>!t.done).length;
+  const l=it.t.filter(t=>itF==='fertig'?!!t.done:!t.done).sort((a,b)=>itF==='fertig'?(b.done||0)-(a.done||0):(b.pr-a.pr)||((b.st==='arbeit')-(a.st==='arbeit'))||b.at-a.at).slice(0,itF==='fertig'?50:999);
+  B.innerHTML=`<form class="itin" id="itAdd"><input type="text" id="itIn" placeholder="Neues Ticket" autocomplete="off" aria-label="Neues Ticket"><button type="submit" aria-label="Ticket anlegen"><svg><use href="#i-plus"/></svg></button></form>
+  <div class="itseg two"><button data-if="offen" aria-pressed="${itF!=='fertig'}">Offen${n?' ('+n+')':''}</button><button data-if="fertig" aria-pressed="${itF==='fertig'}">Erledigt</button></div>
+  ${l.length?`<div class="itg">${l.map(t=>`<button class="itr${t.done?' dn':''}" data-tk="${t.id}"><span class="dot ${t.done?'dn':'p'+t.pr}"></span><span class="grow"><b>${esc(t.n)}</b><small>${[t.who,t.cat,t.done?'erledigt '+itAgo(t.done):itAgo(t.at)].filter(Boolean).map(esc).join(' · ')}</small></span>${t.st==='arbeit'&&!t.done?'<span class="tag">In Arbeit</span>':''}${chev}</button>`).join('')}</div>`:`<div class="itempty">${itF==='fertig'?'Noch nichts erledigt':'Keine offenen Tickets'}</div>`}`}
+ else{const runs=it.runs.filter(r=>!r.fin);
+  B.innerHTML=`<div class="ith" style="margin-top:0">Checklisten</div><div class="itg">${runs.map(r=>`<button class="itr" data-run="${r.id}"><span class="grow">${esc(r.n)}</span><span class="v" style="color:var(--it)">${r.d.length} von ${r.i.length}</span>${chev}</button>`).join('')}${it.cl.map(c=>`<button class="itr" data-cl="${c.id}"><span class="grow">${esc(c.n)}</span><span class="v">${c.i.length}</span>${chev}</button>`).join('')}<button class="itr itadd" data-cln>Neue Checkliste</button></div>
+  <div class="ith">Befehle</div><label class="itsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input type="search" id="itQ" placeholder="Suchen" value="${esc(itQ)}" aria-label="Befehle durchsuchen"></label>
+  <div class="itg" id="itCmds"></div><p class="itft">Tippen kopiert den Befehl. Bitte keine Passwörter oder Kundendaten speichern.</p>`;itCmdsR()}}
+function itCmdsR(){const it=IT(),ql=itQ.toLowerCase(),cs=it.cmd.filter(c=>!ql||(c.n+' '+c.c+' '+c.k).toLowerCase().includes(ql));
+ $('#itCmds').innerHTML=(cs.length?cs.map(c=>`<div class="itr cmd" data-cp="${c.id}" role="button" tabindex="0" aria-label="${esc(c.n)} kopieren"><span class="grow"><b>${esc(c.n)}</b><code>${esc(c.c)}</code></span><button class="ed" data-ce="${c.id}" aria-label="${esc(c.n)} bearbeiten">${ITINFO}</button></div>`).join(''):'<div class="itr" style="color:rgba(235,235,245,.45)">Nichts gefunden</div>')+'<button class="itr itadd" data-cn>Neuer Befehl</button>'}
 // Ticket bearbeiten
+const ITUD='<svg class="ud" viewBox="0 0 12 18" aria-hidden="true"><path d="M3 7.2 6 4.2l3 3M3 10.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function itTicket(id){const it=IT(),t=it.t.find(x=>x.id===id);if(!t)return;
- const chips=(k,list,cur,cls)=>`<div class="itchips">${list.map(([v,n])=>`<button data-${k}="${esc(String(v))}" class="${cls?cls(v):''}" aria-pressed="${cur===v}">${esc(n)}</button>`).join('')}</div>`;
- const draw=()=>{open(head('Ticket',`<button class="link" data-tdel style="color:var(--minus)">Löschen</button>`)+`<input class="edT" id="tkN" aria-label="Titel" value="${esc(t.n)}">
-  <div class="sec" style="margin-top:14px!important">Status</div><div class="grp">${chips('st',Object.entries(ITST),t.st,v=>v==='fertig'?'dn':'')}</div>
-  <div class="sec">Priorität</div><div class="grp">${chips('pr',ITPR.map((n,i)=>[i,n]),t.pr,v=>'p'+v)}</div>
-  <div class="sec">Kategorie</div><div class="grp">${chips('cat',ITCAT.map(n=>[n,n]),t.cat)}</div>
-  <div class="grp itf" style="margin-top:14px"><label><span>Gemeldet von</span><input id="tkW" value="${esc(t.who||'')}" placeholder="Name" autocomplete="off"></label><label><span>Gerät</span><input id="tkG" value="${esc(t.dev||'')}" placeholder="z. B. PC-14, Drucker 2. OG" autocomplete="off"></label></div>
-  <div class="grp" style="margin-top:12px"><div class="itlab">Notizen & Lösung</div><textarea class="itta" id="tkT" rows="4" placeholder="Was war los, was hat geholfen?">${esc(t.note||'')}</textarea></div>
-  <p class="hint">Angelegt ${new Date(t.at).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${t.done?' · erledigt '+new Date(t.done).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</p>`,e=>{
+ const opt=(list,cur)=>list.map(([v,n])=>`<option value="${esc(String(v))}"${String(cur)===String(v)?' selected':''}>${esc(n)}</option>`).join('');
+ const when=x=>new Date(x).toLocaleString('de-AT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const draw=()=>{setTimeout(()=>{const n=$('#tkN');if(n){itGrow(n);n.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();n.blur()}}}},0);open(head('Ticket',`<button class="link" data-tdel style="color:var(--minus)">Löschen</button>`)+`<textarea class="edT ittl" id="tkN" aria-label="Titel" rows="1">${esc(t.n)}</textarea>
+  <div class="grp" style="margin-top:12px"><label class="itr"><span class="grow">Status</span><select class="itsel" id="tkS">${opt(Object.entries(ITST),t.st)}</select>${ITUD}</label><label class="itr"><span class="grow">Priorität</span><select class="itsel" id="tkP">${opt(ITPR.map((n,i)=>[i,n]),t.pr)}</select>${ITUD}</label><label class="itr"><span class="grow">Kategorie</span><select class="itsel" id="tkC">${opt([['','Keine'],...ITCAT.map(n=>[n,n])],t.cat)}</select>${ITUD}</label></div>
+  <div class="grp itf" style="margin-top:20px"><label><span>Gemeldet von</span><input id="tkW" value="${esc(t.who||'')}" placeholder="Name" autocomplete="off"></label><label><span>Gerät</span><input id="tkG" value="${esc(t.dev||'')}" placeholder="z. B. PC-14" autocomplete="off"></label></div>
+  <div class="grp" style="margin-top:20px"><div class="itlab">Notizen & Lösung</div><textarea class="itta" id="tkT" rows="3" placeholder="Was war los, was hat geholfen?">${esc(t.note||'')}</textarea></div>
+  <button class="itbtn" data-tdone>${t.done?'Wieder öffnen':'Als erledigt markieren'}</button>
+  <p class="itsent">Angelegt ${when(t.at)}${t.done?' · erledigt '+when(t.done):''}</p>`,e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.matches('[data-tdel]')){const sn=snap();it.t=it.t.filter(x=>x!==t);save();close();itcR();toast('Ticket gelöscht',sn);return}
-  if(b.dataset.st){t.st=b.dataset.st;t.done=t.st==='fertig'?(t.done||now()):null;if(t.st==='fertig'&&!RM())sparks(b,'var(--it)')}
-  else if(b.dataset.pr!==undefined)t.pr=+b.dataset.pr;else if(b.dataset.cat!==undefined)t.cat=t.cat===b.dataset.cat?'':b.dataset.cat;else return;
-  save();itcR();const y=box.scrollTop;draw();box.scrollTop=y},null,e=>{const id=e.target.id;if(id==='tkN'){t.n=e.target.value.trim()||t.n}else if(id==='tkW')t.who=e.target.value.trim();else if(id==='tkG')t.dev=e.target.value.trim();else if(id==='tkT')t.note=e.target.value;else return;save();itcR()})};draw()}
+  if(b.matches('[data-tdone]')){if(t.done){t.done=null;t.st='offen'}else{t.done=now();t.st='fertig';sparks(b,'#30d158')}save();itcR();if(t.done){close();toast('Ticket erledigt')}else draw()}},
+  e=>{const id=e.target.id,v=e.target.value;if(id==='tkS'){t.st=v;t.done=v==='fertig'?(t.done||now()):null}else if(id==='tkP')t.pr=+v;else if(id==='tkC')t.cat=v;else return;save();itcR();const y=box.scrollTop;draw();box.scrollTop=y},
+  e=>{const id=e.target.id;if(id==='tkN'){itGrow(e.target);t.n=e.target.value.replace(/\s*\n\s*/g,' ').trim()||t.n}else if(id==='tkW')t.who=e.target.value.trim();else if(id==='tkG')t.dev=e.target.value.trim();else if(id==='tkT')t.note=e.target.value;else return;save();itcR()})};draw()}
 // Checkliste abarbeiten oder bearbeiten
 function itRun(r){const it=IT();const draw=pop=>{open(head(esc(r.n),`<button class="link" data-rx style="color:var(--minus)">Abbrechen</button>`)+`<p class="hint">${r.d.length} von ${r.i.length} erledigt · gestartet ${clk(r.at)}</p><div class="grp">${r.i.map((x,i)=>`<button class="cli${r.d.includes(i)?' done':''}" data-ci="${i}"><span class="chk${pop===i?' pop':''}"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg></span><span>${esc(x)}</span></button>`).join('')}</div>
   <button class="obb" data-rf style="margin-top:16px" ${r.d.length?'':'disabled'}>${r.d.length===r.i.length?'Fertig – in den Report':'Abschließen ('+r.d.length+'/'+r.i.length+')'}</button>`,e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ci!==undefined){const i=+b.dataset.ci,on=r.d.includes(i);r.d=on?r.d.filter(x=>x!==i):[...r.d,i];save();draw(on?null:i);itcR();return}
   if(b.matches('[data-rx]')){const sn=snap();it.runs=it.runs.filter(x=>x!==r);save();close();itcR();toast('Checkliste abgebrochen',sn);return}
-  if(b.matches('[data-rf]')){r.fin=now();save();close();itcR();if(r.d.length===r.i.length)celebrate(document.querySelector('#itcSt'));toast('Checkliste erledigt')}})};draw()}
+  if(b.matches('[data-rf]')){r.fin=now();save();close();itcR();if(r.d.length===r.i.length)celebrate(document.querySelector('#itcSeg'));toast('Checkliste erledigt')}})};draw()}
 function itCl(c){const it=IT();open(head('Checkliste',`<button class="link" data-cdel style="color:var(--minus)">Löschen</button>`)+`<input class="edT" id="clN" aria-label="Name" value="${esc(c.n)}" placeholder="Name"><div class="grp" style="margin-top:12px"><div class="itlab">Punkte <em>einer pro Zeile</em></div><textarea class="itta" id="clI" rows="8">${esc(c.i.join('\n'))}</textarea></div><button class="obb" data-cgo style="margin-top:16px">Jetzt abarbeiten</button>`,e=>{const b=e.target.closest('button');if(!b)return;
  if(b.matches('[data-cdel]')){const sn=snap();it.cl=it.cl.filter(x=>x!==c);save();close();itcR();toast('Checkliste gelöscht',sn)}
  else if(b.matches('[data-cgo]')){if(!c.i.length)return shake($('#clI'));const r={id:now(),n:c.n,i:[...c.i],d:[],at:now(),fin:null};it.runs.push(r);save();itcR();itRun(r)}},null,e=>{if(e.target.id==='clN')c.n=e.target.value.trim()||'Checkliste';else if(e.target.id==='clI')c.i=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);else return;save();itcR()})}
@@ -2777,7 +2775,7 @@ $('#itc').addEventListener('click',async e=>{const b=e.target.closest('button,[d
  if(b.matches('[data-ix]'))return itcClose();
  if(b.dataset.it){itTab=b.dataset.it;itcR();$('#itc').scrollTop=0;return}
  if(b.dataset.io){itOff=Math.min(0,itOff+(+b.dataset.io));itcR();return}
- if(b.matches('[data-rc],[data-rs]')){const k=$('#itcBody').dataset.k,txt=itcText(k);let ok=false;
+ if(b.matches('[data-rs]')){const k=$('#itcBody').dataset.k,txt=itcText(k);let ok=false;
   if(b.matches('[data-rs]')&&navigator.share){try{await navigator.share({title:'Daily Report',text:txt});ok=true}catch(_){return}}else ok=await itCopy(txt);
   if(ok){(it.rep[k]=it.rep[k]||{}).sent=now();save();itcR();toast(b.matches('[data-rs]')?'Daily Report geteilt':'Daily Report kopiert')}else toast('Kopieren ging nicht');return}
  if(b.dataset.if){itF=b.dataset.if;itcR();return}
@@ -2785,14 +2783,14 @@ $('#itc').addEventListener('click',async e=>{const b=e.target.closest('button,[d
  if(b.dataset.run)return itRun(it.runs.find(r=>r.id===+b.dataset.run));
  if(b.dataset.cl)return itCl(it.cl.find(c=>c.id===+b.dataset.cl));
  if(b.matches('[data-cln]')){const c={id:now(),n:'Neue Checkliste',i:[]};it.cl.push(c);save();itcR();return itCl(c)}
- if(b.dataset.ik){itK=b.dataset.ik;itcR();return}
- if(b.dataset.ce){e.stopPropagation();return itCmd(it.cmd.find(c=>c.id===+b.dataset.ce))}
+  if(b.dataset.ce){e.stopPropagation();return itCmd(it.cmd.find(c=>c.id===+b.dataset.ce))}
  if(b.matches('[data-cn]'))return itCmd(null);
  if(b.dataset.cp){const c=it.cmd.find(x=>x.id===+b.dataset.cp);if(c&&await itCopy(c.c)){b.classList.add('cp');setTimeout(()=>b.classList.remove('cp'),700);toast('Kopiert: '+c.n)}else toast('Kopieren ging nicht')}});
 $('#itc').addEventListener('keydown',e=>{const c=e.target.closest('[data-cp]');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.click()}});
 $('#itc').addEventListener('submit',e=>{if(e.target.id!=='itAdd')return;e.preventDefault();const i=$('#itIn'),v=i.value.trim();if(!v){shake(e.target);return}
- const it=IT();it.t.unshift({id:now(),n:v,st:'offen',pr:0,cat:'',who:'',dev:'',note:'',at:now(),done:null});if(itF==='fertig')itF='offen';dissolve(i);save();itcR();$('#itIn').focus({preventScroll:true})});
+ const it=IT();it.t.unshift({id:now(),n:v,st:'offen',pr:0,cat:'',who:'',dev:'',note:'',at:now(),done:null});itF='offen';dissolve(i);save();itcR();$('#itIn').focus({preventScroll:true})});
 $('#itc').addEventListener('input',e=>{const t=e.target;if(t.id==='itQ'){itQ=t.value;itCmdsR();return}
+ if(t.classList.contains('itta'))itGrow(t);
  const f=t.dataset.rf;if(!f)return;const k=$('#itcBody').dataset.k,it=IT();if(f==='bh'){const v=t.value;if(v.trim())S.bh[k]=v.slice(0,600);else delete S.bh[k]}else{(it.rep[k]=it.rep[k]||{})[f]=t.value}save()});
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))close()});
