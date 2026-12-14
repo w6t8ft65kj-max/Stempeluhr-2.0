@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Routine">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Routine</title>
+<meta name="claude:search" content="Eine persönliche Routine-App im Apple-Stil zum Abhaken der täglichen Pflege, etwa Gesicht, Haare und Zähne, getrennt nach Morgen und Abend. Man hakt Schritte ab, sieht den Fortschritt als Ring, die Woche und die Serie an vollständigen Tagen, und kann eigene Routinen mit Schritten und Wochentagen anlegen. Schwarz-weißer Liquid-Glass-Look mit milchigen Glasflächen und schwebender Tab-Leiste; ähnlich einem Habit-Tracker oder einer Skincare-Checkliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ececec,#000);--card:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));--edge:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));--ink:light-dark(#000,#fff);--mut:light-dark(rgba(0,0,0,.5),rgba(255,255,255,.5));--sep:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.1));--blue:var(--ink);--fill:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.09));--green:var(--ink);--glass:light-dark(rgba(255,255,255,.55),rgba(30,30,30,.45));--blur:blur(28px) saturate(1.5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);min-height:100vh;color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+#app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:34px;line-height:1.1;font-weight:700;margin:0;letter-spacing:-.025em}
+.sub{color:var(--mut);font-size:15px;font-weight:600;margin:0 0 2px}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+body::before{width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,light-dark(#fff,#3a3a3a),transparent 65%)}
+body::after{width:60vmax;height:60vmax;right:-25vmax;bottom:-15vmax;background:radial-gradient(circle,light-dark(#b5b5b5,#262626),transparent 65%);animation-duration:28s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+.card,.field,.seg,.danger{backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--edge),inset 0 0 0 .5px var(--edge),0 10px 30px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.5))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:18px}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 8px;border-radius:14px;min-height:44px}
+.day small{font-size:12px;color:var(--mut);font-weight:600}
+.day b{font-size:15px;font-weight:600;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.day.on b{background:var(--ink);color:var(--bg)}
+.day.today:not(.on) b{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.day:disabled{opacity:.35;cursor:default}
+.card{background:var(--card);border-radius:24px;overflow:hidden}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:20px;margin-bottom:22px}
+.hero .big{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.hero p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.streak{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;background:var(--fill);padding:5px 11px;border-radius:99px}
+.ring circle{fill:none;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+.ring text{font-weight:700;fill:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:99px;padding:4px;margin-bottom:22px}
+.seg button{padding:7px 0;border-radius:99px;font-size:14px;font-weight:600;min-height:36px;transition:background .2s}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.gh{display:flex;align-items:center;gap:10px;margin:0 4px 8px;font-size:15px;font-weight:600}
+.gh span{margin-left:auto;color:var(--mut);font-weight:500}
+.ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink);background:var(--fill);box-shadow:inset 0 0 0 .5px var(--edge);flex:none}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.list{list-style:none;margin:0 0 24px;padding:0}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;min-height:50px;position:relative}
+.row+.row::before,.list li+li .row::before{content:"";position:absolute;top:0;left:54px;right:0;border-top:.5px solid var(--sep)}
+.ck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;flex:none;transition:all .2s}
+.ck svg{width:14px;height:14px;fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:all .2s}
+.done .ck{background:var(--green);border-color:var(--green)}
+.done .ck svg{opacity:1;transform:scale(1)}
+.done .t{color:var(--mut);text-decoration:line-through}
+.empty{color:var(--mut);text-align:center;padding:30px 16px;font-size:15px}
+.note{color:var(--mut);font-size:13px;text-align:center;margin:8px 0 0}
+.rr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:11px 16px;min-height:58px;position:relative}
+.rr .tx{flex:1}.rr small{display:block;color:var(--mut);font-size:14px}
+.chev{width:9px;height:14px;fill:none;stroke:var(--mut);stroke-width:2;opacity:.6}
+.add{width:100%;padding:14px;color:var(--blue);font-weight:600;min-height:50px}
+.lbl{color:var(--mut);font-size:13px;margin:0 16px 7px;text-transform:none}
+</style>
+<main id="app"></main>
+
+<style>
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 10px 34px rgba(0,0,0,.25),inset 0 1px 0 var(--edge),inset 0 0 0 .5px var(--edge);z-index:5}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 22px;border-radius:99px;font-size:11px;font-weight:600;color:var(--ink);min-height:48px;transition:all .2s}
+.tabs button.on{color:var(--bg);background:var(--ink)}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav class="tabs" aria-label="Bereiche">
+<button data-act="tab" data-v="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Heute</button>
+<button data-act="tab" data-v="edit"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Routinen</button>
+</nav>
+
+<style>
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:9;display:none;align-items:flex-end;justify-content:center}
+.shade.open{display:flex;animation:fade .2s}
+.sheet{background:var(--glass);backdrop-filter:blur(40px) saturate(1.6);-webkit-backdrop-filter:blur(40px) saturate(1.6);box-shadow:inset 0 1px 0 var(--edge);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:8px 16px calc(28px + env(safe-area-inset-bottom));animation:up .32s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:10px 0 16px;position:sticky;top:-8px;z-index:1}
+.sh b{font-size:17px}.sh button{color:var(--blue);min-height:44px;padding:0 4px}.sh .ok{font-weight:600}
+.field{width:100%;border:0;background:var(--card);padding:14px 16px;font-size:17px;border-radius:12px;outline:none}
+.grp{margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px}
+.sw{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--card);outline:2px solid transparent}
+.sw.on{outline-color:var(--ink)}
+.ib{width:44px;height:44px;border-radius:11px;background:var(--fill);display:grid;place-items:center}
+.ib.on{background:var(--ink);color:var(--bg)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px}
+.dd button{height:40px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:600}
+.dd button.on{background:var(--ink);color:var(--bg)}
+.st{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 16px;position:relative}
+.st+.st::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.st input{flex:1;border:0;background:none;padding:10px 0;font-size:17px;outline:none}
+.del{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.del svg{width:22px;height:22px}
+.danger{width:100%;padding:14px;color:var(--ink);font-weight:600;background:var(--card);border-radius:12px;min-height:50px}
+</style>
+<div class="shade" id="shade"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Routine bearbeiten"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const ICONS={
+ face:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 10h.01M15 10h.01"/>',
+ hair:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ tooth:'<path d="M7 3.5c-2 0-3.5 1.6-3.5 4 0 3 1.5 5 2 8s1 5.5 2.5 5.5 1.5-4 4-4 2.5 4 4 4 2-2.5 2.5-5.5 2-5 2-8c0-2.4-1.5-4-3.5-4-1.7 0-3 1-5 1s-3.3-1-5-1z"/>',
+ spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ gym:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24">${ICONS[k]||ICONS.spark}</svg>`;
+const COLORS=['#ff9500','#007aff','#34c759','#af52de','#ff2d55','#5ac8fa','#ffcc00','#8e8e93'];
+const DAYS=[[1,'Mo'],[2,'Di'],[3,'Mi'],[4,'Do'],[5,'Fr'],[6,'Sa'],[0,'So']];
+const ALL=[0,1,2,3,4,5,6];
+const mk=(name,icon,color,time,steps,days=ALL)=>({id:uid(),name,icon,color,time,days,steps:steps.map(t=>({id:uid(),t}))});
+const DEF=()=>({routines:[
+ mk('Gesicht','face','#ff9500','m',['Mit lauwarmem Wasser waschen','Feuchtigkeitscreme','Sonnenschutz LSF 30']),
+ mk('Haare','hair','#af52de','m',['Leicht anfeuchten','Produkt einarbeiten','Stylen']),
+ mk('Zähne','tooth','#5ac8fa','m',['Zähne putzen']),
+ mk('Haare waschen','drop','#007aff','a',['Shampoo','Conditioner'],[1,3,5]),
+ mk('Gesicht','face','#ff2d55','a',['Gesicht reinigen','Nachtcreme']),
+ mk('Zähne','tooth','#5ac8fa','a',['Zähne putzen','Zahnseide'])
+],done:{},sample:true});
+
+const KEY='routine-app-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.routines))S=DEF();
+S.done=S.done||{};
+let ref=null,chain=Promise.resolve();
+function save(){
+ const cut=new Date();cut.setDate(cut.getDate()-120);const ck=dk(cut);
+ for(const k in S.done)if(k<ck||!S.done[k].length)delete S.done[k];
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(ref){const data=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set(data)).catch(()=>{})}
+}
+
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+let tab='today',sel=today(),seg=new Date().getHours()<14?'m':'a',draft=null;
+
+const sched=(d,t)=>S.routines.filter(r=>r.days.includes(d.getDay())&&(!t||r.time===t));
+function stats(d,t){
+ const set=new Set(S.done[dk(d)]||[]);let total=0,done=0;
+ for(const r of sched(d,t))for(const s of r.steps){total++;if(set.has(r.id+':'+s.id))done++}
+ return{total,done,p:total?done/total:0};
+}
+function streak(){
+ // shortcut: rechnet mit den heutigen Routinen auch für vergangene Tage; reicht, solange man Routinen selten ändert
+ let n=0;const d=today();
+ if(stats(d).p<1)d.setDate(d.getDate()-1);
+ for(let i=0;i<400;i++){const s=stats(d);if(s.total&&s.p<1)break;if(s.total)n++;else if(!Object.keys(S.done).some(k=>k<=dk(d)))break;d.setDate(d.getDate()-1)}
+ return n;
+}
+function ring(p,size,w,label){
+ const r=(size-w)/2,c=2*Math.PI*r;
+ return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+ <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="var(--fill)" stroke-width="${w}"/>
+ <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="var(--green)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 ${size/2} ${size/2})"/>
+ ${label?`<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${size/4.6}">${Math.round(p*100)}%</text>`:''}</svg>`;
+}
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 9 14"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg>';
+const daysTxt=r=>r.days.length===7?'Täglich':DAYS.filter(([n])=>r.days.includes(n)).map(x=>x[1]).join(' ');
+
+function viewToday(){
+ const t=today(),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));
+ const week=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+ const all=stats(sel),cur=stats(sel,seg),isT=dk(sel)===dk(t),st=streak();
+ const groups=sched(sel,seg);
+ const set=new Set(S.done[dk(sel)]||[]);
+ const title=isT?'Heute':sel.toLocaleDateString('de-AT',{weekday:'long'});
+ return `<div class="top"><div><p class="sub">${esc(sel.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'}))}</p><h1>${esc(title)}</h1></div></div>
+ <div class="week">${week.map(d=>{const s=stats(d),fut=d>t;return `<button class="day${dk(d)===dk(sel)?' on':''}${dk(d)===dk(t)?' today':''}" data-act="day" data-v="${dk(d)}" ${fut?'disabled':''} aria-label="${esc(d.toLocaleDateString('de-AT',{weekday:'long',day:'numeric'}))}"><small>${esc(d.toLocaleDateString('de-AT',{weekday:'narrow'}))}</small><b>${d.getDate()}</b>${ring(fut?0:s.p,18,3.5)}</button>`}).join('')}</div>
+ <section class="card hero">${ring(all.p,104,12,true)}<div><div class="big">${all.done} von ${all.total}</div><p>${all.total===0?'Heute ist nichts geplant.':all.p===1?'Alles erledigt. Stark.':'Schritten erledigt'}</p><span class="streak">${svg('spark').replace('<svg','<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2.2"')} Serie: ${st} ${st===1?'Tag':'Tage'}</span></div></section>
+ <div class="seg" role="tablist">${[['m','Morgen'],['a','Abend']].map(([k,l])=>{const s=stats(sel,k);return `<button role="tab" aria-selected="${seg===k}" class="${seg===k?'on':''}" data-act="seg" data-v="${k}">${l}${s.total?` · ${s.done}/${s.total}`:''}</button>`}).join('')}</div>
+ ${groups.length?groups.map(r=>{const d=r.steps.filter(s=>set.has(r.id+':'+s.id)).length;return `<h3 class="gh"><i class="ic">${svg(r.icon)}</i>${esc(r.name)}<span>${d}/${r.steps.length}</span></h3>
+ <ul class="card list">${r.steps.map(s=>`<li><button class="row${set.has(r.id+':'+s.id)?' done':''}" data-act="check" data-v="${esc(r.id+':'+s.id)}" aria-pressed="${set.has(r.id+':'+s.id)}"><span class="ck">${CHECK}</span><span class="t">${esc(s.t)}</span></button></li>`).join('')||'<li class="empty">Keine Schritte</li>'}</ul>`}).join(''):`<div class="card empty">Für ${seg==='m'?'den Morgen':'den Abend'} ist an diesem Tag nichts geplant.</div>`}
+ ${S.sample?'<p class="note">Beispiel-Routinen – unter „Routinen“ passt du sie an.</p>':''}`;
+}
+function viewEdit(){
+ return `<div class="top"><div><p class="sub">${S.routines.length} Routinen</p><h1>Routinen</h1></div></div>
+ ${[['m','Morgen'],['a','Abend']].map(([k,l])=>{const rs=S.routines.filter(r=>r.time===k);return `<p class="lbl">${l}</p><div class="card list" style="margin-bottom:24px">${rs.map(r=>`<button class="rr" data-act="open" data-v="${esc(r.id)}"><i class="ic">${svg(r.icon)}</i><span class="tx">${esc(r.name)}<small>${r.steps.length} ${r.steps.length===1?'Schritt':'Schritte'} · ${daysTxt(r)}</small></span>${CHEV}</button>`).join('')}<button class="add rr" data-act="new" data-v="${k}" style="justify-content:center">Neue Routine</button></div>`}).join('')}`;
+}
+function render(){
+ $('#app').innerHTML=tab==='today'?viewToday():viewEdit();
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+}
+
+function renderSheet(focusNew){
+ const d=draft,isNew=!S.routines.some(r=>r.id===d.id);
+ $('#sheet').innerHTML=`<div class="sh"><button data-act="cancel">Abbrechen</button><b>${isNew?'Neue Routine':'Bearbeiten'}</b><button class="ok" data-act="saveR">Fertig</button></div>
+ <div class="grp"><input class="field" id="fName" value="${esc(d.name)}" placeholder="Name, z. B. Haare" maxlength="40" aria-label="Name"></div>
+ <div class="grp"><p class="lbl">Tageszeit</p><div class="seg" style="margin:0">${[['m','Morgen'],['a','Abend']].map(([k,l])=>`<button class="${d.time===k?'on':''}" data-act="dTime" data-v="${k}">${l}</button>`).join('')}</div></div>
+ <div class="grp"><p class="lbl">Schritte</p><div class="card">${d.steps.map((s,i)=>`<div class="st"><input value="${esc(s.t)}" data-step="${i}" aria-label="Schritt ${i+1}" maxlength="80"><button class="del" data-act="delStep" data-v="${i}" aria-label="Schritt löschen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 12h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`).join('')}
+ <div class="st"><input id="fStep" placeholder="Schritt hinzufügen" maxlength="80" enterkeyhint="done" aria-label="Neuer Schritt"><button class="del" data-act="addStep" aria-label="Schritt hinzufügen" ><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="var(--ink)"/><path d="M12 7.5v9M7.5 12h9" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div></div>
+ <div class="grp"><p class="lbl">Tage</p><div class="card dd">${DAYS.map(([n,l])=>`<button class="${d.days.includes(n)?'on':''}" data-act="dDay" data-v="${n}" aria-pressed="${d.days.includes(n)}">${l}</button>`).join('')}</div></div>
+ <div class="grp"><p class="lbl">Symbol</p><div class="card chips">${Object.keys(ICONS).map(k=>`<button class="ib${d.icon===k?' on':''}" data-act="dIcon" data-v="${k}" aria-label="${k}">${svg(k)}</button>`).join('')}</div></div>
+ ${isNew?'':'<button class="danger" data-act="delR">Routine löschen</button>'}`;
+ if(focusNew)$('#fStep').focus();
+}
+function openSheet(r){draft=JSON.parse(JSON.stringify(r));$('#shade').classList.add('open');renderSheet();}
+function closeSheet(){$('#shade').classList.remove('open');draft=null}
+function addStep(){const i=$('#fStep'),t=i.value.trim();if(!t)return;draft.steps.push({id:uid(),t});renderSheet(true)}
+let armed=false;
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');
+ if(!b){if(e.target.id==='shade')closeSheet();return}
+ const a=b.dataset.act,v=b.dataset.v;
+ if(a!=='delR')armed=false;
+ if(a==='tab'){tab=v;render();scrollTo(0,0)}
+ else if(a==='day'){const [y,m,d]=v.split('-').map(Number);sel=new Date(y,m-1,d,12);render()}
+ else if(a==='seg'){seg=v;render()}
+ else if(a==='check'){const k=dk(sel),arr=S.done[k]=S.done[k]||[],i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);save();render()}
+ else if(a==='open'){openSheet(S.routines.find(r=>r.id===v))}
+ else if(a==='new'){openSheet(mk('','spark','#007aff',v,[]))}
+ else if(a==='cancel')closeSheet();
+ else if(a==='dTime'){draft.time=v;renderSheet()}
+ else if(a==='dDay'){const n=+v;draft.days=draft.days.includes(n)?draft.days.filter(x=>x!==n):[...draft.days,n];renderSheet()}
+ else if(a==='dIcon'){draft.icon=v;renderSheet()}
+ else if(a==='dColor'){draft.color=v;renderSheet()}
+ else if(a==='delStep'){draft.steps.splice(+v,1);renderSheet()}
+ else if(a==='addStep')addStep();
+ else if(a==='saveR'){
+  const pending=$('#fStep').value.trim();if(pending)draft.steps.push({id:uid(),t:pending});
+  draft.name=draft.name.trim()||'Routine';draft.steps=draft.steps.filter(s=>s.t.trim());
+  if(!draft.days.length)draft.days=[...ALL];
+  const i=S.routines.findIndex(r=>r.id===draft.id);i<0?S.routines.push(draft):S.routines[i]=draft;
+  delete S.sample;save();closeSheet();render();
+ }
+ else if(a==='delR'){
+  if(!armed){armed=true;b.textContent='Wirklich löschen?';return}
+  S.routines=S.routines.filter(r=>r.id!==draft.id);delete S.sample;save();closeSheet();render();
+ }
+});
+document.addEventListener('input',e=>{
+ if(!draft)return;
+ if(e.target.id==='fName')draft.name=e.target.value;
+ else if(e.target.dataset.step!=null)draft.steps[+e.target.dataset.step].t=e.target.value;
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.id==='fStep'){e.preventDefault();addStep()}
+ if(e.key==='Escape'&&draft)closeSheet();
+});
+
+console.assert(dk(new Date(2026,0,5))==='2026-01-05','dk');
+render();
+
+// Sync über das Claude-Konto: privat pro Person, gleiche Daten auf Handy und PC
+(async()=>{try{
+ const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+ if(!db||!u)return;
+ const id=await u.id();if(!id)return;
+ const r=db.doc('data/users/'+id+'/state');
+ const snap=await r.get();
+ if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));if(Array.isArray(d.routines)){S=d;S.done=S.done||{};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!draft)render()}}
+ ref=r;
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
