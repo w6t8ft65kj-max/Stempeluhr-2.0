@@ -783,7 +783,7 @@ html.touring #box.full{padding-bottom:210px!important}
 .frload{display:grid;place-items:center;padding:40px}.frhero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px 20px}.frhero b{font-size:19px}.frhero span{color:var(--sub);font-size:15px}.frbig{font-size:44px}
 .frme{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);margin-bottom:14px}.frme small{color:var(--sub)}
 .frme b{font:700 34px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;margin:2px 0 10px}.frme .obb{width:100%;margin:0}
-#frAdd{margin-bottom:6px}#frIn{text-transform:uppercase;letter-spacing:.12em}
+
 .row.fr{gap:12px}.row.fr b{display:block}.row.fr small{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px}
 .frav{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,#3a6cff,#7b4dff);color:#fff}
 .frdot{width:8px;height:8px;border-radius:50%;background:#636366;flex:none}.frdot.on{background:#30d158;box-shadow:0 0 6px rgba(48,209,88,.8)}.frdot.pa{background:#ff9f0a}
@@ -984,18 +984,10 @@ html:not(.wow) .h1{background:rgba(255,255,255,.25)!important}html:not(.wow) .h2
 html.noanim .wsl::before,html.noanim .wsl.on>*{animation:none}
 .need{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.need div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .need b{font-size:14px}.need .no{opacity:.4}
-.qzbtn{background:linear-gradient(135deg,#5e5ce6,#bf5af2)!important;color:#fff!important}
-.qzbar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.qzbar i{display:block;height:100%;background:linear-gradient(90deg,#3d7bff,#bf5af2);border-radius:3px;transition:width .5s}
-.qzq{font-size:21px;line-height:1.3;margin:4px 0 16px}.qzo{display:flex;flex-direction:column;gap:10px}
-.qzo button{text-align:left;padding:15px 16px;border-radius:16px;font-size:16px;line-height:1.3;color:inherit;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background .25s,box-shadow .25s,transform .15s}
-.qzo button:active{transform:scale(.98)}.qzo.done button{pointer-events:none;opacity:.55}
-.qzo button.ok{opacity:1;background:rgba(48,209,88,.22);box-shadow:inset 0 0 0 2px #30d158}.qzo button.bad{opacity:1;background:rgba(255,69,58,.2);box-shadow:inset 0 0 0 2px #ff453a;animation:qshake .35s}
-@keyframes qshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.qzex{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.4;background:rgba(255,255,255,.06)}.qzex.ok b{color:#30d158}.qzex.bad b{color:#ff453a}
 .coach{padding:4px 2px}.coachtx{margin:0;padding:14px 16px;font-size:16px;line-height:1.5}
 .banner.wrb{background:linear-gradient(120deg,rgba(61,43,214,.35),rgba(224,50,140,.3))}
 .aimembtn.on{background:rgba(48,209,88,.2)}
-.wrapcta .chev{width:14px;height:14px;flex:none}.lnk{flex-wrap:wrap}.lnk button{white-space:nowrap}#qzT{width:100%!important;max-width:none!important;text-align:left!important;font-size:16px}
+.wrapcta .chev{width:14px;height:14px;flex:none}.lnk{flex-wrap:wrap}.lnk button{white-space:nowrap}
 
 /* Start passt auf jedes iPhone: Ring wird kleiner, statt dass der Start-Knopf die Kacheln verdeckt */
 .dial{container-type:inline-size;width:min(66vw,262px,max(168px,calc(100vh - 470px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
@@ -1268,8 +1260,6 @@ button.hcard>.grow:not(:has(*)){white-space:nowrap;overflow:hidden;text-overflow
 /* 10 Erfolg und Fehler in Tönen der eigenen Palette */
 .due.late{color:var(--bad)}
 html[data-acc=schwarz] .due.late{color:#f5f5f7}
-.qzo button.ok{background:color-mix(in srgb,var(--ok) 22%,transparent)!important;box-shadow:inset 0 0 0 2px var(--ok)!important}
-.qzo button.bad{background:color-mix(in srgb,var(--bad) 20%,transparent)!important;box-shadow:inset 0 0 0 2px var(--bad)!important;animation:shk .42s linear}
 
 /* 11 Fokusring bleibt (nur bei Tastatur sichtbar, außer in Eingabefeldern) */
 :focus-visible{outline:2px solid rgba(235,235,245,.8)!important;outline-offset:2px}
@@ -1296,7 +1286,7 @@ html:not(.wow) .go.run{box-shadow:0 2px 2px rgba(120,20,16,.3),0 8px 8px rgba(12
 html:not(.wow) .go.pz{box-shadow:0 2px 2px rgba(60,30,150,.3),0 8px 8px rgba(60,30,150,.25),0 18px 30px -6px rgba(60,30,150,.45)}
 
 /* 17 Anführungszeichen hängen vor der Kante */
-p,.hint,.msg span,.wni span,.wnl span,.empty,.frhero span,.nrow span,.hcard,.qzq{hanging-punctuation:first}
+p,.hint,.msg span,.wni span,.wnl span,.empty,.frhero span,.nrow span,.hcard{hanging-punctuation:first}
 
 /* ---------- Übergänge ---------- */
 /* 1 3D-Neigung mit Lichtfleck unter dem Finger */
@@ -1360,7 +1350,7 @@ html[data-acc=schwarz] .toast .okb{background:#f5f5f7}html[data-acc=schwarz] .to
 .skel div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.04)}
 .skel i{flex:none;width:40px;height:40px;border-radius:50%}.skel b,.skel s{display:block;height:11px;border-radius:6px}.skel b{width:46%}.skel s{width:72%;margin-top:8px;height:9px}
 .skel i,.skel b,.skel s{background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.07) 38%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.06) 70%) 0 0/300% 100%;animation:shim 1.6s linear infinite}
-#frBody>*:not(.skel){animation:rvl .45s var(--eo) both}
+
 .msg.rv>*{animation:rvl .42s var(--eo) both}
 @keyframes rvl{from{opacity:0;filter:blur(5px);transform:translateY(4px)}}
 
@@ -1525,58 +1515,71 @@ html.itcon #aibtn{visibility:hidden}
 .itr{min-height:49px}
 .fl{padding-top:8px;padding-bottom:8px;margin-top:-6px;margin-bottom:6px}
 /* ===== Ankündigung: bald im App Store (Promo-Edit) ===== */
-.asx{position:fixed;inset:0;z-index:81;background:#05050a;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .3s;font-family:inherit}
+.asx{position:fixed;inset:0;z-index:81;background:#000;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .4s;font-family:inherit;--c1:#2a2a40;--c2:#151520}
 html.pwa .asx{min-height:100vh}
-.asx.on{opacity:1}.asx.off{opacity:0;transition:opacity .35s}
-.asbg{position:absolute;inset:-20%;background:radial-gradient(45% 35% at 50% 50%,var(--g1,rgba(120,40,40,.55)),transparent 70%);transition:background 1s ease}
-.asx[data-s="0"]{--g1:rgba(150,30,40,.5)}.asx[data-s="1"]{--g1:rgba(255,255,255,.18)}.asx[data-s="2"]{--g1:rgba(90,90,110,.45)}
-.asx[data-s="3"]{--g1:rgba(94,92,230,.55)}.asx[data-s="4"]{--g1:rgba(48,160,120,.5)}.asx[data-s="5"]{--g1:rgba(191,90,242,.5)}.asx[data-s="6"]{--g1:rgba(70,90,230,.5)}
-.assc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 64px) 24px calc(env(safe-area-inset-bottom) + 30px);text-align:center;opacity:0;pointer-events:none}
-.assc.on{opacity:1;pointer-events:auto}
-.assc h3{margin:0;font-size:clamp(24px,7vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.assc h4{margin:8px 0 0;font-size:clamp(30px,9vw,40px);font-weight:900;letter-spacing:-.03em;color:#ff453a}
-.assc p{margin:6px 0 0;font-size:17px;color:rgba(235,235,245,.65)}
-.assc.on h3,.assc.on h4,.assc.on>p{animation:asup .5s cubic-bezier(.32,.72,0,1) both}.assc.on h4{animation-delay:.25s}.assc.on>p{animation-delay:.12s}
-@keyframes asup{from{opacity:0;transform:translateY(16px)}}
-/* gestapelte Glas-Kacheln */
-.asstk{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px;perspective:700px}
-.asstk i{display:grid;place-items:center;width:96px;height:96px;border-radius:24px;font-style:normal;font-size:46px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 0 30px rgba(255,69,58,.35),0 14px 30px rgba(0,0,0,.5);transform:rotateX(18deg)}
-.assc.on .asstk i{animation:asdrop .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.35s + var(--i)*.28s)}
-@keyframes asdrop{from{opacity:0;transform:translateY(-140px) rotateX(18deg) scale(.7)}}
-.assc.col .asstk i{animation:ascol .45s cubic-bezier(.55,0,.85,.4) both!important;animation-delay:calc(var(--i)*.05s)!important}
-@keyframes ascol{to{opacity:0;transform:translateY(calc((1 - var(--i))*106px)) scale(.4)}}
-.asflash{position:absolute;left:50%;top:55%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;box-shadow:0 0 60px 30px #fff,0 0 160px 90px rgba(255,255,255,.5);opacity:0}
-.assc.col .asflash{animation:asfls .7s ease-out .3s both}
-@keyframes asfls{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(4)}}
-/* Logo */
-.aslogo{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;align-items:center}
-.aslogo div{display:flex;align-items:center;gap:14px}
-.aslogo img{width:78px;height:78px;border-radius:19px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 40px rgba(94,92,230,.5)}
-.aslogo b{font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.04em}
-.aslogo span{margin-top:14px;font-size:20px;font-weight:700}.aslogo span em{font-style:normal;color:#ff453a}
-.assc.on .aslogo img{animation:aslg .8s cubic-bezier(.34,1.56,.64,1) both}
-.assc.on .aslogo b{animation:aslb .6s cubic-bezier(.32,.72,0,1) .25s both}
-.assc.on .aslogo span{animation:asup .5s cubic-bezier(.32,.72,0,1) .7s both}
-@keyframes aslg{from{opacity:0;transform:scale(.3) rotate(-120deg)}}
-@keyframes aslb{from{opacity:0;transform:translateX(-24px);letter-spacing:.2em}}
-/* Handy mit Screenshot, kippt in 3D */
-.asph{margin-top:22px;width:min(58vw,250px);aspect-ratio:9/19.3;border-radius:38px;padding:8px;background:#0b0b10;box-shadow:0 0 0 1.5px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6),0 0 80px var(--g1);transform:perspective(900px) rotateY(var(--ry,-18deg)) rotateX(6deg)}
-.asph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
-.assc.on .asph{animation:asph 1.9s cubic-bezier(.32,.72,0,1) both}
-@keyframes asph{from{opacity:0;transform:perspective(900px) translateY(120px) rotateY(calc(var(--ry,-18deg)*-1.6)) rotateX(24deg) scale(.85)}to{opacity:1;transform:perspective(900px) rotateY(var(--ry,-18deg)) rotateX(6deg)}}
-/* Schluss */
-.asend .aslogo{margin-top:auto;margin-bottom:0}
-.asend small{margin-top:18px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a5a4ff}
-.astg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;max-width:340px}
-.astg span{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18);font-size:15px;font-weight:600}
-.asend button{margin-top:auto;width:min(100%,320px);height:54px;border-radius:16px;background:#fff;color:#000;font-size:18px;font-weight:700}
-.asend.on small{animation:asup .5s cubic-bezier(.32,.72,0,1) .5s both}
-.asend.on .astg span{animation:asup .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.7s + var(--i)*.07s)}
-.asend.on button{animation:asup .5s cubic-bezier(.32,.72,0,1) 1.4s both}
-.asx.sh{animation:assh .3s linear}
-@keyframes assh{0%,100%{transform:none}20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
-@media (prefers-reduced-motion:reduce){.asx *{animation:none!important}}
-html.noanim .asx *{animation:none!important}
+.asx.on{opacity:1}.asx.off{opacity:0;transform:scale(1.04);transition:opacity .4s,transform .5s cubic-bezier(.32,.72,0,1)}
+.asx[data-s="1"]{--c1:#3b2a8a;--c2:#0d3a5c}.asx[data-s="2"]{--c1:#123d6b;--c2:#3a1f6b}.asx[data-s="3"]{--c1:#4a2370;--c2:#123f5a}
+.asbg{position:absolute;inset:0;pointer-events:none}
+.asbg i{position:absolute;width:120vmax;height:120vmax;left:50%;top:50%;margin:-60vmax;border-radius:50%;background:radial-gradient(closest-side,currentColor,transparent);opacity:.55;transition:color 1.2s ease;animation:asdr 14s ease-in-out infinite alternate}
+.asbg i:first-child{color:var(--c1);transform:translate(-22%,-28%)}.asbg i:last-child{color:var(--c2);transform:translate(24%,30%);animation-delay:-7s}
+@keyframes asdr{50%{translate:6% -5%}100%{translate:-5% 7%}}
+.asprog{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:20px;right:20px;display:flex;gap:5px;z-index:2}
+.asprog i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.asprog b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform linear}
+.asprog b.asf{transform:none}
+.assc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 48px) 28px calc(env(safe-area-inset-bottom) + 28px);text-align:center;opacity:0;transform:scale(.97);pointer-events:none;transition:opacity .55s ease,transform .8s cubic-bezier(.32,.72,0,1)}
+.assc.on{opacity:1;transform:none;pointer-events:auto}
+.assc.past{transform:scale(1.06)}
+.asw{display:inline-block;white-space:pre}
+.assc.on .asw{animation:asw .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes asw{from{opacity:0;filter:blur(14px);transform:translateY(.4em)}}
+.asbig{margin:0;font-size:clamp(40px,13vw,58px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.asmut{color:rgba(235,235,245,.6);font-weight:600;font-size:19px;letter-spacing:-.01em;margin:14px 0 0}
+.asst{display:flex;flex-direction:column;gap:4px}
+.asst>span{position:relative;align-self:center;transition:color .5s ease .2s}
+.asst>span::after{content:"";position:absolute;left:-4%;right:-4%;top:54%;height:5px;border-radius:3px;background:#ff453a;transform:scaleX(0);transform-origin:left}
+.assc.on.ascx .asst>span{color:rgba(255,255,255,.3)}
+.assc.on.ascx .asst>span::after{animation:asx .45s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--i)*.12s)}
+@keyframes asx{to{transform:none}}
+.asno{margin-top:26px;font-size:22px;font-weight:700;opacity:0}
+.assc.on.ascx .asno{animation:asw .7s cubic-bezier(.2,.8,.2,1) .45s both;opacity:1}
+.asico{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.asico img{width:100%;height:100%;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 20px 60px rgba(120,110,255,.55)}
+.asico::before,.asico::after{content:"";position:absolute;inset:-14px;border-radius:38px;border:2px solid rgba(255,255,255,.85);opacity:0}
+.assc.on .asico img{animation:asic 1s cubic-bezier(.34,1.4,.64,1) .1s both}
+.assc.on .asico::before{animation:aswv 1.1s cubic-bezier(.2,.8,.2,1) .35s both}.assc.on .asico::after{animation:aswv 1.3s cubic-bezier(.2,.8,.2,1) .55s both}
+@keyframes asic{from{opacity:0;transform:scale(.4);filter:blur(16px)}}
+@keyframes aswv{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(2.1)}}
+.asname{margin:26px 0 0;font-size:clamp(38px,11vw,50px);font-weight:800;letter-spacing:-.045em}
+.assc.on .asname{animation:asnm 1s cubic-bezier(.2,.8,.2,1) .45s both}
+@keyframes asnm{from{opacity:0;letter-spacing:.25em;filter:blur(12px)}}
+.asphw{perspective:1100px;margin-top:26px}
+.asph{position:relative;width:min(56vw,232px);aspect-ratio:9/19.3;border-radius:40px;padding:7px;background:linear-gradient(160deg,#2c2c34,#0b0b10 40%);box-shadow:0 0 0 1px rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(0,0,0,.7),0 0 90px rgba(120,110,255,.25);transform-style:preserve-3d}
+.assc.on .asph{animation:asin 1.1s cubic-bezier(.2,.8,.2,1) both,asfl 6s ease-in-out 1.1s infinite alternate}
+@keyframes asin{from{opacity:0;transform:translateY(90px) rotateX(28deg) scale(.88)}}
+@keyframes asfl{from{transform:rotateY(-9deg) rotateX(4deg)}to{transform:rotateY(9deg) rotateX(2deg)}}
+.asscr{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#000}
+.asscr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.08);transition:opacity .6s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.asscr img.on{opacity:1;transform:none}
+.asscr::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%)}
+.asscr.asgo::after{animation:assw .9s ease both}
+@keyframes assw{to{transform:translateX(120%)}}
+.ascap{position:relative;height:1.1em;width:100%;font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-.04em}
+.ascap>span{position:absolute;left:0;right:0;top:0;opacity:0}
+.ascap>span.on{opacity:1}
+.ascap>span.on .asw{animation:asw .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.ascap+.asmut{margin-top:8px;min-height:1.3em}
+.asend{justify-content:flex-start}
+.asend .asico{width:76px;height:76px;margin-top:auto}.asend .asico img{border-radius:18px}
+.asend .asbig{margin-top:22px}
+.asend .asbig em{font-style:normal;color:#5e9bff}
+.astg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;max-width:400px}
+.astg span{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.12);font-size:15px;font-weight:600}
+.asend.on .astg span{animation:asw .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1s + var(--i)*.08s)}
+.asend button{margin-top:auto;width:min(100%,340px);height:54px;border-radius:16px;background:#fff;color:#000;font-size:18px;font-weight:700;transition:transform .2s}
+.asend button:active{transform:scale(.97)}
+.asend.on button{animation:asw .6s cubic-bezier(.2,.8,.2,1) 1.6s both}
+@media (prefers-reduced-motion:reduce){.asx *,.asx *::before,.asx *::after{animation:none!important;transition:none!important}}
 html.lock .toast{visibility:hidden}
 </style>
 </head>
@@ -1791,7 +1794,7 @@ async function sync(){if(!AU||AU.pick||syBusy)return;if(!navigator.onLine){syErr
   if(AU){AU.last=Date.now();auSave()}syErr=''}catch(e){syErr=e.message==='login'?'Bitte neu anmelden':navigator.onLine?'Sync fehlgeschlagen':'Offline – wird nachgeholt'}
  finally{syBusy=false;updSync()}
  if(AU&&!syErr&&!AU.pick){const me=(S.devices||{})[DID];if(!me||Date.now()-me.last>30*M){S.devices={...(S.devices||{}),[DID]:{n:devName(),last:Date.now()}};try{localStorage.setItem(KEY,JSON.stringify(S));await cloud.put()}catch(e){}}}}
-function queueSync(){frQ();if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
+function queueSync(){if(!AU)return;clearTimeout(syT);syT=setTimeout(sync,1500)}
 const ago=t=>{const m=Math.round((Date.now()-t)/M);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
 const syncLbl=()=>syBusy?'Wird synchronisiert …':!AU?'Nicht angemeldet':AU.pick?'Auswahl offen':syErr||(AU.last?'Synchronisiert '+ago(AU.last):'Wird synchronisiert …');
 function updSync(){const el=$('#syncLbl');if(el){el.textContent=syncLbl();el.classList.toggle('shim',!!syBusy)}const c=$('#cSt');if(c){c.querySelector('span').textContent=syncLbl();c.className='kst '+(syBusy?'busy':syErr?'err':'ok')}}
@@ -2180,7 +2183,6 @@ function rSetup(){
   ${navR('i-palm','Urlaub',urlaub().rest+' Tage übrig','data-act="urlaub"')}
  </div>
  <div class="sec">Extras</div><div class="grp"><div id="lehrRow">${row('i-list','#ff9f0a','Lehrlings-Modus',`<label class="sw"><input type="checkbox" id="lehrTog" ${LM()?'checked':''} aria-label="Lehrlings-Modus"><i></i></label>`,'Berufsschule, Noten und Tests')}</div>
-  ${navR('i-share','Freunde',frGet().on?'':'Neu','id="frBtn"')}
   ${navR('i-paint','Personalisierung',esc(BG[S.look.bg]||''),'data-set="look"')}
  </div>
  <div class="sec">Daten</div><div class="grp">
@@ -2208,10 +2210,10 @@ const FAQ=[
  {q:'Ich habe etwas gelöscht – geht das zurück?',a:'Ja, direkt nach dem Löschen erscheint oben „Rückgängig“. Ein paar Sekunden lang kannst du alles zurückholen.',k:['geloescht','loeschen','rueckgaengig','zurueck','versehentlich','weg'],act:''},
  {q:'Wie installiere ich die App am iPhone?',a:'Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Danach immer über das Icon starten.',k:['installieren','homescreen','home','bildschirm','icon','safari','herunterladen','iphone'],act:''},
  {q:'Bekomme ich Updates automatisch?',a:'Ja. Neue Versionen kommen beim nächsten Öffnen von selbst, deine Daten bleiben erhalten.',k:['update','updates','version','aktualisieren','neuigkeiten','neu'],act:'news'}];
-const ACT={tag:['Heute öffnen',()=>{ptab='tag';rPlaner();setTimeout(()=>pointAt($('#hTl'),false),500)}],hki:['KI-Planung',()=>{ptab='tag';rPlaner();setTimeout(()=>pointAt($('#hKI'),false),500)}],stat:['Statistik',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('#hmap'),false),450)}],wrap:['Rückblick',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('[data-wrap]'),false),450)}],quiz:['Lern-Quiz',()=>quizSheet()],wr:['Wochen-Rückblick',()=>weekReview()],tts:['Vorlesen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('[data-tts]')||$('#box [data-act2=cloud]'),false),450)}],mem:['Gedächtnis',()=>memSheet()],aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
+const ACT={tag:['Heute öffnen',()=>{ptab='tag';rPlaner();setTimeout(()=>pointAt($('#hTl'),false),500)}],hki:['KI-Planung',()=>{ptab='tag';rPlaner();setTimeout(()=>pointAt($('#hKI'),false),500)}],stat:['Statistik',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('#hmap'),false),450)}],wrap:['Rückblick',()=>{if(!$('#hmap'))statSheet();setTimeout(()=>pointAt($('[data-wrap]'),false),450)}],wr:['Wochen-Rückblick',()=>weekReview()],mem:['Gedächtnis',()=>memSheet()],aimic:['Mikrofon zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiMic')||$('#box [data-act2=cloud]'),false),450)}],
  aicam:['Kamera zeigen',()=>{if(!$('#chat'))openFaq();setTimeout(()=>pointAt($('#aiCam')||$('#box [data-act2=cloud]'),false),450)}],
  bhai:['Berichtsheft öffnen',()=>{if(!$('[data-bhai]'))bhSheet(0);setTimeout(()=>pointAt($('[data-bhai]'),false),450)}],
- fr:['Freunde öffnen',()=>{if(!$('#frBody')&&$('#box .sh h3')?.textContent!=='Freunde')frSheet()}],todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
+ todos:['To-dos öffnen',()=>{close();ptab='todo';go('planer')}],notizen:['Notizen öffnen',()=>{close();ptab='notiz';go('planer')}],monat:['Monat öffnen',()=>{close();go('monat')}],start:['Zur Startseite',()=>{close();go('start')}],heute:['Heute öffnen',()=>openDay(dk(now()))],woche:['Woche öffnen',()=>{close();go('woche')}],
  schule:['Zur Schule',()=>{close();ptab='schule';go('planer')}],saldo:['Gleitzeit öffnen',()=>saldoSheet()],rechner:['Gleitzeit-Rechner',()=>calcSheet()],cloud:['Konto & Sync',()=>cloudSheet()],notify:['Mitteilungen',()=>notifySheet()],faq:['Hilfe öffnen',()=>openFaq()],bh:['Berichtsheft öffnen',()=>bhSheet(wOff)],lehr:['Einstellungen öffnen',()=>{const r=$('#lehrRow');if(r){r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}}],gym:['Gym öffnen',()=>gymOpen()],types:['Abwesenheitstypen',()=>openSheet('types')],
  'set:pausen':['Pausen einstellen',()=>openSet('pausen')],'set:arbeit':['Arbeitszeit öffnen',()=>openSet('arbeit')],'set:daten':['Backup öffnen',()=>openSet('daten')],'set:look':['Darstellung öffnen',()=>openSet('look')],news:['Was ist neu',()=>{close();setTimeout(openNews,300)}]};
 const STOP=new Set('ich du er sie es wir ihr man mein meine meinen mich mir dein wie was wann warum wer welche kann koennen muss soll will habe hab hat haben ist bin sind war wird werden der die das den dem des ein eine einen einem und oder aber mit von zu zum zur im in am an auf fuer bei aus nicht kein keine noch schon mal bitte gibt geht gehts machen mache mach macht tun eigentlich so da dann wenn ob aendern aendere einstellen eintragen trage funktioniert finde sehe zeigen hilfe frage brauche'.split(' '));
@@ -2289,11 +2291,11 @@ function openFaq(){
     else t.innerHTML=`<span>Hm, dazu weiß ich leider nichts.${AU?' Vielleicht hilft dir eins davon:':' Mit Konto beantwortet dir die KI auch freie Fragen.'}</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}${(r.length?r:FAQ.map((_,i)=>[0,i])).slice(0,3).map(([,i])=>`<button class="chip" data-fq="${i}">${FAQ[i].q}</button>`).join('')}`}
    ($('#chat')||{}).scrollTop=1e6},500+Math.random()*300)};
  const sug=[run()?'Wann hab ich Feierabend?':'Einstempeln','Wie steht meine Gleitzeit?','Was muss ich noch machen?',...(LM()?['Wann ist mein nächster Test?']:[]),'Wie viel hab ich diese Woche gearbeitet?','Wie viel Urlaub hab ich noch?','Ich hab vergessen zu stempeln'];
- open(`<div class="grab"></div><div class="aihead"><span class="aiav"><svg width="20" height="20"><use href="#i-spark"/></svg></span><div class="grow"><h3>Assistent</h3><small>${AU?'<i class="aion"></i>KI · kennt deine Zeiten, Noten und To-dos':'Hilfe · für KI-Antworten anmelden'}</small></div>${AU?`<button class="aimembtn${ttsOn()?' on':''}" data-tts aria-label="Vorlesen">${ttsOn()?'🔊':'🔈'}</button><button class="aimembtn" data-act2="mem" aria-label="Gedächtnis">🧠<b>${(S.aimem||[]).length||''}</b></button>`:''}</div>
+ open(`<div class="grab"></div><div class="aihead"><span class="aiav"><svg width="20" height="20"><use href="#i-spark"/></svg></span><div class="grow"><h3>Assistent</h3><small>${AU?'<i class="aion"></i>KI · kennt deine Zeiten, Noten und To-dos':'Hilfe · für KI-Antworten anmelden'}</small></div>${AU?`<button class="aimembtn" data-act2="mem" aria-label="Gedächtnis">🧠<b>${(S.aimem||[]).length||''}</b></button>`:''}</div>
  <div class="chat" id="chat"><div class="msg bot"><b>Hallo${S.profile.name?' '+esc(S.profile.name):''}.</b><span>Ich beantworte Fragen zu deinen Zeiten und erledige Dinge für dich – zum Beispiel einstempeln, eine Pause starten oder ein To-do anlegen.</span>${AU?'':'<button class="msgact" data-act2="cloud">Mit Google anmelden →</button>'}</div></div>
  <div class="sugg aisugg">${sug.slice(0,5).map(s=>`<button class="chip" data-sq="${esc(s)}">${s}</button>`).join('')}</div>
  <form class="ask" id="ask">${AU?'<button class="sbtn aitool" type="button" id="aiCam" aria-label="Foto"><svg width="20" height="20"><use href="#i-cam"/></svg></button><input type="file" accept="image/*" id="aiPic" hidden>':''}<input id="askIn" type="text" placeholder="Nachricht an den Assistenten" autocomplete="off" enterkeyhint="send" aria-label="Nachricht"><button class="sbtn aisend" type="submit" aria-label="Senden"><svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#i-right"/></svg></button>${AU?'<button class="sbtn aitool aimic" type="button" id="aiMic" aria-label="Gedrückt halten zum Sprechen"><svg width="20" height="20"><use href="#i-mic"/></svg></button>':''}</form>`,
- e=>{const t=e.target;if(t.closest('[data-tts]'))return ttsToggle(t.closest('[data-tts]'));const u=t.closest('[data-aiundo]');if(u){S=JSON.parse(AIU[+u.dataset.aiundo]);save();applyLook();render();u.parentNode.innerHTML='<div>↩️ Rückgängig gemacht</div>';return}
+ e=>{const t=e.target;const u=t.closest('[data-aiundo]');if(u){S=JSON.parse(AIU[+u.dataset.aiundo]);save();applyLook();render();u.parentNode.innerHTML='<div>↩️ Rückgängig gemacht</div>';return}
   if(t.closest('[data-pimp]')&&pend){const k=new Set([...t.closest('.aipick').querySelectorAll('input:checked')].map(x=>x.dataset.pk)),n=photoImport(pend,k);pend=null;t.closest('.aipick').innerHTML=`<div>✅ ${n} ${n===1?'Eintrag':'Einträge'} übernommen</div>`;return}
   if(t.closest('#aiCam'))return $('#aiPic').click();const sq=t.closest('[data-sq]');if(sq)return ask(sq.dataset.sq);const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;say('me',esc(FAQ[i].q));say('bot',answer(i));return}
   const a=t.closest('[data-act2]');if(a&&ACT[a.dataset.act2])ACT[a.dataset.act2][1]()});
@@ -2349,7 +2351,7 @@ function memApply(o){const M=S.aimem||(S.aimem=[]),out=[],key=t=>t.toLowerCase()
  (Array.isArray(o.forget)?o.forget:[]).forEach(f=>{const k=key(String(f));const i=M.findIndex(m=>key(m.t)===k||k&&key(m.t).includes(k));if(i>-1){out.push('🗑️ Vergessen: '+esc(M[i].t));M.splice(i,1)}});
  (Array.isArray(o.remember)?o.remember:[]).slice(0,5).forEach(r=>{const t=String(r||'').trim().slice(0,200);if(t&&!M.some(m=>key(m.t)===key(t))){M.push({id:now()+M.length,t,at:now()});out.push('🧠 Gemerkt: '+esc(t))}});
  if(M.length>60)M.splice(0,M.length-60);if(out.length)save();return out}
-const AIU=[],actHtml=o=>{const sn=snap(),done=doActs(o.actions),mem=memApply(o);ttsSay(o.say);if(done.length)AIU.push(sn);return'<span class="ai">'+esc(o.say||'Erledigt.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+(mem.length?`<div class="aimem">${mem.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-act2="mem">Gedächtnis ansehen</button></div>`:'')+(done.length?`<div class="aidone">${done.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-aiundo="${AIU.length-1}">Rückgängig</button></div>`:'')};
+const AIU=[],actHtml=o=>{const sn=snap(),done=doActs(o.actions),mem=memApply(o);if(done.length)AIU.push(sn);return'<span class="ai">'+esc(o.say||'Erledigt.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+'</span>'+(mem.length?`<div class="aimem">${mem.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-act2="mem">Gedächtnis ansehen</button></div>`:'')+(done.length?`<div class="aidone">${done.map(x=>`<div>${x}</div>`).join('')}<button class="msgact" data-aiundo="${AIU.length-1}">Rückgängig</button></div>`:'')};
 // Foto → Vorschau → übernehmen
 function photoHtml(r){const L=[];(r.exams||[]).forEach((x,i)=>okD(x.date)&&L.push(['e',i,`📚 ${esc(x.examType||'Test')} ${esc(x.subject||'')} · ${x.date}${x.text?' – '+esc(x.text):''}`]));
  (r.grades||[]).forEach((x,i)=>(x.grade||x.pct!=null)&&L.push(['g',i,`🎓 ${esc(x.subject||'')} · Note ${x.grade||pctToG(+x.pct)}${x.pct!=null?' ('+Math.round(x.pct)+' %)':''}`]));
@@ -2372,46 +2374,6 @@ async function bhAI(btn){if(!AU)return toast('Für die KI bitte zuerst anmelden'
  try{const r=await aiCall('bh',{ctx:bhCtx(m)});let n=0;Object.entries(r.days||{}).forEach(([k,v])=>{const d=(new Date(k+'T12:00')-m)/D;if(okD(k)&&d>=0&&d<5&&!S.bh[k]&&String(v).trim()){S.bh[k]=String(v).trim().slice(0,600);n++}});
   if(n){save();bhSheet(bOff);toast(n+(n>1?' Tage':' Tag')+' ausgefüllt',sn)}else{toast('Keine leeren Tage mit genug Infos – schreib Notizen oder Projekte dazu');btn.disabled=false;btn.classList.remove('busy');btn.innerHTML='✨ Mit KI ausfüllen'}}
  catch(e){toast(e.message==='login'?'Bitte neu anmelden':'KI: '+e.message);btn.disabled=false;btn.classList.remove('busy');btn.innerHTML='✨ Mit KI ausfüllen'}}
-// Freunde
-const FRK=KEY+'-fr',frGet=()=>{try{return JSON.parse(localStorage.getItem(FRK))||{}}catch(e){return{}}},frSet=o=>{try{localStorage.setItem(FRK,JSON.stringify({...frGet(),...o}))}catch(e){}};
-const FRC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',frCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(b=>FRC[b%32]).join(''),frName=()=>(S.profile.name||(AU&&AU.name)||'Ich').trim().slice(0,30);
-function frStatus(){const r=run(),p=r&&r.p.find(p=>!p.e);return{st:r?p?'pause':'work':'off',since:r?p?p.s:r.s:Math.max(0,...S.entries.map(e=>e.e||0)),today:work(dk(now())),gym:S.gym.on?gymWeek(0):null,goal:S.gym.goal,wk:dk(weekStart(0))}}
-let frT;function frQ(){if(!AU||!frGet().on)return;clearTimeout(frT);frT=setTimeout(frPush,2500)}
-async function frPush(){const f=frGet();if(!AU||!f.on)return;try{await sbF('/rest/v1/profiles?user_id=eq.'+AU.id,{method:'PATCH',body:JSON.stringify({name:frName(),status:f.share===false?null:frStatus(),updated_at:new Date().toISOString()})})}catch(e){}}
-async function frMe(create){let[p]=await sbF('/rest/v1/profiles?user_id=eq.'+AU.id+'&select=code,name')||[];if(p||!create)return p;
- for(let i=0;i<4;i++){try{[p]=await sbF('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({user_id:AU.id,name:frName(),code:frCode(),status:frStatus()})});return p}catch(e){if(e.status!==409)throw e}}throw new Error('Bitte nochmal versuchen')}
-async function frList(){const fs=await sbF('/rest/v1/friends?select=b')||[];return fs.length?sbF('/rest/v1/profiles?select=user_id,name,status,updated_at&user_id=in.('+fs.map(f=>f.b).join(',')+')'):[]}
-async function frAdd(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen'),false;
- try{const r=await sbF('/rest/v1/rpc/add_friend',{method:'POST',body:JSON.stringify({c})});toast((r&&r.name||'Freund')+' hinzugefügt');return true}catch(e){toast(e.message);return false}}
-const frAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
-function frLine(p){const s=p.status,up=Date.parse(p.updated_at)||0,old=Date.now()-up>14*36e5;if(!s)return'<i class="frdot"></i>Status privat';
- if(!old&&s.st==='work')return`<i class="frdot on"></i>Arbeitet seit ${clk(s.since)} · ${hm(s.today)} Std. heute`;
- if(!old&&s.st==='pause')return`<i class="frdot pa"></i>Pause seit ${clk(s.since)}`;
- return`<i class="frdot"></i>${!old&&s.since&&dk(s.since)===dk(now())?'Feierabend seit '+clk(s.since):'Zuletzt aktiv '+frAgo(up)}`}
-async function frSheet(){
- if(!AU){open(head('Freunde')+`<div class="frhero"><span class="frbig">👋</span><b>Sieh, wann deine Freunde arbeiten</b><span>Für den Freunde-Modus brauchst du ein Konto – deine Freunde auch.</span></div><button class="obb" data-act2="cloud">Mit Google anmelden</button>`,e=>{if(e.target.closest('[data-act2]'))ACT.cloud[1]()});return}
- open(head('Freunde')+'<div id="frBody"><div class="skel" aria-label="Lädt">'+'<div><i></i><span style="flex:1"><b></b><s></s></span></div>'.repeat(3)+'</div></div>',async e=>{const t=e.target;
-  if(t.closest('[data-frstart]')){t.closest('button').disabled=true;try{await frMe(true);frSet({on:true,share:true});draw()}catch(err){toast(err.message)}return}
-  if(t.closest('[data-frinv]')){const c=frGet().code,u=location.origin+location.pathname+'?f='+c,tx='Füg mich in der Stempeluhr als Freund hinzu – Code '+c;
-   if(navigator.share)navigator.share({title:'Stempeluhr',text:tx,url:u}).catch(()=>{});else{try{await navigator.clipboard.writeText(tx+'\n'+u);toast('Link kopiert')}catch(err){toast('Code: '+c)}}return}
-  const sh=t.closest('[data-frsh]');if(sh){frSet({share:sh.checked});frPush();return}
-  const x=t.closest('[data-frx]');if(x){if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent='Entfernen?';return}
-   try{await sbF('/rest/v1/rpc/remove_friend',{method:'POST',body:JSON.stringify({other:x.dataset.frx})});toast('Entfernt');draw()}catch(err){toast(err.message)}}});
- box.onsubmit=async e=>{if(e.target.id!=='frAdd')return;e.preventDefault();const i=$('#frIn');if(await frAdd(i.value)){dissolve(i);draw()}else shake($('#frAdd'))};
- const draw=async()=>{const b=$('#frBody');if(!b)return;try{
-  const me=await frMe(false);if(!me){b.innerHTML=`<div class="frhero"><span class="frbig">🤝</span><b>Freunde-Modus</b><span>Sieh live, wer gerade arbeitet, Pause macht oder Feierabend hat – und wer diese Woche am öftesten im Gym war.</span></div><button class="obb" data-frstart>Freunde-Modus starten</button><p class="hint" style="text-align:center">Freunde sehen deinen Namen, deinen Status, deine Stunden heute und deine Gym-Woche. Sonst nichts.</p>`;return}
-  frSet({on:true,code:me.code});const inv=sessionStorage.getItem('frInv');if(inv){sessionStorage.removeItem('frInv');if(inv!==me.code)await frAdd(inv)}
-  frPush();const L=(await frList()).sort((a,b)=>(b.status?.st==='work')-(a.status?.st==='work')||a.name.localeCompare(b.name)),f=frGet(),wk=dk(weekStart(0));
-  const gym=[{name:'Du',n:S.gym.on?gymWeek(0):null,me:1},...L.map(p=>({name:p.name,n:p.status&&p.status.wk===wk?p.status.gym:null}))].filter(x=>x.n!=null).sort((a,b)=>b.n-a.n);
-  b.innerHTML=`<div class="frme"><small>Dein Freundescode</small><b>${esc(me.code)}</b><button class="obb" data-frinv>Freunde einladen</button></div>
-  <form class="ask" id="frAdd"><input id="frIn" type="text" placeholder="Code eines Freundes" maxlength="7" autocomplete="off" autocapitalize="characters" aria-label="Freundescode"><button class="sbtn" type="submit" aria-label="Hinzufügen"><svg width="18" height="18"><use href="#i-plus"/></svg></button></form>
-  <div class="slbl">Freunde</div><div class="grp">${L.length?L.map(p=>`<div class="row fr"><span class="frav">${esc((p.name||'?').slice(0,1).toUpperCase())}</span><span class="grow"><b>${esc(p.name)}</b><small>${frLine(p)}</small></span><button class="frx" data-frx="${p.user_id}" aria-label="Entfernen">✕</button></div>`).join(''):'<div class="row"><span class="grow hint" style="margin:0">Noch keine Freunde. Schick deinen Code oder den Einladungslink.</span></div>'}</div>
-  ${gym.length>1?`<div class="slbl">Gym-Challenge diese Woche</div><div class="grp">${gym.map((x,i)=>`<div class="row${x.me?' frmine':''}"><span class="frrank">${['🥇','🥈','🥉'][i]||i+1}</span><span class="grow">${esc(x.name)}</span><span class="rowv">${x.n}×</span></div>`).join('')}</div>`:''}
-  <div class="grp" style="margin-top:22px"><div class="row"><span class="grow">Meinen Status teilen</span><label class="sw"><input type="checkbox" data-frsh ${f.share!==false?'checked':''} aria-label="Status teilen"><i></i></label></div></div><p class="hint">Aktualisiert sich jede Minute, solange diese Seite offen ist.</p>`}
-  catch(err){b.innerHTML='<p class="hint" style="text-align:center">'+esc(err.message==='login'?'Bitte neu anmelden':err.message)+'</p>'}};
- draw();const iv=setInterval(()=>{if(!$('#frBody'))return clearInterval(iv);if(!document.hidden&&!document.activeElement?.closest?.('#frAdd'))draw()},60e3)}
-(()=>{const m=location.search.match(/[?&]f=([A-Z0-9]{6})\b/i);if(!m)return;history.replaceState(null,'',location.pathname+location.hash);sessionStorage.setItem('frInv',m[1].toUpperCase());setTimeout(frSheet,1200)})();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)frQ()});
 /* ===== 8.0: Statistik, Wrapped, Stundenplan, Notenrechner, Lern-Quiz, Wochen-Rückblick, Vorlesen ===== */
 const minOfDay=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()},hhmm=m=>pad(Math.floor(m/60))+':'+pad(Math.round(m%60));
 function yearStats(y){y=y||new Date().getFullYear();const st={y,h:0,days:0,long:null,early:null,late:null,wd:[0,0,0,0,0,0,0],starts:[],over:0};
@@ -2492,27 +2454,31 @@ const RECAP=[
  ['8.0','v8-0','7. Dezember','Das große Update',['Jahresrückblick','Statistik & Heatmap','Lern-Quiz','Notenrechner','Haptik'],'#ff4fa3','#ff9f0a'],
  ['8.1','v8-1','9. Dezember','Dein Tag',['Tab „Heute“','KI plant deinen Tag','Erinnerungen','iPhone-Kalender'],'#30d158','#ffd60a'],
  ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
-const R9=[['i-play','Stempeln'],['i-scale','Gleitzeit'],['i-list','Woche & Berichtsheft'],['i-cal','Monat & Stundenzettel'],['i-today','Tagesplan „Heute“'],['i-tick','To-dos'],['i-folder','Notizen'],['i-plan','Schule & Noten'],['i-gym','Gym'],['i-spark','KI-Assistent'],['i-mic','Sprechen & Vorlesen'],['i-cam','Foto statt Abtippen'],['i-pie','Statistik & Jahresrückblick'],['i-bell','Erinnerungen'],['i-cal','iPhone-Kalender'],['i-restore','Konto & Sync'],['i-share','Freunde'],['i-paint','7 Designs']];
+const R9=[['i-play','Stempeln'],['i-scale','Gleitzeit'],['i-list','Woche & Berichtsheft'],['i-cal','Monat & Stundenzettel'],['i-today','Tagesplan „Heute“'],['i-tick','To-dos'],['i-folder','Notizen'],['i-plan','Schule & Noten'],['i-gym','Gym'],['i-spark','KI-Assistent'],['i-mic','Sprechen'],['i-cam','Foto statt Abtippen'],['i-pie','Statistik & Jahresrückblick'],['i-bell','Erinnerungen'],['i-cal','iPhone-Kalender'],['i-restore','Konto & Sync'],['i-paint','7 Designs']];
 // Ankündigung beim Öffnen: Die Stempeluhr kommt bald in den App Store – kurzer Promo-Edit, einmal pro Gerät
-function asOpen(){if(document.querySelector('.asx,.rx'))return;S.asSeen=1;save();
- const sc=[['Zettel, Excel und','3 Apps?','','stk'],['','','','col'],['','','','logo'],['Stempeln.','','Ein Tipp. Fertig.','v9-0'],['Dein Tag.','','Planen. Abhaken.','v8-1'],['Deine Zahlen.','','Gleitzeit im Blick.','v8-0']];
+function asOpen(){if(document.querySelector('.asx,.rx'))return;S.as2Seen=1;save();
+ const W=(t,d0=0,st=.09)=>t.split(' ').map((w,i)=>`<span class="asw" style="--d:${(d0+i*st).toFixed(2)}s">${w}</span>`).join(' ');
+ const RB=location.pathname.includes('/test/')?'../recap/':'recap/',ico='<div class="asico"><img src="icon-512.png" alt=""></div>';
+ const SH=[['Stempeln.','Ein Tipp. Fertig.','v9-0'],['Planen.','Dein Tag im Griff.','v8-1'],['Im Blick.','Gleitzeit und Zahlen.','v8-0']];
  const o=document.createElement('div');o.className='asx';o.dataset.s=0;o.setAttribute('role','dialog');o.setAttribute('aria-label','Die Stempeluhr kommt bald in den App Store');
- const logo='<div class="aslogo"><div><img src="icon-512.png" alt=""><b>Stempeluhr</b></div><span>bald im App Store<em>.</em></span></div>';
- o.innerHTML=`<div class="asbg"></div>
- <section class="assc"><h3>Zettel, Excel und Notizen –</h3><h4>3 Apps?</h4><div class="asstk">${['📝','📊','📅'].map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div><div class="asflash"></div></section>
- <section class="assc">${logo}</section>
- ${[['Stempeln.','Ein Tipp. Fertig.','v9-0','-16deg'],['Dein Tag.','Planen. Abhaken.','v8-1','16deg'],['Deine Zahlen.','Gleitzeit im Blick.','v8-0','-14deg']].map(([h,p,img,ry])=>`<section class="assc"><h3>${h}</h3><p>${p}</p><div class="asph" style="--ry:${ry}"><img src="${location.pathname.includes('/test/')?'../recap/':'recap/'}${img}.jpg" alt=""></div></section>`).join('')}
- <section class="assc asend">${logo}<small>Die Stempeluhr wird eine echte App</small><div class="astg">${['Widgets','Face ID','Mitteilungen','Schneller','Offline'].map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('')}</div><button data-asok>Let’s go 🔥</button></section>`;
+ o.innerHTML=`<div class="asbg"><i></i><i></i></div><div class="asprog">${'<i><b></b></i>'.repeat(4)}</div>
+ <section class="assc"><div class="asbig asst">${['Zettel.','Excel.','Notizen.'].map((x,i)=>`<span style="--i:${i}">${W(x,i*.3)}</span>`).join('')}</div><p class="asno">Geht auch einfacher.</p></section>
+ <section class="assc">${ico}<h2 class="asname">Stempeluhr</h2><p class="asmut">${W('Alles in einer App.',1.1)}</p></section>
+ <section class="assc"><div class="ascap">${SH.map(([h])=>`<span>${W(h)}</span>`).join('')}</div><p class="asmut" id="asSub"></p><div class="asphw"><div class="asph"><div class="asscr">${SH.map(x=>`<img src="${RB}${x[2]}.jpg" alt="">`).join('')}</div></div></div></section>
+ <section class="assc asend">${ico}<h2 class="asbig">${W('Bald im',.15)}<br><em>${W('App Store.',.45)}</em></h2><p class="asmut">${W('Die Stempeluhr wird eine echte App.',.75,.05)}</p><div class="astg">${['Widgets','Face ID','Mitteilungen','Offline'].map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('')}</div><button data-asok>Let’s go</button></section>`;
  document.body.appendChild(o);document.documentElement.classList.add('lock');requestAnimationFrame(()=>o.classList.add('on'));
- const S_=[...o.querySelectorAll('.assc')],T=[],shake=()=>{o.classList.remove('sh');void o.offsetWidth;o.classList.add('sh')};
- const show=(i,bg)=>{S_.forEach((s,j)=>s.classList.toggle('on',j===i));o.dataset.s=bg;if(i)shake()};
- if(RM()){show(S_.length-1,6)}else{
-  show(0,0);
-  T.push(setTimeout(()=>{S_[0].classList.add('col');o.dataset.s=1},2300));
-  T.push(setTimeout(()=>show(1,2),3200));
-  [3,4,5].forEach((b,k)=>T.push(setTimeout(()=>show(2+k,b),5200+k*1900)));
-  T.push(setTimeout(()=>{show(5,6);if(S.look.party)setTimeout(()=>celebrate(o.querySelector('[data-asok]')),1500)},5200+3*1900))}
- o.addEventListener('click',e=>{if(!e.target.closest('[data-asok]'))return;T.forEach(clearTimeout);o.classList.add('off');document.documentElement.classList.remove('lock');setTimeout(()=>o.remove(),380)})}
+ const S_=[...o.querySelectorAll('.assc')],P=[...o.querySelectorAll('.asprog b')],T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
+ const DUR=[2700,2500,4500],show=(i,ms)=>{S_.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});o.dataset.s=i;
+  P.forEach((b,j)=>{if(j<i){b.style.transitionDuration='0s';b.classList.add('asf')}else if(j===i&&ms){b.style.transitionDuration=ms+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('asf')))}});
+  if(i===3)P[3].classList.add('asf')};
+ const scr=[...o.querySelectorAll('.asscr img')],cap=[...o.querySelectorAll('.ascap>span')],sub=o.querySelector('#asSub'),box=o.querySelector('.asscr');
+ const shot=n=>{scr.forEach((x,j)=>x.classList.toggle('on',j===n));cap.forEach((x,j)=>x.classList.toggle('on',j===n));sub.textContent=SH[n][1];box.classList.remove('asgo');void box.offsetWidth;box.classList.add('asgo')};
+ if(RM()){shot(0);show(3)}else{
+  show(0,DUR[0]);at(1500,()=>S_[0].classList.add('ascx'));
+  at(DUR[0],()=>show(1,DUR[1]));
+  const t2=DUR[0]+DUR[1];at(t2,()=>{show(2,DUR[2]);shot(0)});at(t2+1500,()=>shot(1));at(t2+3000,()=>shot(2));
+  at(t2+DUR[2],()=>{show(3);if(S.look.party)at(1900,()=>celebrate(o.querySelector('[data-asok]')))})}
+ o.addEventListener('click',e=>{if(!e.target.closest('[data-asok]'))return;T.forEach(clearTimeout);haptic();o.classList.add('off');document.documentElement.classList.remove('lock');setTimeout(()=>o.remove(),450)})}
 function recapOpen(){if(document.querySelector('.rx'))return;S.recapSeen=1;save();
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg',FX=['whipR','zoom','whipL','drop'];
  const feats=CHANGELOG.reduce((a,c)=>a+c.items.length,0),vers=CHANGELOG.length+1,
@@ -2553,25 +2519,6 @@ function needHTML(gs,sid){const nx=S.school.exams.filter(x=>x.subj===sid&&x.date
   else{const x=((g+.49)*(W+w)-tg)/w;ok=x>=1;v=x>=5?'sicher':ok?'Note '+Math.floor(x):'zu spät'}
   return`<div class="${ok?'':'no'}"><span class="gb g${g}">${g}</span><b>${v}</b></div>`}).join('');
  return`<div class="slbl" style="margin-top:16px">Was brauchst du ${nx?'bei '+esc(type)+' '+relDay(inDays(nx.date)).toLowerCase():'beim nächsten Test'}?</div><div class="need">${cells}</div><p class="hint" style="margin-top:6px">Für einen Ø von 1, 2, 3 oder 4${w>1?' · zählt doppelt':''}.</p>`}
-// Lern-Quiz / Prüfungs-Simulator
-function quizSheet(topic){if(!AU)return toast('Für das Quiz bitte zuerst anmelden');let img=null,Q=null,qi=0,score=0;
- const start=()=>head('Lern-Quiz')+`<div class="frhero" style="padding-top:4px"><span class="frbig">🧠</span><b>Prüfungs-Simulator</b><span>Gib ein Thema ein oder fotografier deine Notizen – die KI macht dir 6 Fragen und gibt dir am Ende eine Note.</span></div>
-  <div class="grp"><label class="row"><input class="tx" id="qzT" type="text" value="${esc(topic||'')}" placeholder="z. B. NWTA – Ohmsches Gesetz" style="width:100%;text-align:left"></label></div>
-  <button class="pill" data-qpic style="width:100%;margin-top:12px">${img?'✅ Foto dabei – anderes wählen':'📷 Notizen fotografieren (optional)'}</button><input type="file" accept="image/*" id="qzPic" hidden>
-  <button class="obb" data-qgo style="margin-top:14px">Quiz starten</button>`;
- const ques=()=>{const x=Q.questions[qi];return head(esc(Q.title||'Lern-Quiz'))+`<div class="qzbar"><i style="width:${qi/Q.questions.length*100}%"></i></div><p class="hint" style="margin:10px 0 4px">Frage ${qi+1} von ${Q.questions.length}</p><h3 class="qzq">${esc(x.q)}</h3><div class="qzo">${x.options.map((o,j)=>`<button data-qa="${j}">${esc(o)}</button>`).join('')}</div><div id="qzEx"></div>`};
- const fin=()=>{const p=score/Q.questions.length*100,g=pctToG(p);return head('Ergebnis')+`<div class="frhero"><span class="gb big g${g}" style="margin:0 auto 10px">${g}</span><b>${score} von ${Q.questions.length} richtig · ${Math.round(p)} %</b><span>${g<=2?'Stark! Du bist bereit. 🎉':g<=4?'Gut – schau dir die Fehler nochmal an.':'Da geht noch was – üb nochmal!'}</span></div><button class="obb" data-qagain>Neues Quiz zum Thema</button><button class="pill" data-close style="width:100%;margin-top:10px">Fertig</button>`};
- const qrun=async()=>{const t=($('#qzT')||{}).value||topic||'';if(!t.trim()&&!img)return toast('Gib ein Thema ein oder mach ein Foto');topic=t;
-  box.innerHTML=head('Lern-Quiz')+'<div class="frload" style="flex-direction:column;gap:14px"><i class="aispin"></i><span class="hint shim">KI denkt sich Fragen aus …</span></div>';
-  try{const r=await aiCall('quiz',{q:t,image:img});Q={title:String(r.title||t).slice(0,60),questions:(Array.isArray(r.questions)?r.questions:[]).filter(x=>x&&x.q&&Array.isArray(x.options)&&x.options.length>=2&&x.correct>=0&&x.correct<x.options.length).slice(0,10)};
-   if(!Q.questions.length)throw new Error('Keine Fragen bekommen – versuch ein anderes Thema');qi=0;score=0;box.innerHTML=ques()}catch(err){box.innerHTML=start();toast(err.message==='login'?'Bitte neu anmelden':'KI: '+err.message)}};
- open(start(),async e=>{const t=e.target;
-  if(t.closest('[data-qpic]'))return $('#qzPic').click();if(t.closest('[data-qgo]'))return qrun();if(t.closest('[data-qagain]')){img=null;return qrun()}
-  const a=t.closest('[data-qa]');if(a&&!a.closest('.qzo.done')){const x=Q.questions[qi],j=+a.dataset.qa,ok=j===+x.correct;if(ok)score++;
-   const o=a.closest('.qzo');o.classList.add('done');o.children[+x.correct].classList.add('ok');if(!ok)a.classList.add('bad');haptic(ok?'heavy':'err');
-   $('#qzEx').innerHTML=`<div class="qzex ${ok?'ok':'bad'}"><b>${ok?'Richtig!':'Leider falsch.'}</b> ${esc(x.explain||'')}</div><button class="obb" data-qn style="margin-top:12px">${qi+1<Q.questions.length?'Weiter':'Ergebnis'}</button>`;return}
-  if(t.closest('[data-qn]')){qi++;box.innerHTML=qi<Q.questions.length?ques():fin();box.scrollTop=0}},
- async e=>{if(e.target.id!=='qzPic')return;const f=e.target.files[0];if(!f)return;try{img={mime:'image/jpeg',data:await shrink(f)};const tv=$('#qzT').value;box.innerHTML=start();$('#qzT').value=tv}catch(err){toast('Das Bild kann ich nicht öffnen')}})}
 // Wochen-Rückblick
 function wrWeek(){return new Date().getDay()===0?0:-1}
 function weekReview(){const off=wrWeek(),m=weekStart(off),key=dk(m);S.wr=key;save();
@@ -2583,14 +2530,8 @@ function weekReview(){const off=wrWeek(),m=weekStart(off),key=dk(m);S.wr=key;sav
  ${best?`<div class="grp" style="margin-top:12px"><div class="row"><span class="grow">Stärkster Tag<small>${fromDk(best.k).toLocaleDateString('de-AT',{weekday:'long'})}</small></span><span class="val num">${hm(best.w)} Std.</span></div></div>`:''}
  <div class="slbl" style="margin-top:18px">Dein Coach</div><div class="grp coach" id="wrAI">${AU?'<div class="frload" style="padding:22px"><i class="aispin"></i></div>':'<div class="row"><span class="grow hint" style="margin:0">Melde dich an, dann gibt dir die KI hier jede Woche einen persönlichen Tipp.</span></div>'}</div>`,()=>{});
  if(AU)sbF('/functions/v1/ai',{method:'POST',body:JSON.stringify({mode:'chat',ctx:aiCtx(),q:`Schreib mir einen kurzen, persönlichen Wochen-Rückblick (höchstens 4 Sätze) für die Woche ${kw}: ${hm(w)} Std. gearbeitet bei ${hm(so)} Soll, ${dd} Arbeitstage${S.gym.on?', '+gym+'× Gym':''}${ex?', '+ex+' Tests':''}. Lob, was gut lief, und gib genau einen konkreten Tipp für nächste Woche.`})})
-  .then(r=>{const el=$('#wrAI');if(el){el.innerHTML=`<p class="coachtx">${esc(r.a||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`;ttsSay(r.a)}})
+  .then(r=>{const el=$('#wrAI');if(el){el.innerHTML=`<p class="coachtx">${esc(r.a||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`}})
   .catch(err=>{const el=$('#wrAI');if(el)el.innerHTML=`<div class="row"><span class="grow hint" style="margin:0">KI: ${esc(err.message)}</span></div>`})}
-// Vorlesen der KI-Antworten
-const TTSK=KEY+'-tts',ttsOn=()=>{try{return localStorage.getItem(TTSK)==='1'}catch(e){return false}};
-function ttsSay(t){if(!ttsOn()||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\*\*|[#*_`]/g,'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').slice(0,600));u.lang='de-DE';u.rate=1.04;
- const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)&&/premium|enhanced|anna|petra|helena/i.test(v.name))||speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-function ttsToggle(b){const on=!ttsOn();try{localStorage.setItem(TTSK,on?'1':'0')}catch(e){}if(window.speechSynthesis){speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance('Ich lese dir ab jetzt vor.');u.lang='de-DE';speechSynthesis.speak(u)}}
- if(b){b.textContent=on?'🔊':'🔈';b.classList.toggle('on',on)}toast(on?'Vorlesen an':'Vorlesen aus')}
 // Haptik: Android über vibrate, iPhone (ab iOS 18) über einen versteckten Schalter, dessen Umschalten das System „klicken“ lässt
 const hapSw=(()=>{try{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';l.setAttribute('aria-hidden','true');document.body.appendChild(l);return l}catch(e){return null}})();
 let hapT=0;function haptic(k){if(S.look.haptic===false)return;const t=performance.now();if(t-hapT<35)return;hapT=t;
@@ -2727,7 +2668,7 @@ $('#pTag').addEventListener('click',e=>{const t=e.target;
 // Nächster Block auf der Startseite
 function nextBlock(){const k=dk(now()),m=minOfDay(now()),bs=(pday(k).blocks||[]).filter(b=>!b.done&&tmin(b.from)!=null).sort((a,b)=>tmin(a.from)-tmin(b.from));const cur=bs.find(b=>tmin(b.from)<=m&&(tmin(b.to)??tmin(b.from)+30)>m),nx=bs.find(b=>tmin(b.from)>m&&tmin(b.from)-m<=180);return cur?{b:cur,now:true}:nx?{b:nx,now:false}:null}
 setInterval(()=>{if(view==='planer'&&ptab==='tag'&&!document.hidden){const n=$('#hNow'),tl=$('#hTl');if(n&&tl)n.style.top=(minOfDay(now())-(+tl.dataset.h0)*60)*PXM+'px'}},30000);
-$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#about'))return aboutSheet();if(t.closest('#shApp'))return shareApp();if(t.closest('#frBtn'))return frSheet();if(t.closest('#replayFx'))return replayFx();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
+$('#setup').addEventListener('click',e=>{const t=e.target;if(t.closest('#about'))return aboutSheet();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx'))return replayFx();if(t.closest('#faq'))return openFaq();if(t.closest('#news'))return openNews();const s=t.closest('[data-set]');if(s)openSet(s.dataset.set)});
 
 function render(){({start:rStart,woche:rWoche,monat:rMonat,planer:rPlaner,setup:rSetup})[view]()}
 const TABS=['start','woche','monat','planer','setup'];
@@ -2992,8 +2933,8 @@ function rGym(){const g=S.gym,t=dk(now()),m=weekStart(0),d0=new Date(),Y=d0.getF
  <div class="slbl">${d0.toLocaleDateString('de-AT',{month:'long',year:'numeric'})}</div><div class="grp gcal">${cal}</div>
  ${(()=>{const L=Object.keys(g.days).sort().reverse().slice(0,8);return L.length?`<div class="slbl">Letzte Trainings</div><div class="grp glog">${L.map(k=>{const v=g.days[k],d=new Date(k+'T12:00');return`<button class="row" data-gd="${k}"><span class="gdate"><b>${d.getDate()}</b><small>${d.toLocaleDateString('de-AT',{weekday:'short'})}</small></span><span class="grow"><b>${esc(v.t||'Training')}</b><span class="gnote">${esc(v.n||'Keine Notiz')}</span></span><svg class="chev" width="14" height="14"><use href="#i-chev"/></svg></button>`}).join('')}</div>`:''})()}
  <div class="grp" style="margin-top:22px"><div class="row"><span class="grow">Wochen im Ziel</span><span class="rowv">${gymStreak()}</span></div><div class="row"><span class="grow">Trainings ${Y}</span><span class="rowv">${yr}</span></div><label class="row"><span class="grow">Wochenziel</span><select class="sl" data-gg>${[1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===g.goal?'selected':''}>${v}× pro Woche</option>`).join('')}</select></label><label class="row"><span class="grow">Nach Feierabend fragen</span><span class="sw"><input type="checkbox" data-ga ${g.ask?'checked':''}><i></i></span></label></div>
- <button class="obb" data-frgym style="margin-top:18px">🏆 Gym-Challenge mit Freunden</button><p class="hint">Tippe auf einen Tag im Kalender, um ein Training einzutragen oder zu bearbeiten.</p>`}
-$('#pGym').addEventListener('click',e=>{if(e.target.closest('[data-frgym]'))return frSheet();const c=e.target.closest('[data-gd]');if(c)gymEntry(c.dataset.gd)});
+ <p class="hint">Tippe auf einen Tag im Kalender, um ein Training einzutragen oder zu bearbeiten.</p>`}
+$('#pGym').addEventListener('click',e=>{const c=e.target.closest('[data-gd]');if(c)gymEntry(c.dataset.gd)});
 $('#pGym').addEventListener('change',e=>{const t=e.target,g=S.gym;if(t.dataset.gg!=null){g.goal=+t.value;save();rGym()}if(t.hasAttribute('data-ga')){g.ask=t.checked;save()}});
 const GYT=['Push','Pull','Beine','Oberkörper','Ganzkörper','Cardio','Sonstiges'];
 function gymEntry(k,fromAsk){const g=S.gym,v=g.days[k],o=v&&typeof v==='object'?v:{t:'',n:''},d=new Date(k+'T12:00');let typ=o.t;
@@ -3232,7 +3173,7 @@ function rSchule(){
  el.innerHTML=hd('Noten','grade',tot!=null?`<span class="tot">Ø ${fmtG(Math.round(tot*10)/10)}</span>`:'')+
  `<div class="grp">${av.map(([s,a])=>`<button class="row" data-sj="${s.id}">${dot(s.color)}<span class="grow">${esc(s.name)}${s.groups&&s.groups.length?`<small>${s.groups.length} Gruppen</small>`:''}</span>${a&&a.pct!=null?`<span class="val num">${fmtP(a.pct)} %</span>`:''}<span class="gb${a?' g'+Math.round(a.g):''}">${a?fmtG(a.g):'–'}</span></button>`).join('')}</div>`+
  hd('Tests','exam')+(ex.length?`<div class="grp">${ex.map(x=>{const s=subj(x.subj),n=inDays(x.date);return`<button class="row" data-ex="${x.id}">${dot(s?s.color:'#888')}<span class="grow">${esc(s?s.name:'?')} · ${esc(x.type)}${x.title?`<small>${esc(x.title)}</small>`:''}</span><span class="val${n<=2?' soon':''}">${n<0?'Note?':relDay(n)}</span></button>`}).join('')}</div>`:'<p class="hint" style="margin:0 6px">Keine Tests geplant.</p>')+
- `<div class="lnk"><button data-sa="quiz">Lern-Quiz</button><button data-sa="subj">Fächer</button><button data-sa="key">Notenschlüssel</button></div>`}
+ `<div class="lnk"><button data-sa="subj">Fächer</button><button data-sa="key">Notenschlüssel</button></div>`}
 const subjOpts=sel=>S.school.subjects.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('');
 const fhead=t=>`<div class="grab"></div><div class="sh"><button class="link" data-close>Abbrechen</button><h3 style="font-size:18px">${t}</h3><button class="link" data-save style="font-weight:700">Sichern</button></div>`;
 const delRow=on=>on?`<div class="grp" style="margin-top:16px"><button class="row danger" data-del>${ico('i-trash','#ff453a')}<span class="grow">Löschen</span></button></div>`:'';
@@ -3247,10 +3188,10 @@ function form(title,d,body,onSave,onDel,extra){
  e=>{const t=e.target,f=t.dataset.f;if(f&&t.tagName!=='SELECT')d[f]=t.dataset.n!=null?+t.value:t.value})}
 function examSheet(id){const X=S.school.exams.find(x=>x.id===id);
  const d=X?{...X}:{id:now(),subj:S.school.subjects[0]?.id,date:dk(now()+7*D),type:'Test',title:'',graded:false};
- form(X?d.type:'Neuer Test',d,d=>`<div class="grp">${fRow('Fach',`<select class="sl" data-f="subj" data-n>${subjOpts(d.subj)}</select>`)}${fRow('Art',`<select class="sl" data-f="type">${ET.map(x=>`<option ${x===d.type?'selected':''}>${x}</option>`).join('')}</select>`)}${fRow('Datum',`<input class="tm" type="date" data-f="date" value="${d.date}">`)}${fRow('Thema',`<input class="tx" type="text" data-f="title" value="${esc(d.title)}" placeholder="optional">`)}</div>${X&&X.date<=dk(now())&&!X.graded?`<button class="obb" data-tog style="margin-top:14px">Note eintragen</button>`:''}${X&&X.date>=dk(now())?`<button class="obb qzbtn" data-quiz style="margin-top:14px">🧠 Mit KI üben</button>`:''}`,
+ form(X?d.type:'Neuer Test',d,d=>`<div class="grp">${fRow('Fach',`<select class="sl" data-f="subj" data-n>${subjOpts(d.subj)}</select>`)}${fRow('Art',`<select class="sl" data-f="type">${ET.map(x=>`<option ${x===d.type?'selected':''}>${x}</option>`).join('')}</select>`)}${fRow('Datum',`<input class="tm" type="date" data-f="date" value="${d.date}">`)}${fRow('Thema',`<input class="tx" type="text" data-f="title" value="${esc(d.title)}" placeholder="optional">`)}</div>${X&&X.date<=dk(now())&&!X.graded?`<button class="obb" data-tog style="margin-top:14px">Note eintragen</button>`:''}${X&&X.date>=dk(now())?``:''}`,
  d=>{if(!subj(d.subj))return'Bitte ein Fach wählen.';if(!/^\d{4}-\d\d-\d\d$/.test(d.date))return'Bitte ein Datum wählen.';if(X)Object.assign(X,d);else S.school.exams.push(d)},
  X&&(()=>{S.school.exams=S.school.exams.filter(x=>x.id!==id)}),
- e=>{if(e.target.closest('[data-quiz]'))return quizSheet((subj(X.subj)||{}).name+' – '+(X.title||X.type));if(e.target.closest('[data-tog]'))gradeSheet(null,{subj:X.subj,type:GT.some(g=>g[0]===X.type)?X.type:'Test',date:X.date,exam:X.id})})}
+ e=>{if(e.target.closest('[data-tog]'))gradeSheet(null,{subj:X.subj,type:GT.some(g=>g[0]===X.type)?X.type:'Test',date:X.date,exam:X.id})})}
 function gradeSheet(id,pre){const G=S.school.grades.find(x=>x.id===id);
  const d=G?{...G,m:G.pts!=null?'pts':G.pct!=null?'pct':'note'}:{id:now(),subj:S.school.subjects[0]?.id,grp:0,g:0,pct:null,pts:null,max:null,type:'Test',date:dk(now()),exam:null,m:S.school.mode||'pts',...pre};d.grp=d.grp??0;
  const grpsOf=()=>subj(d.subj)?.groups||[];
@@ -3300,7 +3241,7 @@ function subjSheet(){const draw=()=>{return head('Fächer')+`<div class="grp">${
  box.onsubmit=e=>{if(e.target.id!=='sAdd')return;e.preventDefault();addSubjects([$('#sNew').value]);box.innerHTML=draw()}}
 $('#pSchule').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  const a=b.dataset.sa;
- if(a==='subj')return subjSheet();if(a==='key')return keySheet();if(a==='quiz')return quizSheet();if(a==='exam')return examSheet();if(a==='grade')return gradeSheet();
+ if(a==='subj')return subjSheet();if(a==='key')return keySheet();if(a==='exam')return examSheet();if(a==='grade')return gradeSheet();
  if(b.dataset.ex)return examSheet(+b.dataset.ex);if(b.dataset.sj)return subjDetail(+b.dataset.sj)};
 
 /* ---------- Events ---------- */
@@ -3392,7 +3333,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.asSeen)setTimeout(asOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.asSeen)setTimeout(asOpen,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as2Seen)setTimeout(asOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as2Seen)setTimeout(asOpen,700)}
 setTimeout(()=>{if(!$('#intro.on'))document.documentElement.classList.remove('introing')},6000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
