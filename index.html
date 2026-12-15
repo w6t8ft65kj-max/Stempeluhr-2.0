@@ -1524,6 +1524,60 @@ html.itcon #aibtn{visibility:hidden}
 .add{padding-top:5px;padding-bottom:5px}.add .sbtn{min-height:49px}
 .itr{min-height:49px}
 .fl{padding-top:8px;padding-bottom:8px;margin-top:-6px;margin-bottom:6px}
+/* ===== Ankündigung: bald im App Store (Promo-Edit) ===== */
+.asx{position:fixed;inset:0;z-index:81;background:#05050a;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .3s;font-family:inherit}
+html.pwa .asx{min-height:100vh}
+.asx.on{opacity:1}.asx.off{opacity:0;transition:opacity .35s}
+.asbg{position:absolute;inset:-20%;background:radial-gradient(45% 35% at 50% 50%,var(--g1,rgba(120,40,40,.55)),transparent 70%);transition:background 1s ease}
+.asx[data-s="0"]{--g1:rgba(150,30,40,.5)}.asx[data-s="1"]{--g1:rgba(255,255,255,.18)}.asx[data-s="2"]{--g1:rgba(90,90,110,.45)}
+.asx[data-s="3"]{--g1:rgba(94,92,230,.55)}.asx[data-s="4"]{--g1:rgba(48,160,120,.5)}.asx[data-s="5"]{--g1:rgba(191,90,242,.5)}.asx[data-s="6"]{--g1:rgba(70,90,230,.5)}
+.assc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 64px) 24px calc(env(safe-area-inset-bottom) + 30px);text-align:center;opacity:0;pointer-events:none}
+.assc.on{opacity:1;pointer-events:auto}
+.assc h3{margin:0;font-size:clamp(24px,7vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.assc h4{margin:8px 0 0;font-size:clamp(30px,9vw,40px);font-weight:900;letter-spacing:-.03em;color:#ff453a}
+.assc p{margin:6px 0 0;font-size:17px;color:rgba(235,235,245,.65)}
+.assc.on h3,.assc.on h4,.assc.on>p{animation:asup .5s cubic-bezier(.32,.72,0,1) both}.assc.on h4{animation-delay:.25s}.assc.on>p{animation-delay:.12s}
+@keyframes asup{from{opacity:0;transform:translateY(16px)}}
+/* gestapelte Glas-Kacheln */
+.asstk{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px;perspective:700px}
+.asstk i{display:grid;place-items:center;width:96px;height:96px;border-radius:24px;font-style:normal;font-size:46px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 0 30px rgba(255,69,58,.35),0 14px 30px rgba(0,0,0,.5);transform:rotateX(18deg)}
+.assc.on .asstk i{animation:asdrop .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.35s + var(--i)*.28s)}
+@keyframes asdrop{from{opacity:0;transform:translateY(-140px) rotateX(18deg) scale(.7)}}
+.assc.col .asstk i{animation:ascol .45s cubic-bezier(.55,0,.85,.4) both!important;animation-delay:calc(var(--i)*.05s)!important}
+@keyframes ascol{to{opacity:0;transform:translateY(calc((1 - var(--i))*106px)) scale(.4)}}
+.asflash{position:absolute;left:50%;top:55%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;box-shadow:0 0 60px 30px #fff,0 0 160px 90px rgba(255,255,255,.5);opacity:0}
+.assc.col .asflash{animation:asfls .7s ease-out .3s both}
+@keyframes asfls{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(4)}}
+/* Logo */
+.aslogo{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;align-items:center}
+.aslogo div{display:flex;align-items:center;gap:14px}
+.aslogo img{width:78px;height:78px;border-radius:19px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 40px rgba(94,92,230,.5)}
+.aslogo b{font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.04em}
+.aslogo span{margin-top:14px;font-size:20px;font-weight:700}.aslogo span em{font-style:normal;color:#ff453a}
+.assc.on .aslogo img{animation:aslg .8s cubic-bezier(.34,1.56,.64,1) both}
+.assc.on .aslogo b{animation:aslb .6s cubic-bezier(.32,.72,0,1) .25s both}
+.assc.on .aslogo span{animation:asup .5s cubic-bezier(.32,.72,0,1) .7s both}
+@keyframes aslg{from{opacity:0;transform:scale(.3) rotate(-120deg)}}
+@keyframes aslb{from{opacity:0;transform:translateX(-24px);letter-spacing:.2em}}
+/* Handy mit Screenshot, kippt in 3D */
+.asph{margin-top:22px;width:min(58vw,250px);aspect-ratio:9/19.3;border-radius:38px;padding:8px;background:#0b0b10;box-shadow:0 0 0 1.5px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6),0 0 80px var(--g1);transform:perspective(900px) rotateY(var(--ry,-18deg)) rotateX(6deg)}
+.asph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+.assc.on .asph{animation:asph 1.9s cubic-bezier(.32,.72,0,1) both}
+@keyframes asph{from{opacity:0;transform:perspective(900px) translateY(120px) rotateY(calc(var(--ry,-18deg)*-1.6)) rotateX(24deg) scale(.85)}to{opacity:1;transform:perspective(900px) rotateY(var(--ry,-18deg)) rotateX(6deg)}}
+/* Schluss */
+.asend .aslogo{margin-top:auto;margin-bottom:0}
+.asend small{margin-top:18px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a5a4ff}
+.astg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;max-width:340px}
+.astg span{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18);font-size:15px;font-weight:600}
+.asend button{margin-top:auto;width:min(100%,320px);height:54px;border-radius:16px;background:#fff;color:#000;font-size:18px;font-weight:700}
+.asend.on small{animation:asup .5s cubic-bezier(.32,.72,0,1) .5s both}
+.asend.on .astg span{animation:asup .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.7s + var(--i)*.07s)}
+.asend.on button{animation:asup .5s cubic-bezier(.32,.72,0,1) 1.4s both}
+.asx.sh{animation:assh .3s linear}
+@keyframes assh{0%,100%{transform:none}20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+@media (prefers-reduced-motion:reduce){.asx *{animation:none!important}}
+html.noanim .asx *{animation:none!important}
+html.lock .toast{visibility:hidden}
 </style>
 </head>
 <body>
@@ -2439,6 +2493,26 @@ const RECAP=[
  ['8.1','v8-1','9. Dezember','Dein Tag',['Tab „Heute“','KI plant deinen Tag','Erinnerungen','iPhone-Kalender'],'#30d158','#ffd60a'],
  ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
 const R9=[['i-play','Stempeln'],['i-scale','Gleitzeit'],['i-list','Woche & Berichtsheft'],['i-cal','Monat & Stundenzettel'],['i-today','Tagesplan „Heute“'],['i-tick','To-dos'],['i-folder','Notizen'],['i-plan','Schule & Noten'],['i-gym','Gym'],['i-spark','KI-Assistent'],['i-mic','Sprechen & Vorlesen'],['i-cam','Foto statt Abtippen'],['i-pie','Statistik & Jahresrückblick'],['i-bell','Erinnerungen'],['i-cal','iPhone-Kalender'],['i-restore','Konto & Sync'],['i-share','Freunde'],['i-paint','7 Designs']];
+// Ankündigung beim Öffnen: Die Stempeluhr kommt bald in den App Store – kurzer Promo-Edit, einmal pro Gerät
+function asOpen(){if(document.querySelector('.asx,.rx'))return;S.asSeen=1;save();
+ const sc=[['Zettel, Excel und','3 Apps?','','stk'],['','','','col'],['','','','logo'],['Stempeln.','','Ein Tipp. Fertig.','v9-0'],['Dein Tag.','','Planen. Abhaken.','v8-1'],['Deine Zahlen.','','Gleitzeit im Blick.','v8-0']];
+ const o=document.createElement('div');o.className='asx';o.dataset.s=0;o.setAttribute('role','dialog');o.setAttribute('aria-label','Die Stempeluhr kommt bald in den App Store');
+ const logo='<div class="aslogo"><div><img src="icon-512.png" alt=""><b>Stempeluhr</b></div><span>bald im App Store<em>.</em></span></div>';
+ o.innerHTML=`<div class="asbg"></div>
+ <section class="assc"><h3>Zettel, Excel und Notizen –</h3><h4>3 Apps?</h4><div class="asstk">${['📝','📊','📅'].map((x,i)=>`<i style="--i:${i}">${x}</i>`).join('')}</div><div class="asflash"></div></section>
+ <section class="assc">${logo}</section>
+ ${[['Stempeln.','Ein Tipp. Fertig.','v9-0','-16deg'],['Dein Tag.','Planen. Abhaken.','v8-1','16deg'],['Deine Zahlen.','Gleitzeit im Blick.','v8-0','-14deg']].map(([h,p,img,ry])=>`<section class="assc"><h3>${h}</h3><p>${p}</p><div class="asph" style="--ry:${ry}"><img src="${location.pathname.includes('/test/')?'../recap/':'recap/'}${img}.jpg" alt=""></div></section>`).join('')}
+ <section class="assc asend">${logo}<small>Die Stempeluhr wird eine echte App</small><div class="astg">${['Widgets','Face ID','Mitteilungen','Schneller','Offline'].map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('')}</div><button data-asok>Let’s go 🔥</button></section>`;
+ document.body.appendChild(o);document.documentElement.classList.add('lock');requestAnimationFrame(()=>o.classList.add('on'));
+ const S_=[...o.querySelectorAll('.assc')],T=[],shake=()=>{o.classList.remove('sh');void o.offsetWidth;o.classList.add('sh')};
+ const show=(i,bg)=>{S_.forEach((s,j)=>s.classList.toggle('on',j===i));o.dataset.s=bg;if(i)shake()};
+ if(RM()){show(S_.length-1,6)}else{
+  show(0,0);
+  T.push(setTimeout(()=>{S_[0].classList.add('col');o.dataset.s=1},2300));
+  T.push(setTimeout(()=>show(1,2),3200));
+  [3,4,5].forEach((b,k)=>T.push(setTimeout(()=>show(2+k,b),5200+k*1900)));
+  T.push(setTimeout(()=>{show(5,6);if(S.look.party)setTimeout(()=>celebrate(o.querySelector('[data-asok]')),1500)},5200+3*1900))}
+ o.addEventListener('click',e=>{if(!e.target.closest('[data-asok]'))return;T.forEach(clearTimeout);o.classList.add('off');document.documentElement.classList.remove('lock');setTimeout(()=>o.remove(),380)})}
 function recapOpen(){if(document.querySelector('.rx'))return;S.recapSeen=1;save();
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg',FX=['whipR','zoom','whipL','drop'];
  const feats=CHANGELOG.reduce((a,c)=>a+c.items.length,0),vers=CHANGELOG.length+1,
@@ -3318,7 +3392,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.asSeen)setTimeout(asOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.asSeen)setTimeout(asOpen,700)}
 setTimeout(()=>{if(!$('#intro.on'))document.documentElement.classList.remove('introing')},6000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
