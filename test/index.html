@@ -2457,7 +2457,7 @@ const RECAP=[
  ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
 const R9=[['i-play','Stempeln'],['i-scale','Gleitzeit'],['i-list','Woche & Berichtsheft'],['i-cal','Monat & Stundenzettel'],['i-today','Tagesplan „Heute“'],['i-tick','To-dos'],['i-folder','Notizen'],['i-plan','Schule & Noten'],['i-gym','Gym'],['i-spark','KI-Assistent'],['i-mic','Sprechen'],['i-cam','Foto statt Abtippen'],['i-pie','Statistik & Jahresrückblick'],['i-bell','Erinnerungen'],['i-cal','iPhone-Kalender'],['i-restore','Konto & Sync'],['i-paint','7 Designs']];
 // Ankündigung beim Öffnen: Die Stempeluhr kommt bald in den App Store – kurzer Promo-Edit, einmal pro Gerät
-function asOpen(){if(document.querySelector('.asx,.rx'))return;S.asSeen=1;save();
+function asOpen(){if(document.querySelector('.asx,.rx'))return;S.as2Seen=1;save();
  const W=(t,d0=0,st=.09)=>t.split(' ').map((w,i)=>`<span class="asw" style="--d:${(d0+i*st).toFixed(2)}s">${w}</span>`).join(' ');
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',ico='<div class="asico"><img src="icon-512.png" alt=""></div>';
  const SH=[['Stempeln.','Ein Tipp. Fertig.','v9-0'],['Planen.','Dein Tag im Griff.','v8-1'],['Im Blick.','Gleitzeit und Zahlen.','v8-0']];
@@ -3334,7 +3334,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.asSeen)setTimeout(asOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.asSeen)setTimeout(asOpen,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as2Seen)setTimeout(asOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as2Seen)setTimeout(asOpen,700)}
 setTimeout(()=>{if(!$('#intro.on'))document.documentElement.classList.remove('introing')},6000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
