@@ -3074,9 +3074,9 @@ function memSheet(){const M=S.aimem||(S.aimem=[]);
 // Ganze Update-Animation nochmal abspielen (alte Optik → Lichtring → Design-Show → Auswahl)
 // 9.0: Seltenes gesammelt an einem Ort
 function aboutSheet(){open(head('Über die App')+`<div class="about"><b>Stempeluhr</b><small>Version ${VERSION}</small></div>
- <div class="grp">${navR('i-spark','Rückblick aller Versionen','','id="recapBtn"')}${navR('i-sun','Was ist neu','','id="news"')}${navR('i-play','Update-Animation ansehen','','id="replayFx"')}${navR('i-share','App mit Freunden teilen','','id="shApp"')}</div>
+ <div class="grp">${navR('i-spark','Rückblick aller Versionen','','id="recapBtn"')}${navR('i-phone','App-Store-Ankündigung','','id="asBtn"')}${navR('i-sun','Was ist neu','','id="news"')}${navR('i-play','Update-Animation ansehen','','id="replayFx"')}${navR('i-share','App mit Freunden teilen','','id="shApp"')}</div>
  <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>`,
- e=>{const t=e.target;if(t.closest('#recapBtn')){close();return setTimeout(recapOpen,320)}if(t.closest('#news'))return openNews();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx')){close();return setTimeout(replayFx,320)}const r=t.closest('[data-sheet]');if(r)openSheet(r.dataset.sheet)})}
+ e=>{const t=e.target;if(t.closest('#recapBtn')){close();return setTimeout(recapOpen,320)}if(t.closest('#asBtn')){close();return setTimeout(asOpen,320)}if(t.closest('#news'))return openNews();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx')){close();return setTimeout(replayFx,320)}const r=t.closest('[data-sheet]');if(r)openSheet(r.dataset.sheet)})}
 function replayFx(){if(document.documentElement.classList.contains('noanim'))return toast('Schalte zuerst „Animationen“ in Personalisierung ein');window.UPG=true;applyLook();upgradeFx(()=>designShow(()=>{}),'7.1')}
 function upgradeFx(then,from){const h=document.documentElement;h.classList.add('fxlock');const fx=document.createElement('div');fx.className='upfx';
  fx.innerHTML=`<div class="upv"><s>${esc(from||S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
