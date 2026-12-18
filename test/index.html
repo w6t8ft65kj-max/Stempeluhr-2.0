@@ -1517,6 +1517,9 @@ html.itcon #aibtn{visibility:hidden}
 /* ===== Ankündigung: bald im App Store (Promo-Edit) ===== */
 .asx{position:fixed;inset:0;z-index:81;background:#000;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .4s;font-family:inherit;--c1:#2a2a40;--c2:#151520}
 html.pwa .asx{min-height:100vh}
+.assnd{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 26px);right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.15);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .2s,background .3s}
+.assnd:active{transform:scale(.9)}.assnd:not(.on){animation:asnd 2s ease-in-out 1s infinite}
+@keyframes asnd{50%{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25),0 0 0 6px rgba(255,255,255,.12)}}
 .asx.on{opacity:1}.asx.off{opacity:0;transform:scale(1.04);transition:opacity .4s,transform .5s cubic-bezier(.32,.72,0,1)}
 .asx[data-s="1"]{--c1:#3b2a8a;--c2:#0d3a5c}.asx[data-s="2"]{--c1:#123d6b;--c2:#3a1f6b}.asx[data-s="3"]{--c1:#4a2370;--c2:#123f5a}
 .asbg{position:absolute;inset:0;pointer-events:none}
@@ -2474,17 +2477,56 @@ const RECAP=[
  ['9.0','v9-0','10. Dezember','Clean',['Ruhiger & cleaner','Weichere Animationen','Keine Überlappungen'],'#8b5cf6','#3d7bff']];
 const R9=[['i-play','Stempeln'],['i-scale','Gleitzeit'],['i-list','Woche & Berichtsheft'],['i-cal','Monat & Stundenzettel'],['i-today','Tagesplan „Heute“'],['i-tick','To-dos'],['i-folder','Notizen'],['i-plan','Schule & Noten'],['i-gym','Gym'],['i-spark','KI-Assistent'],['i-mic','Sprechen'],['i-cam','Foto statt Abtippen'],['i-pie','Statistik & Jahresrückblick'],['i-bell','Erinnerungen'],['i-cal','iPhone-Kalender'],['i-restore','Konto & Sync'],['i-paint','7 Designs']];
 // Ankündigung beim Öffnen: Die Stempeluhr kommt bald in den App Store – kurzer Promo-Edit, einmal pro Gerät
-function asOpen(){if(document.querySelector('.asx,.rx'))return;S.as3Seen=1;save();
+// Eigener Soundtrack fürs App-Store-Edit (Web Audio, synchron zu den Szenen, Zeiten in s)
+function asTrack(ac,out,off=0){const T0=ac.currentTime+.05-off,at=t=>T0+t,ok=t=>t>=off-.01,N=(f,n)=>f*Math.pow(2,n/12);
+ const nb=(()=>{const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})();
+ const env=(g,t,a,v,r)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+r)};
+ const noise=(t,d,type,f0,f1,v,dst=out)=>{if(!ok(t))return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;f.type=type;f.Q.value=1.2;f.frequency.setValueAtTime(f0,at(t));f.frequency.exponentialRampToValueAtTime(f1,at(t+d));g.gain.setValueAtTime(.0001,at(t));g.gain.exponentialRampToValueAtTime(v,at(t+d*.85));g.gain.exponentialRampToValueAtTime(.0001,at(t+d+.08));s.connect(f).connect(g).connect(dst);s.start(at(t));s.stop(at(t+d+.1))};
+ const osc=(t,type,f,a,v,r,dst=out,f1)=>{if(!ok(t))return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,at(t));if(f1)o.frequency.exponentialRampToValueAtTime(f1,at(t+a+r*.5));env(g,at(t),a,v,r);o.connect(g).connect(dst);o.start(at(t));o.stop(at(t+a+r+.05))};
+ const kick=t=>osc(t,'sine',150,.004,.9,.42,out,42);
+ const hat=(t,v=.12)=>{if(!ok(t))return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=7500;env(g,at(t),.002,v,.06);s.connect(f).connect(g).connect(out);s.start(at(t),Math.random()*.5);s.stop(at(t+.1))};
+ const clap=t=>{noise(t,.12,'bandpass',1800,1400,.35);osc(t,'triangle',200,.002,.25,.1)};
+ const rev=ac.createConvolver();{const L=ac.sampleRate*2.4,b=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}rev.buffer=b}
+ const wet=ac.createGain();wet.gain.value=.35;rev.connect(wet).connect(out);
+ const pad=(t,ns,d,v=.07)=>ns.forEach(n=>[-6,6].forEach(dt=>{if(!ok(t))return;const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=N(220,n);o.detune.value=dt;f.type='lowpass';f.frequency.setValueAtTime(500,at(t));f.frequency.linearRampToValueAtTime(2400,at(t+d*.6));g.gain.setValueAtTime(0,at(t));g.gain.linearRampToValueAtTime(v,at(t+.25));g.gain.setValueAtTime(v,at(t+d-.3));g.gain.linearRampToValueAtTime(0,at(t+d+.4));o.connect(f).connect(g);g.connect(out);g.connect(rev);o.start(at(t));o.stop(at(t+d+.5))}));
+ const bass=(t,n,d)=>{osc(t,'sine',N(55,n),.01,.5,d);osc(t,'square',N(55,n),.01,.06,d*.6)};
+ const boom=t=>{osc(t,'sine',90,.005,1,1.6,out,30);noise(t,1.4,'lowpass',6000,300,.25)};
+ const bell=(t,n,v=.18)=>{osc(t,'sine',N(440,n),.004,v,1.1,rev);osc(t,'sine',N(440,n),.004,v*.6,.6)};
+ // Szene 0: Ring lädt (0–2,9) – Uhr-Ticks werden schneller, Riser, Durchflug
+ let tk=.15;for(let i=0;tk<2.05;i++){osc(tk,'sine',i%2?1800:2400,.001,.18,.04);tk+=Math.max(.06,.32-i*.022)}
+ pad(.1,[0,3,7],2.6,.045);noise(.4,2.45,'bandpass',300,9000,.14);bell(.15,12,.1);
+ noise(2.2,.7,'highpass',800,12000,.32);osc(2.25,'sine',60,.6,.35,.1,out,140);
+ // Impact 2,9: Icon
+ boom(2.9);bell(2.9,7,.22);bell(2.9,12,.15);pad(2.9,[0,4,7,11],2.5,.06);
+ // Beat 2,9–9,9 (120 bpm)
+ const B=.5,CH=[[[-7,-3,0],-7],[[-4,0,3],-4],[[-9,-5,-2],-9],[[-2,2,5],-2]];
+ for(let i=0;i<14;i++){const t=2.9+i*B;if(i>=4)kick(t);hat(t+B/2,.1);if(i>=4){hat(t+B/4,.05);hat(t+3*B/4,.05)}if(i>=4&&i%2==1)clap(t)}
+ kick(2.9);
+ [[4.9,0],[5.9,1],[6.9,2],[7.9,3],[8.9,1]].forEach(([t,c])=>{if(t>=4.9){pad(t,CH[c][0],1,.05);bass(t,CH[c][1],.45);bass(t+.5,CH[c][1],.4)}});
+ [5.4,6.9,8.4].forEach(t=>{noise(t-.25,.35,'highpass',2000,10000,.2);bell(t,[19,15,17][[5.4,6.9,8.4].indexOf(t)],.12)});
+ noise(9.1,.8,'bandpass',400,11000,.25);for(let i=0;i<8;i++)osc(9.1+i*.1,'sine',600+i*90,.002,.08,.05);
+ // Finale 9,9
+ boom(9.9);pad(9.9,[-12,0,4,7,11,14],4.5,.055);bass(9.9,-12,3);bell(9.9,16,.2);bell(10.15,19,.14);bell(10.4,23,.12);
+ return T0}
+function asSound(o){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;
+ const ac=new Ctx(),m=ac.createGain(),c=ac.createDynamicsCompressor();c.threshold.value=-18;c.ratio.value=8;c.attack.value=.003;m.gain.value=.5;m.connect(c).connect(ac.destination);
+ let started=0;const api={ac,on:true,start(off){if(started)return;started=1;ac.resume();asTrack(ac,m,off)},
+  set(v){api.on=v;m.gain.cancelScheduledValues(ac.currentTime);m.gain.setTargetAtTime(v?.5:0,ac.currentTime,.05)},
+  stop(){m.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>ac.close().catch(()=>{}),700)}};return api}
+function asOpen(snd){if(document.querySelector('.asx,.rx'))return;const tS=performance.now();S.as3Seen=1;save();
  const W=(t,d0=0,st=.09)=>t.split(' ').map((w,i)=>`<span class="asw" style="--d:${(d0+i*st).toFixed(2)}s">${w}</span>`).join(' ');
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',ico='<div class="asico"><img src="icon-512.png" alt=""></div>';
  const SH=[['Stempeln.','Ein Tipp. Fertig.','v9-0'],['Planen.','Dein Tag im Griff.','v8-1'],['Im Blick.','Gleitzeit und Zahlen.','v8-0']];
  const o=document.createElement('div');o.className='asx';o.dataset.s=0;o.setAttribute('role','dialog');o.setAttribute('aria-label','Die Stempeluhr kommt bald in den App Store');
- o.innerHTML=`<div class="asbg"><i></i><i></i></div><i class="asfl"></i><div class="asprog">${'<i><b></b></i>'.repeat(4)}</div>
+ o.innerHTML=`<div class="asbg"><i></i><i></i></div><i class="asfl"></i><button class="assnd" aria-label="Ton"></button><div class="asprog">${'<i><b></b></i>'.repeat(4)}</div>
  <section class="assc asr0"><div class="asring"><svg viewBox="0 0 200 200"><defs><linearGradient id="asG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5e9bff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle class="t" cx="100" cy="100" r="88"/><circle class="g" cx="100" cy="100" r="88" pathLength="1"/><circle class="r" cx="100" cy="100" r="88" pathLength="1"/></svg><div class="astime"><span id="asT">0:00</span><small>Std. heute</small></div></div><p class="asmut">${W('Jede Minute zählt.',.9)}</p></section>
  <section class="assc">${ico}<h2 class="asname">Stempeluhr</h2><p class="asmut">${W('Stempeln. Planen. Im Blick.',1.1)}</p></section>
  <section class="assc"><div class="ascap">${SH.map(([h])=>`<span>${W(h)}</span>`).join('')}</div><p class="asmut" id="asSub"></p><div class="asphw"><div class="asph"><div class="asscr">${SH.map(x=>`<img src="${RB}${x[2]}.jpg" alt="">`).join('')}</div></div></div></section>
  <section class="assc asend"><div class="ashd"><i class="asray"></i>${Array.from({length:22},(_,i)=>`<i class="aspt" style="--a:${i*360/22+(i%3)*7}deg;--r:${120+(i*37)%110}px;--d:${(.15+(i%5)*.04).toFixed(2)}s"></i>`).join('')}${ico}</div><h2 class="asbig">${W('Bald im',.15)}<br><em>${W('App Store.',.45)}</em></h2><p class="asmut">${W('Die Stempeluhr wird eine echte App.',.75,.05)}</p><div class="astg">${['Widgets','Face ID','Mitteilungen','Offline'].map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('')}</div><button data-asok>Let’s go</button></section>`;
- document.body.appendChild(o);document.documentElement.classList.add('lock');requestAnimationFrame(()=>o.classList.add('on'));
+ document.body.appendChild(o);document.documentElement.classList.add('lock');
+ const sb=o.querySelector('.assnd'),sI=v=>{sb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>'+(v?'<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';sb.setAttribute('aria-label',v?'Ton aus':'Ton an');sb.classList.toggle('on',v)};
+ if(snd)snd.start(RM()?9.8:0);sI(!!snd);
+ sb.addEventListener('click',()=>{if(!snd){snd=asSound();if(!snd)return;snd.start(RM()?9.8:(performance.now()-tS)/1000);sI(true)}else{snd.set(!snd.on);sI(snd.on)}});requestAnimationFrame(()=>o.classList.add('on'));
  const S_=[...o.querySelectorAll('.assc')],P=[...o.querySelectorAll('.asprog b')],T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
  const DUR=[2900,2500,4500],show=(i,ms)=>{S_.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});o.dataset.s=i;
   P.forEach((b,j)=>{if(j<i){b.style.transitionDuration='0s';b.classList.add('asf')}else if(j===i&&ms){b.style.transitionDuration=ms+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('asf')))}});
@@ -2497,7 +2539,7 @@ function asOpen(){if(document.querySelector('.asx,.rx'))return;S.as3Seen=1;save(
   at(DUR[0],()=>{show(1,DUR[1]);const f=o.querySelector('.asfl');f.classList.add('go');haptic()});
   const t2=DUR[0]+DUR[1];at(t2,()=>{show(2,DUR[2]);shot(0)});at(t2+1500,()=>shot(1));at(t2+3000,()=>shot(2));
   at(t2+DUR[2],()=>{show(3);if(S.look.party)at(1900,()=>celebrate(o.querySelector('[data-asok]')))})}
- o.addEventListener('click',e=>{if(!e.target.closest('[data-asok]'))return;T.forEach(clearTimeout);haptic();o.classList.add('off');document.documentElement.classList.remove('lock');setTimeout(()=>o.remove(),450)})}
+ o.addEventListener('click',e=>{if(!e.target.closest('[data-asok]'))return;T.forEach(clearTimeout);haptic();snd&&snd.stop();o.classList.add('off');document.documentElement.classList.remove('lock');setTimeout(()=>o.remove(),450)})}
 function recapOpen(){if(document.querySelector('.rx'))return;S.recapSeen=1;save();
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg',FX=['whipR','zoom','whipL','drop'];
  const feats=CHANGELOG.reduce((a,c)=>a+c.items.length,0),vers=CHANGELOG.length+1,
@@ -3076,7 +3118,7 @@ function memSheet(){const M=S.aimem||(S.aimem=[]);
 function aboutSheet(){open(head('Über die App')+`<div class="about"><b>Stempeluhr</b><small>Version ${VERSION}</small></div>
  <div class="grp">${navR('i-spark','Rückblick aller Versionen','','id="recapBtn"')}${navR('i-phone','App-Store-Ankündigung','','id="asBtn"')}${navR('i-sun','Was ist neu','','id="news"')}${navR('i-play','Update-Animation ansehen','','id="replayFx"')}${navR('i-share','App mit Freunden teilen','','id="shApp"')}</div>
  <div class="grp" style="margin-top:16px"><button class="row danger" data-sheet="reset">${ico('i-trash','#ff453a')}<span class="grow">App zurücksetzen</span></button></div>`,
- e=>{const t=e.target;if(t.closest('#recapBtn')){close();return setTimeout(recapOpen,320)}if(t.closest('#asBtn')){close();return setTimeout(asOpen,320)}if(t.closest('#news'))return openNews();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx')){close();return setTimeout(replayFx,320)}const r=t.closest('[data-sheet]');if(r)openSheet(r.dataset.sheet)})}
+ e=>{const t=e.target;if(t.closest('#recapBtn')){close();return setTimeout(recapOpen,320)}if(t.closest('#asBtn')){const sn=asSound();sn&&sn.ac.resume();close();return setTimeout(()=>asOpen(sn),320)}if(t.closest('#news'))return openNews();if(t.closest('#shApp'))return shareApp();if(t.closest('#replayFx')){close();return setTimeout(replayFx,320)}const r=t.closest('[data-sheet]');if(r)openSheet(r.dataset.sheet)})}
 function replayFx(){if(document.documentElement.classList.contains('noanim'))return toast('Schalte zuerst „Animationen“ in Personalisierung ein');window.UPG=true;applyLook();upgradeFx(()=>designShow(()=>{}),'7.1')}
 function upgradeFx(then,from){const h=document.documentElement;h.classList.add('fxlock');const fx=document.createElement('div');fx.className='upfx';
  fx.innerHTML=`<div class="upv"><s>${esc(from||S.seen)}</s><b>${VERSION}</b><small>Stempeluhr wird neu</small></div><i class="upring"></i>`;document.body.appendChild(fx);
