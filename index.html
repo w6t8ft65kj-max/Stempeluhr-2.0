@@ -1517,9 +1517,15 @@ html.itcon #aibtn{visibility:hidden}
 /* ===== Ankündigung: bald im App Store (Promo-Edit) ===== */
 .asx{position:fixed;inset:0;z-index:81;background:#000;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .4s;font-family:inherit;--c1:#2a2a40;--c2:#151520}
 html.pwa .asx{min-height:100vh}
-.assnd{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 26px);right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.15);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .2s,background .3s}
-.assnd:active{transform:scale(.9)}.assnd:not(.on){animation:asnd 2s ease-in-out 1s infinite}
-@keyframes asnd{50%{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25),0 0 0 6px rgba(255,255,255,.12)}}
+.astap{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;color:#fff;transition:opacity .35s}
+.astap .asico{width:92px;height:92px}.astap .asico img{border-radius:21px;animation:astb 1.6s ease-in-out infinite}
+@keyframes astb{50%{transform:scale(1.06);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 70px rgba(120,110,255,.8)}}
+.astap b{font-size:22px;font-weight:700;letter-spacing:-.02em}.astap small{font-size:15px;color:rgba(235,235,245,.55);display:flex;align-items:center;gap:6px}
+.astap.gone{opacity:0;pointer-events:none}
+.asfx{position:absolute;inset:0;z-index:2;perspective:700px;pointer-events:none;overflow:hidden}
+.asfly{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:9px;padding:12px 18px 12px 13px;margin:-25px 0 0 -70px;border-radius:18px;font-size:17px;font-weight:700;white-space:nowrap;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.3),0 20px 40px rgba(0,0,0,.45);will-change:transform,opacity}
+.asfly svg{width:26px;height:26px;padding:4px;border-radius:8px;background:linear-gradient(135deg,#5e9bff,#bf5af2);color:#fff}
+.asfly.big{font-size:24px;padding:16px 24px 16px 16px;border-radius:22px}.asfly.big svg{width:34px;height:34px}
 .asx.on{opacity:1}.asx.off{opacity:0;transform:scale(1.04);transition:opacity .4s,transform .5s cubic-bezier(.32,.72,0,1)}
 .asx[data-s="1"]{--c1:#3b2a8a;--c2:#0d3a5c}.asx[data-s="2"]{--c1:#123d6b;--c2:#3a1f6b}.asx[data-s="3"]{--c1:#4a2370;--c2:#123f5a}
 .asbg{position:absolute;inset:0;pointer-events:none}
@@ -1553,8 +1559,8 @@ html.pwa .asx{min-height:100vh}
 .assc.ascz .asring{transform:scale(9);opacity:0}
 .assc.ascz .asmut{opacity:0;transition:opacity .3s}
 .asfl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff,rgba(160,150,255,.6) 30%,transparent 70%);opacity:0;z-index:3}
-.asfl.go{animation:asfl .8s ease-out both}
-@keyframes asfl{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.asfl.go{animation:asflx .8s ease-out both}
+@keyframes asflx{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 .asray{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.13) 0 4deg,transparent 4deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 10%,transparent 100%);mask-image:radial-gradient(closest-side,#000 10%,transparent 100%);opacity:0;pointer-events:none}
 .assc.on .asray{animation:asrin 1.2s ease .2s both,asrot 24s linear infinite}
 @keyframes asrin{from{opacity:0;scale:.4}to{opacity:1}}
@@ -1587,7 +1593,8 @@ html.pwa .asx{min-height:100vh}
 .ascap{position:relative;height:1.1em;width:100%;font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-.04em}
 .ascap>span{position:absolute;left:0;right:0;top:0;opacity:0}
 .ascap>span.on{opacity:1}
-.ascap>span.on .asw{animation:asw .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.ascap>span.on .asw{animation:aspu .42s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0s)*.6)}
+@keyframes aspu{from{opacity:0;transform:scale(2.2)}}
 .ascap+.asmut{margin-top:8px;min-height:1.3em}
 .asend{justify-content:flex-start}
 .asend .asico{width:84px;height:84px}.asend .asico img{border-radius:18px}
@@ -2512,32 +2519,43 @@ function asSound(o){const Ctx=window.AudioContext||window.webkitAudioContext;if(
  let started=0;const api={ac,on:true,start(off){if(started)return;started=1;ac.resume();asTrack(ac,m,off)},
   set(v){api.on=v;m.gain.cancelScheduledValues(ac.currentTime);m.gain.setTargetAtTime(v?.5:0,ac.currentTime,.05)},
   stop(){m.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>ac.close().catch(()=>{}),700)}};return api}
-function asOpen(snd){if(document.querySelector('.asx,.rx'))return;const tS=performance.now();S.as3Seen=1;save();
+function asOpen(snd){if(document.querySelector('.asx,.rx'))return;const tS=performance.now();S.as4Seen=1;save();
  const W=(t,d0=0,st=.09)=>t.split(' ').map((w,i)=>`<span class="asw" style="--d:${(d0+i*st).toFixed(2)}s">${w}</span>`).join(' ');
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',ico='<div class="asico"><img src="icon-512.png" alt=""></div>';
  const SH=[['Stempeln.','Ein Tipp. Fertig.','v9-0'],['Planen.','Dein Tag im Griff.','v8-1'],['Im Blick.','Gleitzeit und Zahlen.','v8-0']];
  const o=document.createElement('div');o.className='asx';o.dataset.s=0;o.setAttribute('role','dialog');o.setAttribute('aria-label','Die Stempeluhr kommt bald in den App Store');
- o.innerHTML=`<div class="asbg"><i></i><i></i></div><i class="asfl"></i><button class="assnd" aria-label="Ton"></button><div class="asprog">${'<i><b></b></i>'.repeat(4)}</div>
+ o.innerHTML=`<div class="asbg"><i></i><i></i></div><i class="asfl"></i><div class="asfx"></div><button class="astap" aria-label="Ankündigung mit Ton abspielen"><div class="asico"><img src="icon-512.png" alt=""></div><b>Tippen zum Abspielen</b><small><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Mit Ton</small></button><div class="asprog">${'<i><b></b></i>'.repeat(4)}</div>
  <section class="assc asr0"><div class="asring"><svg viewBox="0 0 200 200"><defs><linearGradient id="asG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5e9bff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle class="t" cx="100" cy="100" r="88"/><circle class="g" cx="100" cy="100" r="88" pathLength="1"/><circle class="r" cx="100" cy="100" r="88" pathLength="1"/></svg><div class="astime"><span id="asT">0:00</span><small>Std. heute</small></div></div><p class="asmut">${W('Jede Minute zählt.',.9)}</p></section>
  <section class="assc">${ico}<h2 class="asname">Stempeluhr</h2><p class="asmut">${W('Stempeln. Planen. Im Blick.',1.1)}</p></section>
  <section class="assc"><div class="ascap">${SH.map(([h])=>`<span>${W(h)}</span>`).join('')}</div><p class="asmut" id="asSub"></p><div class="asphw"><div class="asph"><div class="asscr">${SH.map(x=>`<img src="${RB}${x[2]}.jpg" alt="">`).join('')}</div></div></div></section>
  <section class="assc asend"><div class="ashd"><i class="asray"></i>${Array.from({length:22},(_,i)=>`<i class="aspt" style="--a:${i*360/22+(i%3)*7}deg;--r:${120+(i*37)%110}px;--d:${(.15+(i%5)*.04).toFixed(2)}s"></i>`).join('')}${ico}</div><h2 class="asbig">${W('Bald im',.15)}<br><em>${W('App Store.',.45)}</em></h2><p class="asmut">${W('Die Stempeluhr wird eine echte App.',.75,.05)}</p><div class="astg">${['Widgets','Face ID','Mitteilungen','Offline'].map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('')}</div><button data-asok>Let’s go</button></section>`;
  document.body.appendChild(o);document.documentElement.classList.add('lock');
- const sb=o.querySelector('.assnd'),sI=v=>{sb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>'+(v?'<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';sb.setAttribute('aria-label',v?'Ton aus':'Ton an');sb.classList.toggle('on',v)};
- if(snd)snd.start(RM()?9.8:0);sI(!!snd);
- sb.addEventListener('click',()=>{if(!snd){snd=asSound();if(!snd)return;snd.start(RM()?9.8:(performance.now()-tS)/1000);sI(true)}else{snd.set(!snd.on);sI(snd.on)}});requestAnimationFrame(()=>o.classList.add('on'));
+ requestAnimationFrame(()=>o.classList.add('on'));
  const S_=[...o.querySelectorAll('.assc')],P=[...o.querySelectorAll('.asprog b')],T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
  const DUR=[2900,2500,4500],show=(i,ms)=>{S_.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});o.dataset.s=i;
   P.forEach((b,j)=>{if(j<i){b.style.transitionDuration='0s';b.classList.add('asf')}else if(j===i&&ms){b.style.transitionDuration=ms+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('asf')))}});
   if(i===3)P[3].classList.add('asf')};
  const scr=[...o.querySelectorAll('.asscr img')],cap=[...o.querySelectorAll('.ascap>span')],sub=o.querySelector('#asSub'),box=o.querySelector('.asscr');
  const shot=n=>{scr.forEach((x,j)=>x.classList.toggle('on',j===n));cap.forEach((x,j)=>x.classList.toggle('on',j===n));sub.textContent=SH[n][1];box.classList.remove('asgo');void box.offsetWidth;box.classList.add('asgo')};
- if(RM()){shot(0);o.querySelector('#asT').textContent='8:00';show(3)}else{
+ const fx=o.querySelector('.asfx'),bg=o.querySelector('.asbg'),pw=o.querySelector('.asphw'),ring=o.querySelector('.asring'),fl=o.querySelector('.asfl');
+ const fly=(txt,ic,k,big)=>{const e=document.createElement('div'),sx=k%2?1:-1,x=sx*(90+(k*53)%90),y=((k*97)%300)-150;e.className='asfly'+(big?' big':'');e.innerHTML=`<svg><use href="#${ic}"/></svg>${txt}`;fx.appendChild(e);
+  e.animate([{opacity:0,transform:`translate3d(${x*2.4}px,${y*2}px,-1400px) rotate(${sx*-25}deg)`},{opacity:1,offset:.3},{opacity:1,transform:`translate3d(${x}px,${y}px,0) rotate(${sx*4}deg)`,offset:.62},{opacity:0,transform:`translate3d(${x*-.6}px,${y*-.4}px,620px) rotate(${sx*8}deg)`}],{duration:big?1300:1100,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove()};
+ const pulse=(el,sc,ms=420)=>el&&el.animate([{transform:`scale(${sc})`},{transform:'scale(1)'}],{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'});
+ const shake=(px,ms)=>o.animate([0,1,2,3,4,5].map(i=>({transform:i==5?'none':`translate(${(i%2?-1:1)*px*(1-i/5)}px,${(i%3-1)*px*(1-i/5)}px)`})),{duration:ms});
+ const flash=v=>fl.animate([{opacity:v},{opacity:0}],{duration:500,easing:'ease-out'});
+ const FT=[['Stempeln','i-clock'],['Gleitzeit','i-timer'],['To-dos','i-tick'],['Kalender','i-cal'],['Notizen','i-list'],['Urlaub','i-palm'],['Statistik','i-pie'],['Mitteilungen','i-bell'],['Pausen','i-cup'],['Widgets','i-box']];
+ const go=()=>{if(RM()){shot(0);o.querySelector('#asT').textContent='8:00';show(3);return}
+  {let tk=150;for(let i=0;tk<2050;i++){at(tk,()=>pulse(ring,1.035,200));tk+=Math.max(60,320-i*22)}}
+  for(let i=1;i<14;i++){const t=2900+i*500;at(t,()=>{if(i<=3)fly(...FT[i-1],i);else if(i==4){fly(...FT[3],4,1);pulse(bg,1.12,500);shake(6,260);haptic()}
+   if(i>=4){pulse(bg,1.07);if(i>=5)pulse(pw,1.035,300)}if(i>=5&&i%2==1){fly(...FT[4+((i-5)>>1)%6],i);flash(.18)}if(i==12||i==13)fly(...FT[(i-3)%10],i,1)})}
+  at(9900,()=>{shake(12,450);flash(.9);haptic()});
   show(0,DUR[0]);const tE=o.querySelector('#asT'),t0=performance.now()+150,tick=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1700)),e=1-Math.pow(1-p,3),m=Math.round(e*480);tE.textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');if(p<1&&o.isConnected)requestAnimationFrame(tick)};requestAnimationFrame(tick);
   at(DUR[0]-650,()=>S_[0].classList.add('ascz'));
   at(DUR[0],()=>{show(1,DUR[1]);const f=o.querySelector('.asfl');f.classList.add('go');haptic()});
   const t2=DUR[0]+DUR[1];at(t2,()=>{show(2,DUR[2]);shot(0)});at(t2+1500,()=>shot(1));at(t2+3000,()=>shot(2));
-  at(t2+DUR[2],()=>{show(3);if(S.look.party)at(1900,()=>celebrate(o.querySelector('[data-asok]')))})}
+  at(t2+DUR[2],()=>{show(3);if(S.look.party)at(1900,()=>celebrate(o.querySelector('[data-asok]')))})};
+ const tp=o.querySelector('.astap'),start=()=>{tp.classList.add('gone');setTimeout(()=>tp.remove(),400);if(snd)snd.start(RM()?9.8:0);go()};
+ if(snd)start();else tp.addEventListener('click',()=>{snd=asSound();start()},{once:true});
  o.addEventListener('click',e=>{if(!e.target.closest('[data-asok]'))return;T.forEach(clearTimeout);haptic();snd&&snd.stop();o.classList.add('off');document.documentElement.classList.remove('lock');setTimeout(()=>o.remove(),450)})}
 function recapOpen(){if(document.querySelector('.rx'))return;S.recapSeen=1;save();
  const RB=location.pathname.includes('/test/')?'../recap/':'recap/',src=f=>RB+f+'.jpg',FX=['whipR','zoom','whipL','drop'];
@@ -3393,7 +3411,7 @@ if(window.visualViewport){const vv=visualViewport,fit=()=>{const ae=document.act
 addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>70&&view!=='start'),{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 applyLook();
-const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as3Seen)setTimeout(asOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as3Seen)setTimeout(asOpen,700)}
+const h=location.hash.slice(1),go0=()=>go(TABS.includes(h)||h==='heute'?h:'start');document.documentElement.classList.add('boot');const unboot=()=>setTimeout(()=>document.documentElement.classList.remove('boot'),900);if(first){S.recapSeen=1;go0();unboot();intro(openOb)}else if(S.look.intro!==false){go0();unboot();intro(()=>{if(view==='start')countUp();if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as4Seen)setTimeout(asOpen,700)})}else{go0();unboot();$('#intro').classList.remove('on');document.documentElement.classList.remove('introing');if(S.seen!==VERSION)setTimeout(newsIn,700);else if(!S.recapSeen)setTimeout(recapOpen,700);else if(!S.as4Seen)setTimeout(asOpen,700)}
 setTimeout(()=>{if(!$('#intro.on'))document.documentElement.classList.remove('introing')},6000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
